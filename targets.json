@@ -38,6 +38,23 @@
         "correspondence": "Compared against canonical shared request #735. Zelinsky, On the Total Number of Prime Factors of an Odd Perfect Number, Integers 21 (2021), A76, defines Euler form on page 47 and the universal inclusion clause on page 48. Inspected both complete pages; PDF SHA-256 367a6af0956c4e69564d506c306dddc837f97bfd6effa02934e5c89d6b090e03. The explicit counterexample comes from the registered request, not a theorem attributed to Zelinsky. The fixed integer comparisons are equivalent to the real comparisons for these integral parameters. Reuses the pinned Mathlib prime-factor-count lemmas; a scoped read of related available Euler-density modules did not identify this exact explicit witness theorem.",
         "scope": "Formalize this explicit counterexample to universal inclusion with arbitrary intercepts. Preserve Joshua Zelinsky’s attribution for the original formulation and Mathlib’s authorship for the reused arithmetic functions. This finite witness does not assert that 5 is perfect or settle an asymptotic-density statement."
       }
+    },
+    "request-737": {
+      "request": 737,
+      "title": "Neither 15 nor 30 admits a complementary divisor sum",
+      "source_url": "https://arxiv.org/html/2312.11661v4",
+      "state": "ready",
+      "target_digest": "9fb6cfd2d7a1f940fa84df361bebb6bb39e05587845a255a99d66f71afea3a72",
+      "lean": "import Mathlib.NumberTheory.Divisors\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\n/-- A set of distinct positive divisors, invariant under d ↦ n / d,\nwhose sum is twice n. No endpoint membership is imposed. -/\ndef complementaryDivisorWitness (n : ℕ) : Prop :=\n  ∃ s ∈ n.divisors.powerset,\n    (∀ d ∈ n.divisors, d ∈ s ↔ n / d ∈ s) ∧\n    ∑ d ∈ s, d = 2 * n\n\ndef wishpool_target_prop : Prop :=\n  ¬ complementaryDivisorWitness 15 ∧ ¬ complementaryDivisorWitness 30\n",
+      "review": {
+        "reviewer": "Mathesis",
+        "source_statement": "Neither $15$ nor $30$ has a set of distinct positive divisors invariant under $d\\mapsto n/d$ whose sum is $2n$. Both exclusions are required, without an endpoint-membership assumption.",
+        "definitions": "For each fixed positive natural n, n.divisors is Mathlib’s finset of its positive divisors. Membership in its powerset expresses an arbitrary set of distinct such divisors. The biconditional for every divisor expresses invariance under complementation, and the finite sum is over the selected set.",
+        "hypotheses": "There are no additional hypotheses. The two natural numbers are fixed as 15 and 30, so positivity is automatic. The empty set is permitted by the definition but cannot have sum 2n. Neither 1 nor n is required to belong to the set.",
+        "conclusion": "The conjunction rules out such a divisor set for 15 and separately for 30. It does not merely test one selected subset or prove failure of the stronger endpoint-containing property.",
+        "correspondence": "Compared with canonical request #737 and the strongly pseudoperfect definition and Question 38 in McCormack and Zelinsky, arXiv:2312.11661v4, pp. 17–18. The source explicitly distinguishes the ordinary property from the stronger property requiring n in the set. Inspected the versioned HTML definition and question. The registered request supplies the finite exclusions, rather than a theorem asserted in that source. Independent finite enumeration inspected all 16 subsets of the divisors of 15 and all 256 subsets of the divisors of 30, with no witness. A scoped read of the available StrongPseudoperfectDensity and StrongPseudoperfectEulerDensity Lean modules found the general definition and density results, without either explicit finite exclusion.",
+        "scope": "Formalize only the two sharp-start exclusions in shared request #737. This does not prove the positive 60·2^j family or classify all strongly pseudoperfect numbers. Preserve Tim McCormack and Joshua Zelinsky’s credit for the source definition and question, and Mathlib’s authorship for the finite-set and divisor foundations. Platform testing of this target does not earn leaderboard points."
+      }
     }
   }
 }
