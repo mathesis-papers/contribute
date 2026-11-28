@@ -43,7 +43,7 @@ always takes its target from the trusted base revision. Never change the
 target, workflow, environment or axiom policy as part of a proof submission.
 The existing verifier supports declarative proofs, Mathlib tactics and
 self-contained helpers. Executable commands, new axioms and custom elaborators
-are outside this submission profile; see the [verifier contract](https://github.com/the-omega-institute/mathesis/blob/384f9bc058062e5158c5972a5d74e2601342054b/docs/contract/12-solving.md).
+are outside this submission profile; see the [verifier contract](https://github.com/the-omega-institute/mathesis/blob/783914b2f2ac8a2a290ed7a12a337523818180e2/docs/contract/12-solving.md).
 
 Each PR checks one target independently. It does not rebuild every paper or
 proof. Foundation artifacts come only from the pinned trusted environment;
@@ -89,6 +89,15 @@ exact target digest. The inline Lean text and `targets/<id>/Target.lean` must
 be byte-identical. CI elaborates every registered target, including pending
 targets, in isolation. Elaboration checks well-formedness; the recorded
 mathematical review checks correspondence with the source.
+
+Before marking a target ready, make every object, domain, variable, quantifier,
+hypothesis and conclusion explicit. Record boundary and empty/zero cases,
+strictness and arithmetic conventions, and check that the assumptions do not
+make the task vacuous. Explain the useful formalization gap and preserve prior
+credit. Keep unresolved interpretations in `preparing`. Placeholder reviews are
+rejected; editing an unproved ready statement requires a refreshed review.
+CI also checks the elaborated target has type `Prop` without hidden term
+parameters. Compilation is one check within the mathematical review.
 
 Changes to targets, dependencies, CI and these rules require maintainer review.
 Do not mix them with a proof PR. Mark targets `preparing` until their source
