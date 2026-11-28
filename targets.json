@@ -21,6 +21,23 @@
         "correspondence": "Compared with shared request #97 and Corollary 5 and its proof at the pinned source. The recurrence, indices, constants, proper-factor inequalities and compositeness match. The conclusion does not merely prove a residue of a separately defined doubling sequence: a proof must connect its certificate to the original recurrence.",
         "scope": "Formalize the written proof of Corollary 5. This excludes one proposed Pell-prime candidate; it does not settle whether the sequence has infinitely many prime terms. Preserve the paper's attribution to Greathouse (2016) for the stronger prior exclusion and Andrews (2019) for the explicit factor, as well as Haobo Ma and Wenlin Zhang for the note."
       }
+    },
+    "request-735": {
+      "request": 735,
+      "title": "An Euler-form counterexample to prime-factor inclusion",
+      "source_url": "https://math.colgate.edu/~integers/v76/v76.pdf#page=47",
+      "state": "ready",
+      "target_digest": "6fcf8199e3393a7f4de736108c65f872c4e6725ef83530b5682cf1e52d47b3f6",
+      "lean": "import Mathlib.NumberTheory.ArithmeticFunction.Misc\n\n/-- Euler's form from Zelinsky (2021), section 7, page 47. -/\ndef eulerForm (n : ℕ) : Prop :=\n  ∃ p a m : ℕ, Nat.Prime p ∧ p % 4 = 1 ∧ a % 4 = 1 ∧\n    0 < m ∧ Nat.Coprime p m ∧ n = p ^ a * m ^ 2\n\n/-- The complete finite counterexample to the universal inclusion clause. -/\ndef wishpool_target_prop : Prop :=\n  eulerForm 5 ∧\n  4 * (ArithmeticFunction.cardDistinctFactors 5 : ℤ) - 3 ≤\n    (ArithmeticFunction.cardFactors 5 : ℤ) ∧\n  ¬ (3 * (ArithmeticFunction.cardDistinctFactors 5 : ℤ) ≤\n    (ArithmeticFunction.cardFactors 5 : ℤ))\n",
+      "review": {
+        "reviewer": "Mathesis",
+        "source_statement": "The integer $5$ is of Euler form and satisfies $\\Omega(5)\\ge 4\\omega(5)-3$ but not $\\Omega(5)\\ge 3\\omega(5)$, where $\\Omega$ counts prime factors with multiplicity and $\\omega$ counts distinct prime factors.",
+        "definitions": "Euler form means $n=p^a m^2$ with $p$ prime, $p\\equiv a\\equiv1\\pmod4$, positive $m$ and $\\gcd(p,m)=1$, as defined in Zelinsky (2021), section 7, page 47. Mathlib ArithmeticFunction.cardFactors and cardDistinctFactors supply the standard counts. Integer casts express the displayed fixed integral bounds with ordinary subtraction.",
+        "hypotheses": "There are no additional hypotheses on the fixed integer 5. The witness has p=5 and a=m=1. No odd-perfect-number assumption is introduced: the source inclusion clause quantifies over Euler-form integers, not only odd perfect numbers.",
+        "conclusion": "All three clauses are required: Euler-form membership of 5, the first weak inequality with slope 4 and intercept -3, and failure of the second weak inequality with slope 3 and intercept 0.",
+        "correspondence": "Compared against canonical shared request #735. Zelinsky, On the Total Number of Prime Factors of an Odd Perfect Number, Integers 21 (2021), A76, defines Euler form on page 47 and the universal inclusion clause on page 48. Inspected both complete pages; PDF SHA-256 367a6af0956c4e69564d506c306dddc837f97bfd6effa02934e5c89d6b090e03. The explicit counterexample comes from the registered request, not a theorem attributed to Zelinsky. The fixed integer comparisons are equivalent to the real comparisons for these integral parameters. Reuses the pinned Mathlib prime-factor-count lemmas; a scoped read of related available Euler-density modules did not identify this exact explicit witness theorem.",
+        "scope": "Formalize this explicit counterexample to universal inclusion with arbitrary intercepts. Preserve Joshua Zelinsky’s attribution for the original formulation and Mathlib’s authorship for the reused arithmetic functions. This finite witness does not assert that 5 is perfect or settle an asymptotic-density statement."
+      }
     }
   }
 }
