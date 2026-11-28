@@ -18,4 +18,4 @@ positive-divisor finset and finite sets.
 
 This is a small, real formalization task suitable for a first contribution.
 The source review checks mathematical correspondence; passing Lean checks is
-still required for any submitted proof. Platform validation work is unranked.
+still required for any submitted proof.
