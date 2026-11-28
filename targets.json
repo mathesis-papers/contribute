@@ -9,7 +9,7 @@
       "request": 97,
       "title": "A proper factor of a proposed Pell-prime candidate",
       "source_url": "https://github.com/mathesis-papers/a320043-square-values-refutation/blob/21752c11f028c2b5e224b10ee9406c9286b48fe9/books/a320043-square-values-refutation/en/statements.md#candidate-factor",
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e39f1c6167a2175ab3f6697e0e1204e02bd761d0557ee48940cd0e51a9ecfb9",
       "lean": "import Mathlib.Data.Nat.Prime.Basic\n\ndef pellCandidate : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | n + 2 => 4 * pellCandidate (n + 1) - pellCandidate n\n\ndef wishpool_target_prop : Prop :=\n  1310719 ∣ pellCandidate 65536 ∧\n  (1 : ℕ) < 1310719 ∧\n  1310719 < pellCandidate 65536 ∧\n  ¬ Nat.Prime (pellCandidate 65536)\n",
       "review": {
