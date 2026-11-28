@@ -1,6 +1,8 @@
 # Contribute a mathematical proof
 
-Choose a **ready** target in [targets.json](targets.json). Each target links to
+Choose a **ready** target in [targets.json](targets.json) without an existing
+`proofs/<target-id>/Solution.lean`. An accepted proof remains available for
+reading and shared-library integration; a second PR cannot overwrite it. Each target links to
 one shared [formalization request](https://github.com/the-omega-institute/trureturing-requests).
 Read the original statement, definitions, hypotheses and scope review. Claim
 the shared request with `/claim`; do not open a second task.
@@ -25,7 +27,7 @@ always takes its target from the trusted base revision. Never change the
 target, workflow, environment or axiom policy as part of a proof submission.
 The existing verifier supports declarative proofs, Mathlib tactics and
 self-contained helpers. Executable commands, new axioms and custom elaborators
-are outside this submission profile; see the [verifier contract](https://github.com/the-omega-institute/mathesis/blob/5b1a97652c356d60c2b7f4009b89e1af4639caf7/docs/contract/12-solving.md).
+are outside this submission profile; see the [verifier contract](https://github.com/the-omega-institute/mathesis/blob/23723a2d5dfdccc417e6caaaf56b185f27a94a3f/docs/contract/12-solving.md).
 
 Each PR checks one target independently. It does not rebuild every paper or
 proof. Foundation artifacts come only from the pinned trusted environment;
