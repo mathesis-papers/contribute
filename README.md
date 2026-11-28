@@ -25,7 +25,7 @@ always takes its target from the trusted base revision. Never change the
 target, workflow, environment or axiom policy as part of a proof submission.
 The existing verifier supports declarative proofs, Mathlib tactics and
 self-contained helpers. Executable commands, new axioms and custom elaborators
-are outside this submission profile; see the [verifier contract](https://github.com/the-omega-institute/mathesis/blob/7213e0ceb6322d878b57857d488efb5193c728cd/docs/contract/12-solving.md).
+are outside this submission profile; see the [verifier contract](https://github.com/the-omega-institute/mathesis/blob/5b1a97652c356d60c2b7f4009b89e1af4639caf7/docs/contract/12-solving.md).
 
 Each PR checks one target independently. It does not rebuild every paper or
 proof. Foundation artifacts come only from the pinned trusted environment;
