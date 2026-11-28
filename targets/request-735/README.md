@@ -15,12 +15,7 @@ Joshua Zelinsky's *On the Total Number of Prime Factors of an Odd Perfect Number
 The source domain is Euler-form integers; it does not assume that the witness is
 an odd perfect number. The finite witness does not settle the separate density clause.
 
-After forking and cloning, run:
-
-```sh
-python3 tools/prepare-proof.py request-735
-```
-
-Follow the [contribution guide](../../README.md), submit one proof PR, and retain
-source attribution. Exact statement comparison, Lean kernel replay and NanoDa
-must pass. The platform's own proof work retains evidence without leaderboard points.
+An [accepted proof](../../proofs/request-735/Solution.lean) is available for
+reading and shared-library integration. This target is no longer open for a
+second proof submission; follow the shared request for its integration status.
+The platform's own proof work retains attribution without leaderboard points.
