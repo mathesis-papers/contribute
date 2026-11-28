@@ -1,24 +1,28 @@
-# A proper factor of a proposed Pell-prime candidate
+# A proper factor of a Pell-prime candidate
 
-The rational parts of powers of $2+\sqrt3$ form the integer sequence
-$r_0=1$, $r_1=2$, $r_{j+2}=4r_{j+1}-r_j$. A proposed very large prime
-candidate in this sequence has the small proper factor $1310719$.
+Let $r_0=1$, $r_1=2$, and $r_{n+2}=4r_{n+1}-r_n$. Prove that
+$1310719$ divides $r_{65536}$, is greater than one and strictly smaller than
+$r_{65536}$, and therefore $r_{65536}$ is composite.
 
-Prove all clauses of [Target.lean](Target.lean): divisibility at index 65536,
-the proper-factor bounds, and compositeness. This formalizes Corollary 5 of
-[the source note](https://doi.org/10.5281/zenodo.24058057).
+The complete fixed Lean statement is in [Target.lean](Target.lean). All four
+clauses are required; a modular calculation must be connected to this original
+recurrence. The natural subtraction agrees with the positive increasing integer
+sequence. The task is to formalize the written result, not to discover a new
+counterexample or decide whether infinitely many sequence terms are prime.
 
-The written proof reduces a doubling identity modulo 1310719 through 17
-residues. It should not require constructing the enormous full integer.
-The recurrence in the target is the original sequence; connecting any
-faster certificate to that recurrence is part of the proof.
+Read [Corollary 5 and the certificate](https://github.com/mathesis-papers/a320043-square-values-refutation/blob/21752c11f028c2b5e224b10ee9406c9286b48fe9/books/a320043-square-values-refutation/en/statements.md#candidate-factor)
+and coordinate in [shared request #97](https://github.com/the-omega-institute/trureturing-requests/issues/97).
+The note is by Haobo Ma and Wenlin Zhang, DOI
+[10.5281/zenodo.24058057](https://doi.org/10.5281/zenodo.24058057).
+Preserve Greathouse's 2016 stronger exclusion and Andrews's 2019 explicit factor attribution.
 
-Coordinate in [shared request #97](https://github.com/the-omega-institute/trureturing-requests/issues/97).
-Read the [contribution instructions](../../README.md), fork the repository,
-and add `proofs/request-97/Solution.lean` and any helper modules. The target
-and checking environment stay fixed.
+After forking and cloning this repository, run:
 
-Greathouse (2016) already excluded the candidate by a stronger search bound;
-Andrews (2019) supplied the explicit factor. Preserve these credits and the
-note's attribution to Haobo Ma and Wenlin Zhang. This is a formalization of
-known written mathematics, not a claim to a new number-theoretic result.
+```sh
+python3 tools/prepare-proof.py request-97
+```
+
+Follow the printed commands to open the pinned Lean workspace. Write your proof
+in `proofs/request-97/Solution.lean` and any helpers in its `Modules/` directory.
+Open one proof PR with the shared request link, following the [contribution guide](../../README.md).
+The unchanged statement, Lean kernel and NanoDa are checked independently.

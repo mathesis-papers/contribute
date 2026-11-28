@@ -23,14 +23,14 @@ concurrency:
 
 jobs:
   preserve:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request_target' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: d81c39cf866c05a7474354e3b8b5dd06f355be39
+          ref: 3bce5ea8e945dcf23925111a3e496e25df6bc575
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
         with:
