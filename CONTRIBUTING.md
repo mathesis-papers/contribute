@@ -11,6 +11,13 @@ local workspace instructions are in [README.md](README.md). You may let CI check
 the proof without installing Lean locally. Read the check logs, then push any
 corrections to the same PR.
 
+For a local workspace, install the exact pinned Rust checker using the command
+in [README.md](README.md), then run `sh tools/prepare-proof.sh <target-id>`.
+`MATHESIS_PROOF_HARNESS` may select an existing pinned native binary. Preparation
+links your solution and helpers into `.proof-work/<target-id>`; it does not run
+Lean or issue a proof receipt. CI independently checks the fixed target and your
+proof before admission.
+
 Claim its existing shared request with `/claim`, and release it with `/unclaim`
 if you stop. Successful proof checking preserves your authorship and receipt;
 shared-library admission is the later completion event used for eligible credit.

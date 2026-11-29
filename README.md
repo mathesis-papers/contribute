@@ -23,7 +23,9 @@ environment are included. You do not need a Mathesis account or model quota to
 read targets and submit through the public contribution repository.
 
 1. Fork this repository and create a branch for that target.
-2. Run `python3 tools/prepare-proof.py <target-id>` to prepare the local Lean
+2. Install the pinned native checker once with
+   `cargo install --locked --git https://github.com/the-omega-institute/mathesis --rev ef67dba05eab0937412f94967227c81e93c32196 mathesis-proof-harness`,
+   then run `sh tools/prepare-proof.sh <target-id>` to prepare the local Lean
    workspace and `proofs/<target-id>/Solution.lean`. Follow the printed commands
    to install the pinned Mathlib cache and check your work. Import `Target` and provide
    `theorem wishpool_solution : wishpool_target_prop := by ...`.
@@ -38,12 +40,14 @@ read targets and submit through the public contribution repository.
 Use the Lean version and exact dependency locks in `environment/`. The preparation
 command links your editable solution and helpers into `.proof-work/<target-id>`;
 open that directory in VS Code with the Lean 4 extension. Run it again after
-adding a new helper root. The workspace and compiled output are ignored by Git. CI
+adding a new helper root. If the pinned binary is already installed elsewhere,
+set `MATHESIS_PROOF_HARNESS` to its path when running the preparation command.
+The workspace and compiled output are ignored by Git. CI
 always takes its target from the trusted base revision. Never change the
 target, workflow, environment or axiom policy as part of a proof submission.
 The existing verifier supports declarative proofs, Mathlib tactics and
 self-contained helpers. Executable commands, new axioms and custom elaborators
-are outside this submission profile; see the [verifier contract](https://github.com/the-omega-institute/mathesis/blob/ec8c27929b8fcbe61af0923dd96f3eef1d5f012e/docs/contract/12-solving.md).
+are outside this submission profile; see the [verifier contract](https://github.com/the-omega-institute/mathesis/blob/ef67dba05eab0937412f94967227c81e93c32196/docs/contract/12-solving.md).
 
 Each PR checks one target independently. It does not rebuild every paper or
 proof. Foundation artifacts come only from the pinned trusted environment;
