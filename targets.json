@@ -55,6 +55,24 @@
         "correspondence": "Compared with canonical request #737 and the strongly pseudoperfect definition and Question 38 in McCormack and Zelinsky, arXiv:2312.11661v4, pp. 17–18. The source explicitly distinguishes the ordinary property from the stronger property requiring n in the set. Inspected the versioned HTML definition and question. The registered request supplies the finite exclusions, rather than a theorem asserted in that source. Independent finite enumeration inspected all 16 subsets of the divisors of 15 and all 256 subsets of the divisors of 30, with no witness. A scoped read of the available StrongPseudoperfectDensity and StrongPseudoperfectEulerDensity Lean modules found the general definition and density results, without either explicit finite exclusion. Boundary and non-vacuity audit: the full divisor sum for 15 is 24<30. For 30, the four complement-pair sums are 31,17,13,11, totaling 72; a sum-60 witness would require omitted pairs totaling 12, which is impossible. The empty subset sums to zero, not 2n. Both endpoint-free exclusions were independently checked and already have a kernel/NanoDa-accepted proof.",
         "scope": "Formalize only the two sharp-start exclusions in shared request #737. This does not prove the positive 60·2^j family or classify all strongly pseudoperfect numbers. Preserve Tim McCormack and Joshua Zelinsky’s credit for the source definition and question, and Mathlib’s authorship for the finite-set and divisor foundations."
       }
+    },
+    "request-563": {
+      "lean": "import Mathlib.RingTheory.PowerSeries.Basic\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Nat.GCD.Basic\n\n/-- Lemma 1 of the cited paper: all coprime positive exponents, not only primes. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N m : ℕ), 1 ≤ N → 0 < m → Nat.Coprime m (Nat.factorial N) →\n    ∀ (B : PowerSeries ℤ), PowerSeries.constantCoeff B = 1 →\n      ∀ (j : ℕ), 1 ≤ j → j ≤ N →\n        (m : ℤ) ∣ PowerSeries.coeff j (B ^ m)\n",
+      "request": 563,
+      "request_source_digest": "bcdbce5a579b1d02b652d024985509dd8256b605e059085e2a8f91803c411045",
+      "review": {
+        "conclusion": "Every nonconstant coefficient through degree N is divisible by the positive integer m. The coefficient formulation is the lemma’s stated equivalent formulation of B^m≡1 mod (m,x^(N+1)); the constant coefficient is already one. No statement about higher coefficients is requested.",
+        "correspondence": "Preparation reading of version 2, Section 2, Lemma 1 and its complete binomial proof at the immutable source attached here. The source reduces k*choose(m,k)=m*choose(m-1,k-1) using coprimality for 1≤k≤N, then expands B=1+U. Terms of degree >N vanish in the requested coefficient range. m=1, k>m (zero binomial coefficient), j=N, and N=1 are retained. This is an author-side preparation, awaiting a separate correspondence audit and real pinned elaboration; it is not an independent semantic approval.",
+        "definitions": "N, m and j are natural numbers; positive natural parameters represent the positive integer ranges in Lemma 1. B is a formal power series over the integers. Its constant coefficient equals one exactly when B belongs to 1+xℤ[[x]]. Nat.Coprime is the gcd-one condition. The coefficient and divisibility conclusion live in ℤ; the natural exponent is cast only for divisibility.",
+        "hypotheses": "The complete closed proposition binds N, m, B and j internally. It assumes N≥1, m>0, coprimality with N!, constant coefficient one and 1≤j≤N. No primality, convergence or extra coefficient hypotheses are added. For every N, m=1 and B=1 satisfy the assumptions. Composite m=25,N=2 is also allowed.",
+        "reviewer": "Mathesis-preparation",
+        "scope": "Formalize the written coefficient-congruence lemma of Haobo Ma and Wenlin Zhang, not a new theorem claim. It supplies the integral coefficient construction and logarithmic divisibility argument for Hanna’s sequences. Preserve Paul D. Hanna’s credit for the sequence questions and all existing Lean contributors. The prime-only private lemma named in request #563 is related evidence, not verified complete coverage.",
+        "source_statement": "For N≥1 and m≥1 with gcd(m,N!)=1 and every B∈1+xℤ[[x]], m divides the coefficient of xʲ in Bᵐ for every 1≤j≤N. This includes m=1 and composite coprime m."
+      },
+      "source_url": "https://github.com/mathesis-papers/hanna-a381355/blob/2a3346045b10b69a52bb55af331d6c54b3f68ec0/versions/v2/manuscript/note.tex#L67",
+      "state": "ready",
+      "target_digest": "669eec3f275db0c5fcff5dd1107741693a47cf2a30ed2ed8c32ab70cd910f2a3",
+      "title": "Low coefficients of a power with a coprime exponent"
     }
   }
 }
