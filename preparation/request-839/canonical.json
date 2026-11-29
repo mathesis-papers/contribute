@@ -1,0 +1,12 @@
+{
+  "number": 839,
+  "title": "[Formalization] If a Cayley graph on any finite group has local counts (r,c) with r ≥ 1, then some integer x ≥ 0 satisfies x+1 ≤ 256(r²−2c)/r and 0 ≤ 2c−r(r−1)+rx ≤ 4x². | No DOI | §1.1, Theorem 4; §4.2, suggested nonabelian consequence",
+  "body": "## Exact mathematical statement\n\nIf a Cayley graph on any finite group has local counts (r,c) with r ≥ 1, then some integer x ≥ 0 satisfies x+1 ≤ 256(r²−2c)/r and 0 ≤ 2c−r(r−1)+rx ≤ 4x².\n\n## Source and exact location\n\n- No DOI\n- arXiv: https://arxiv.org/abs/2507.14473v1\n- Public source: https://arxiv.org/html/2507.14473v1\n- Source location: §1.1, Theorem 4; §4.2, suggested nonabelian consequence\n- Note location: Corollary 4, §4\n\n## Why formalize it\n\nIt verifies the one-sided neighborhood bound in nonabelian groups with the correct parity convention.\n\n<!-- outreach-formalization:57e8f898b28b106b7cc5073da1607413031bb0164b4edbd29a26b26fc17eecb9 -->",
+  "state": "open",
+  "updated_at": "2026-11-29T02:24:08Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/839",
+  "node_id": "I_kwDOVsYW8M8AAAABjctGzQ",
+  "observed_at": "2026-11-29T17:18:36.411134+00:00",
+  "source_digest": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
+  "revision_semantics": "Exact content snapshot and digest; issue edits are not immutable Git commits."
+}

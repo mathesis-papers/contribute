@@ -1,0 +1,113 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 251,
+  "source_digest": "74ba57ad89c36db1f7d0f832b5d5d5f24dd36237b289eda2cda28ce2e0131372",
+  "producer_operation": "codex-source-decomposition-theory-20261130-request-251",
+  "target_id": "request-251",
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  },
+  "canonical_input": {
+    "title": "[Formalization] General spin quadrupole normalization identity | DOI:10.5281/zenodo.23884885 | Lemma 1",
+    "body": "## Mathematical scope\n\nFor a finite-dimensional Hermitian spin representation J_x,J_y,J_z with [J_a,J_b]=i sum_c epsilon_abc J_c and sum_a J_a^2=C I (C=j(j+1)), define S_ab=(J_a J_b+J_b J_a)/2 and Q_ab=S_ab-(C/3) delta_ab I. Prove sum_ab Q_ab^2=C(4C-3) I/6. Include spin zero and spin one-half; the expression is zero there, so do not divide by it without a positivity hypothesis. The source argument uses sum_a[J_a,[J_a,J_b]]=2J_b, hence sum_a J_a J_b J_a=(C-1)J_b. Existing fixed-spin Cartesian/covariance and Kraus completeness lemmas do not state the general-C identity. This algebraic identity is independent of the exact-decrement task and does not require the existence of a counterexample.\n\n## Public source and prior work\n\n- Haobo Ma and Wenlin Zhang, *Refuting the trace-distance case of axiom (T4) of Denis, Lacaille, Martin and Serrano-Ensástiga*, version 4, https://doi.org/10.5281/zenodo.23884885, Lemma 1.\n- Verified public source archive: https://zenodo.org/api/records/23884885/files/source-v4.zip/content (note.tex); PDF: https://zenodo.org/api/records/23884885/files/note-v4.pdf/content.\n- The original question is J. Denis, T. Lacaille, J. Martin and E. Serrano-Ensástiga, arXiv:2605.29436v1, Sections II.B and III.A.2–3. The witness is reconstructed from the pre-existing upstream Lean proof; this registration does not attribute that witness anew.\n\n## Lean comparison and deduplication\n\nInspected full commit `8a24ea4e79de962725aab9d9b49cc605fcc211d8`, actual source https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Quantum/Measurement/AnticoherenceTraceDistanceRefutation.lean, its frozen state and the related AnticoherenceSpinCovariance module. Searched the commit's D5 source for anticoherence, quadrupole, normalization and related conclusion forms. The public `result : ¬ claim` covers the universal refutation, while private declarations already establish the fixed witness properties listed above. The selected local lock is not a full inventory. All 249 currently returned open/closed shared issues were inspected for matching mathematical scope; DOI, anticoherence, quadrupole and trace-distance searches found no existing match.\n\n### Source registered through Mathesis\n\n- Paper: the title above, by Haobo Ma and Wenlin Zhang.\n- Exact source: https://doi.org/10.5281/zenodo.23884885, Lemma 1.\n- Mathesis record: https://mathesis-omega-research.apps.chrono-ai.fun/papers/denis-lacaille-martin-serrano-ensastiga-2026-anticoherence-trace-distance?version=4\n- Paper repository: https://github.com/mathesis-papers/10.5281-zenodo.23884884 (local authored preview; reading chapters are unpublished).\n- Use: precise statement and proof in both reading editions and the seminar deck.\n\n<!-- tbook:mathesis-papers/10.5281-zenodo.23884884:denis-lacaille-martin-serrano-ensastiga-2026-anticoherence-trace-distance:quadrupole-normalization -->\nDOI:10.5281/zenodo.23884885 | Lemma 1\n\n- Book and chapter: public manuscript source archive linked above, note.tex, Lemma 1; consuming environment `quadrupole-normalization` in the authored statements chapter.\n- Use: General spin quadrupole normalization identity.\n- Exact statement to formalize: the mathematical scope above, retaining already checked prerequisites.\n- Lean search: full pin `8a24ea4e79de962725aab9d9b49cc605fcc211d8`, actual source and frozen declarations as described above.\n\nContributors should coordinate here and submit a focused contributor-fork PR directly to upstream trureturing dev under its existing admission and review rules. This request records mathematical scope, not a verification receipt or platform credit.\n",
+    "updated_at": "2026-11-16T09:38:37Z",
+    "public_api_revision": 135,
+    "digest_convention": "SHA256(UTF8(canonical GitHub title + newline + canonical body)); public display removes Formalization prefix"
+  },
+  "target": {
+    "request": 251,
+    "title": "General spin quadrupole normalization, including spin zero and one-half",
+    "source_url": "https://github.com/mathesis-papers/10.5281-zenodo.23884884/blob/6e0c87e41c581fd4e48baf22546173818331865d/manuscript/anticoherence-note/note.tex",
+    "request_source_digest": "74ba57ad89c36db1f7d0f832b5d5d5f24dd36237b289eda2cda28ce2e0131372",
+    "state": "preparing",
+    "target_digest": "4500db7e4d2bda11c8ef6e5f118ae22e0f7bd02f7598385f529bc79ffffd130c",
+    "lean": "import Mathlib\n\n/- Author-side closed statement draft; NOT elaborated, audited, admitted, or ready.\n   Lemma 1 of note.tex at 6e0c87e41c581fd4e48baf22546173818331865d. -/\nopen scoped BigOperators\nopen Matrix\n\nnoncomputable def QuadrupoleDraft.casimir (j : ℝ) : ℝ := j * (j + 1)\n\nnoncomputable def QuadrupoleDraft.commutator {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ := A * B - B * A\n\n/-- The three cyclic equations imply the complete epsilon_abc commutation law. -/\nnoncomputable def QuadrupoleDraft.spinRelations {d : ℕ} (j : ℝ) (J : Fin 3 → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (J a)ᴴ = J a) ∧\n  QuadrupoleDraft.commutator (J 0) (J 1) = Complex.I • J 2 ∧\n  QuadrupoleDraft.commutator (J 1) (J 2) = Complex.I • J 0 ∧\n  QuadrupoleDraft.commutator (J 2) (J 0) = Complex.I • J 1 ∧\n  (∑ a, J a * J a) = (QuadrupoleDraft.casimir j : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ)\n\nnoncomputable def QuadrupoleDraft.Q {d : ℕ} (j : ℝ) (J : Fin 3 → Matrix (Fin d) (Fin d) ℂ)\n    (a b : Fin 3) : Matrix (Fin d) (Fin d) ℂ :=\n  (1 / 2 : ℂ) • (J a * J b + J b * J a) -\n    (if a = b then (QuadrupoleDraft.casimir j / 3 : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ) else 0)\n\nnoncomputable def QuadrupoleDraft.sumSquares {d : ℕ} (j : ℝ) (J : Fin 3 → Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ := ∑ a, ∑ b, QuadrupoleDraft.Q j J a b * QuadrupoleDraft.Q j J a b\n\n\n/-- General finite-dimensional spin-Casimir normalization, including the zero boundary. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d → ∀ (j : ℝ), 0 ≤ j →\n    ∀ J : Fin 3 → Matrix (Fin d) (Fin d) ℂ, QuadrupoleDraft.spinRelations j J →\n      QuadrupoleDraft.sumSquares j J =\n        ((QuadrupoleDraft.casimir j * (4 * QuadrupoleDraft.casimir j - 3) / 6 : ℝ) : ℂ) •\n          (1 : Matrix (Fin d) (Fin d) ℂ) ∧\n      ((j = 0 ∨ j = 1 / 2) → QuadrupoleDraft.sumSquares j J = 0)\n",
+    "review": {
+      "source_statement": "Canonical #251 in full: the general Hermitian spin/Casimir identity, rather than only the numerical C=20 spin-four normalization, with spin-zero and spin-half boundaries retained.",
+      "definitions": "Axes are Fin 3 in x,y,z order. Three explicitly oriented cyclic commutator identities yield the full Levi-Civita law by antisymmetry and zero diagonal. j is any nonnegative real parameter for which the representation exists, and C=j(j+1). This includes every physical nonnegative half-integer spin and does not presume irreducibility. Q is the exact symmetric traceless matrix and sumSquares sums all nine ordered pairs.\n\nOriginal author quantifier reading: Every finite d>0, every j≥0 and every Hermitian matrix triple satisfying the full commutator/Casimir hypotheses. No dimension=2j+1, fixed-spin, covariance witness, irreducibility or nonzero quadrupole premise is added.",
+      "hypotheses": "Hermitianity, the three cyclic su(2) commutators and scalar Casimir C=j(j+1) are all explicit. Quantification over real j is a harmless algebraic generality: the proof uses only C, and it asserts no representations exist at non-spin values.\n\nOriginal author boundary reading: j=0 gives C=0; j=1/2 gives C=3/4; both produce zero. Reducible representations with the same scalar Casimir are allowed. The empty zero-dimensional representation is excluded as a physical spin space; adding it would only give the tautological zero-matrix identity, with no effect on the useful positive-dimensional claim.\n\nOriginal author nonvacuity reading: j=0 is realized by Jx=Jy=Jz=0 in every positive d. j=1/2 is realized in d=2 by the three Pauli matrices divided by two. The explicit spin-four matrices in Section 1 give j=4,C=20 and nonzero normalization 770/3. These show both zero and nonzero sides are realizable.",
+      "conclusion": "The exact matrix identity ΣQ²=C(4C−3)I/6, together with its zero-value specializations at j=0 or 1/2. No channel construction, CPTP assertion, or division by the scalar is included in this independent lemma.",
+      "correspondence": "The full raw TeX is byte-identical to anticoherence-note/note.tex in the downloaded exact DOI version-4 source archive. Explicit zero clauses are algebraic specializations of the same source formula and resolve the canonical request boundary; they are not separate unsupported assertions.\n\nOriginal author dependency reading: The complete source proves the double commutator Σₐ[Jₐ,[Jₐ,Jᵦ]]=2Jᵦ directly from the spin relations. Expanding yields ΣₐJₐJᵦJₐ=(C−1)Jᵦ; four symmetric-product sums give (C²−C/2)I and removing C²I/3 gives the target. Only finite noncommutative algebra and scalar arithmetic are needed.",
+      "scope": "Priority: a short independent algebraic supplier for quadrupole channel normalization and related spin tasks, with no dependence on formalizing trace distance, partial traces or finding a counterexample. Existing fixed-spin covariance statements do not by themselves provide this general Casimir identity.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending.",
+      "reviewer": "codex-source-decomposition-theory-20261130-request-251"
+    }
+  },
+  "sources": {
+    "note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/10.5281-zenodo.23884884/6e0c87e41c581fd4e48baf22546173818331865d/manuscript/anticoherence-note/note.tex",
+      "sha256": "a1a8ce59025f1aae5647ac478ca77d4937f808dd35814cc4d5af75e273119096",
+      "revision": "6e0c87e41c581fd4e48baf22546173818331865d",
+      "locator": "Version-4 note, Section 2 Lemma 1 normalization and complete double-commutator proof",
+      "read_scope": "Full standalone TeX manuscript including definitions, proofs, coverage and bibliography; no TeX input/include dependencies"
+    }
+  },
+  "clauses": [
+    {
+      "id": "general-casimir-identity",
+      "source": "note.tex",
+      "excerpt": "\\begin{lemma}\\label{lem:normalization}\nFor spin Casimir $C$, set $S_{ab}=(J_aJ_b+J_bJ_a)/2$ and\n$Q_{ab}=S_{ab}-(C/3)\\delta_{ab}\\id$. Then\n$\\sum_{a,b}Q_{ab}^2=C(4C-3)\\id/6$.\n\\end{lemma}\n",
+      "lean_fragment": "((QuadrupoleDraft.casimir j * (4 * QuadrupoleDraft.casimir j - 3) / 6 : ℝ) : ℂ)"
+    },
+    {
+      "id": "complete-spin-relations",
+      "source": "note.tex",
+      "excerpt": "The $J_a$ are Hermitian, satisfy $[J_a,J_b]=i\\sum_c\\epsilon_{abc}J_c$,",
+      "lean_fragment": "def QuadrupoleDraft.spinRelations"
+    },
+    {
+      "id": "zero-normalization-boundaries",
+      "source": "note.tex",
+      "excerpt": "$\\sum_{a,b}Q_{ab}^2=C(4C-3)\\id/6$.",
+      "lean_fragment": "((j = 0 ∨ j = 1 / 2) → QuadrupoleDraft.sumSquares j J = 0)"
+    }
+  ],
+  "reading": {
+    "en": {
+      "statement": "For any finite-dimensional Hermitian spin representation with cyclic su(2) commutators and Casimir C=j(j+1), the symmetric traceless quadrupoles Qₐᵦ=(JₐJᵦ+JᵦJₐ)/2−(C/3)δₐᵦI satisfy ΣₐᵦQₐᵦ²=C(4C−3)I/6. At spin zero and one-half the sum is zero, so no normalization divides by that scalar.",
+      "motivation": "This identity gives an exact trace-preserving normalization for quadrupole Kraus channels in every spin representation. It separates general algebra from the particular spin-four counterexample.",
+      "contribution": "Derive the double-commutator identity, reduce ΣₐJₐJᵦJₐ to (C−1)Jᵦ, expand the symmetric products and subtract the scalar trace part. Keep the zero cases without a hidden positivity or invertibility assumption.",
+      "credit": "The written Cartesian proof is Lemma 1 of the version-4 note by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). The spin-four counterexample was reconstructed from pre-existing upstream Lean work; this algebraic target does not reassign its authorship or claim a new counterexample."
+    },
+    "zh": {
+      "statement": "对满足循环 su(2) 对易关系、Casimir 为 C=j(j+1) 的任意有限维 Hermitian 自旋表示，定义对称无迹四极矩 Qₐᵦ=(JₐJᵦ+JᵦJₐ)/2−(C/3)δₐᵦI，则 ΣₐᵦQₐᵦ²=C(4C−3)I/6。自旋零和二分之一时该和为零，不允许暗中除以此归一化标量。",
+      "motivation": "该恒等式为任意自旋表示中的四极矩 Kraus 信道给出精确的保迹归一化，并把通用代数与具体自旋四反例分开。",
+      "contribution": "需要推出双重对易子恒等式，把 ΣₐJₐJᵦJₐ 化为 (C−1)Jᵦ，展开对称乘积，再减去标量迹部分。必须保留零值边界而不添加隐藏的正性或可逆性假设。",
+      "credit": "笛卡尔坐标证明见 Haobo Ma（Chrono AI）与 Wenlin Zhang（NUS 与 Chrono AI）第四版论文的引理 1。自旋四反例来自已有上游 Lean 工作的重构；本任务不重新分配该见证的署名，也不宣称新的反例。"
+    }
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "comparison": {
+    "scope": "Complete 360-line AnticoherenceSpinCovariance.lean read at the canonical pin. The larger AnticoherenceTraceDistanceRefutation source was not read in this preparation; no absence or complete-coverage claim is made about it.",
+    "url": "https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Quantum/Measurement/AnticoherenceSpinCovariance.lean",
+    "sha256": "01548967c09b0363bda5082d97af70bf15c3c85381e138e7b7b3af49c44d9571",
+    "declarations": [
+      "pauli_rotation: an SU(2) matrix induces real orthogonal Pauli-axis rotation",
+      "quadratic_rotation: general quadratic tensors with scalar trace part transform by R⊗R",
+      "collective_tensor_rotation: finite-qubit collective spins transform under tensor rotation"
+    ],
+    "exact_limit": "These inspected results address covariance under rotation and do not state a quadrupole sum-of-squares normalization from arbitrary Casimir. A complete review of the primary fixed-spin module and Mathlib remains needed before claiming there is no exact reusable general theorem."
+  },
+  "remaining": [
+    "Separate source auditor must read complete immutable sources, review every definition and clause, and emit own audit; this proposal is not that audit.",
+    "Actual Lean elaboration plus closed-Prop guard in the existing pinned Linux environment; no compiler was run here.",
+    "Protected maintainer admission and source-binding review; no registry, proof, credit or environment has been changed."
+  ],
+  "version_archive_comparison": {
+    "url": "https://zenodo.org/api/records/23884885/files/source-v4.zip/content",
+    "archive_sha256": "3348000be59f47cf185efbb70419f585656f0bd3a2a9746f7fa173b0a4f4cc52",
+    "member": "anticoherence-note/note.tex",
+    "member_sha256": "a1a8ce59025f1aae5647ac478ca77d4937f808dd35814cc4d5af75e273119096",
+    "byte_identical_to_raw_source": true
+  }
+}

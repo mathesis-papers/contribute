@@ -1,0 +1,567 @@
+{
+  "schema": "mathesis.target-priorities.v1",
+  "targets": {
+    "request-78": {
+      "request": 78,
+      "target_digest": "08a7a8e0c7c7a18a4eb84c00382514656c43885446c496b6fbdfc06889ff11d1",
+      "canonical_source_digest": "124742de3e14f9f6a0608c9a21f78f201d5236c74e2ca4572b4cd2d74c2e9080",
+      "priority": "deep",
+      "why": {
+        "en": "The dimension-independent 1/144 gap is the source's quantitative input from exact obstruction to closure separation. This target isolates that lemma without adding the later thermal-model consequences.",
+        "zh": "与维数无关的1/144界是原文从精确不可实现走向闭包分离的关键输入；本批没有把后续热模型一并塞入此目标。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Normalized Hilbert–Schmidt norms, operator-norm estimates and residual expansions",
+          "Finite complex matrices, conjugate transpose, triangle inequalities and real square roots"
+        ],
+        "zh": [
+          "数学背景：矩阵trace范数与算子范数；残差平方展开；统一定量不等式",
+          "Lean 背景：有限矩阵与conjTranspose；范数不等式；实数平方根和有界有限最大值"
+        ]
+      },
+      "effort": {
+        "en": "A focused written argument with substantial matrix-norm foundations and exact constant control; every positive matrix size g remains included.",
+        "zh": "书面论证集中，形式化难点在矩阵范数基础与常数控制；覆盖所有g≥1。"
+      }
+    },
+    "request-97": {
+      "request": 97,
+      "target_digest": "4e39f1c6167a2175ab3f6697e0e1204e02bd761d0557ee48940cd0e51a9ecfb9",
+      "canonical_source_digest": "0830828d3399c63dcc083da8bd9c7e61dd473a9d0bc01abdebe7b71e642bac79",
+      "priority": "start_here",
+      "why": {
+        "en": "An admitted, open fixed target with four explicit conclusions. A bounded modular certificate offers a concrete entry, provided the doubling chain is connected to the original recurrence and both proper-factor bounds are proved.",
+        "zh": "固定目标已可接收证明，四个结论明确；有限模数链可先做出可核对的进展。仍须把倍增链连接回原始递推，并证明因子严格介于1和候选之间。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Second-order recurrences, divisibility and monotonicity",
+          "Lean natural-number induction, modular arithmetic and kernel-checked finite certificates"
+        ],
+        "zh": [
+          "数学背景：二阶整数递推与倍增恒等式；整除、模运算和严格单调性",
+          "Lean 背景：Nat递推归纳及自然减法边界；Nat.ModEq/整除转换；有限证书的内核可检验证明与Nat.Prime"
+        ]
+      },
+      "effort": {
+        "en": "A fixed arithmetic certificate with a substantive recurrence bridge; the index 65536 requires structured computation rather than direct expansion.",
+        "zh": "结论范围固定；关键是递推桥接与有限算术证书，指数65536不能视为普通小整数示例。"
+      }
+    },
+    "request-251": {
+      "request": 251,
+      "target_digest": "4500db7e4d2bda11c8ef6e5f118ae22e0f7bd02f7598385f529bc79ffffd130c",
+      "canonical_source_digest": "74ba57ad89c36db1f7d0f832b5d5d5f24dd36237b289eda2cda28ce2e0131372",
+      "priority": "start_here",
+      "why": {
+        "en": "A focused noncommutative-algebra preparation route: general Casimir identities supply quadrupole Kraus normalization independently of a particular spin counterexample. The source audit supports the exact draft.",
+        "zh": "一般Casimir代数可从特定自旋反例中抽离，供应四极矩Kraus归一化。当前独立审计已支持精确候选；可作为偏矩阵代数的集中准备入口，仍须实际编译与protected准入。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "su(2) commutators, Casimir identities and Hermitian quadratic tensors",
+          "Noncommutative matrix expansion, finite triple sums and real/complex scalar conversions"
+        ],
+        "zh": [
+          "数学背景：su(2)对易子与Casimir；非交换多项式展开；Hermitian二次张量",
+          "Lean 背景：Matrix环与非交换恒等式；有限三指标求和；实/复标量与Hermitian"
+        ]
+      },
+      "effort": {
+        "en": "Finite algebra and index sums; retain the zero scalar at spin zero and one-half rather than dividing by it.",
+        "zh": "书面论证集中于非交换代数和有限指标求和；必须保留自旋0与1/2的零标量边界，不能隐含除以该标量。"
+      }
+    },
+    "request-274": {
+      "request": 274,
+      "target_digest": "44eefe75ac8a5daa2b08aedd5d3f51b7810df316fb93d470683fed1f2e8ab012",
+      "canonical_source_digest": "9ac25bc6f10b2e3f919a56fc061b74f84ff0d914228a1ac972bad31ed7537929",
+      "priority": "deep",
+      "why": {
+        "en": "This supplies request #275's all-state projection interval and actual endpoint witnesses. It also retains all-length real-projection attainment, strict increase, the scalar limit and asymptotics, beyond a three-projection counterexample.",
+        "zh": "为275供应全部密度态区间和真实端点；其自身还包含全长度实投影构造、严格递增常数、极限和渐近，不能按单个三投影反例安排工作。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Jordan nesting, PSD spectral bounds, mixed states and real projection constructions",
+          "Finite-dimensional trace inequalities, recursive matrices, limits and asymptotics"
+        ],
+        "zh": [
+          "数学背景：Jordan嵌套与PSD谱界；混合态界和实投影构造；标量递推极限与渐近",
+          "Lean 背景：有限维Hermitian/PSD序与trace；纯态和投影见证；递归矩阵表达式；Filter/Tendsto与渐近"
+        ]
+      },
+      "effort": {
+        "en": "A larger complete dependency chain: finite-length bounds, attainment and the limiting arguments all remain required.",
+        "zh": "本批较大的完整定理；有限长度界、达到性和极限依赖链均不可省略。"
+      }
+    },
+    "request-275": {
+      "request": 275,
+      "target_digest": "e7afc41d043849c6f5d3565f5bc4c5c54cfe5e1dcb7d30851063de7a48d345fc",
+      "canonical_source_digest": "3a3b77c282fe065958566f74e31ce2ccaa8647954be85f3dac5a11541f00b471",
+      "priority": "next",
+      "why": {
+        "en": "The interval bounds and attaining projection witnesses from request #274 transfer to positive contractions by spectral-threshold convex decomposition and multilinearity. Its scalar asymptotics are not needed for this transfer.",
+        "zh": "274的区间界和实际端点见证到位后，谱阈值凸分解与多线性就把全部区间传到一般测量效应。无需把274的标量渐近部分当作此桥接的前提。"
+      },
+      "dependencies": [
+        "request-274"
+      ],
+      "prerequisites": {
+        "en": [
+          "Finite spectral decomposition, threshold projections and convex combinations",
+          "Hermitian spectra, PSD order, multilinearity and explicit endpoint witnesses"
+        ],
+        "zh": [
+          "数学背景：有限谱分解；阈值投影和凸组合；Jordan期望的多线性",
+          "Lean 背景：Hermitian有限谱；PSD序与有限凸组合；多线性展开和端点见证"
+        ]
+      },
+      "effort": {
+        "en": "A finite spectral bridge after the required bounds and witnesses; citing a missing supplier cannot complete it.",
+        "zh": "供应界和见证后的有限谱桥接；若缺274的相关部分，不能仅凭一句引用完成。"
+      }
+    },
+    "request-552": {
+      "request": 552,
+      "target_digest": "34e8dd2fa1a366fab3754db2ced77ef4b1d330151dde608624cc286e42c4e33f",
+      "canonical_source_digest": "6353b199ad813cee9e13945899cdffe81688bdec61bda1671147615ee74c392a",
+      "priority": "next",
+      "why": {
+        "en": "Equality of Gram matrices transports complete labelled POVM statistics across different ambient dimensions. This supplies the arbitrary-ensemble step in request #554 and later direct-sum arguments.",
+        "zh": "为不同维数系综提供统一测量传递接口；554的任意环境维数最优值证明直接用到这种Gram传递，原文的直和与平坦族论证也复用它。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Finite-dimensional Gram maps, positive operators and POVMs",
+          "Linear isometries, positive-semidefinite matrices, finite operator sums and set equality"
+        ],
+        "zh": [
+          "数学背景：有限维Gram与核空间；正算符、正交投影和POVM；最优成功率",
+          "Lean 背景：有限维内积空间与线性等距；Matrix.PosSemidef或对应二次型；有限算符和与Set等式"
+        ]
+      },
+      "effort": {
+        "en": "A foundational linear-algebra theorem: full probability tables, both directions and different ambient dimensions go beyond a same-dimension unitary statement.",
+        "zh": "有限维线性代数供应定理；全概率表、双向传递和不同维数比单个酉矩阵结论更广。"
+      }
+    },
+    "request-554": {
+      "request": 554,
+      "target_digest": "4ebb1f72e6ecbfcf449a13fa5e3d7b05302c9fdc01c7a87fbc14952010a836f6",
+      "canonical_source_digest": "a668e4c43ccab8dd61953a6c596de29331a9bbdd9a6be23595cbfb6ddac27208",
+      "priority": "next",
+      "why": {
+        "en": "Use request #552 to pass between arbitrary ensembles and their Gram model. A square-root measurement and matching PSD certificate give the attained optimum; monotonicity supports the source's scalar optimization.",
+        "zh": "552提供任意系综与Gram模型间的传递；随后平方根测量和PSD对偶证书给出完整最优值，正重叠区间的单调性支持原文标量优化。"
+      },
+      "dependencies": [
+        "request-552"
+      ],
+      "prerequisites": {
+        "en": [
+          "Gram spectra, PSD square roots, measurement certificates and radical inequalities",
+          "Hermitian spectral calculus, trace sums, attainment and real square-root monotonicity"
+        ],
+        "zh": [
+          "数学背景：PSD平方根和Gram谱；测量上界证书；平方根公式及单调性",
+          "Lean 背景：Hermitian谱/PSD平方根；有限trace求和；Real.sqrt导数或等价不等式；最优值达到性"
+        ]
+      },
+      "effort": {
+        "en": "A full optimum and certificate theorem including negative overlaps and singular endpoints; the positive-overlap case alone is incomplete.",
+        "zh": "完整最优值与证书定理；包含负重叠和奇异端点，不能只重做正重叠特例。"
+      }
+    },
+    "request-563": {
+      "request": 563,
+      "target_digest": "669eec3f275db0c5fcff5dd1107741693a47cf2a30ed2ed8c32ab70cd910f2a3",
+      "canonical_source_digest": "bcdbce5a579b1d02b652d024985509dd8256b605e059085e2a8f91803c411045",
+      "priority": "start_here",
+      "why": {
+        "en": "The admitted coefficient lemma is a reusable starting point: binomial divisibility and low-degree truncation supply the integral construction in request #565 and its later feedback extension.",
+        "zh": "固定目标已开放，书面证明入口清楚：先做二项式系数整除，再处理B=1+U的低次项。它直接供应565的整系数构造，并通过构造方法支持570。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Coprime cancellation, factorial divisibility and binomial expansion",
+          "Mathlib PowerSeries coefficients, truncation and integer/natural-number conversions"
+        ],
+        "zh": [
+          "数学背景：二项式系数恒等式；互素消去与阶乘整除；形式幂级数的次数截断",
+          "Lean 背景：Nat.Coprime与Int整除桥接；Finset二项式展开；PowerSeries.coeff和X幂整除"
+        ]
+      },
+      "effort": {
+        "en": "A short written argument with coefficient and coercion work in Lean; retain exponent one, composite exponents and the top degree j=N.",
+        "zh": "书面证明较短，Lean工作集中在整数/自然数转换及系数截断；必须覆盖m=1、合数m和j=N。"
+      }
+    },
+    "request-565": {
+      "request": 565,
+      "target_digest": "5d5cc32a033fb6195cc4c20655cef16b2a36da521421ad5d29865351bd5758b2",
+      "canonical_source_digest": "e3715b1c598eabd621bec353fead3f9fe32ea9140257c28b8e9f09305ecec835",
+      "priority": "next",
+      "why": {
+        "en": "Build on request #563's coefficient congruence to obtain the unique rational series, integral lifting and logarithmic divisibility. Its coefficient-by-coefficient construction is the method reused by request #570.",
+        "zh": "从563的系数同余进入全级数构造，统一有理唯一性、整数提升和对数导数整除。它的逐次构造机制是570反馈移位的来源。"
+      },
+      "dependencies": [
+        "request-563"
+      ],
+      "prerequisites": {
+        "en": [
+          "Triangular coefficient construction, strong induction and formal logarithmic derivatives",
+          "PowerSeries coefficient stability, integral lifting, extensionality and derivative identities"
+        ],
+        "zh": [
+          "数学背景：逐项三角构造；系数稳定性和强归纳；形式逆与对数导数",
+          "Lean 背景：PowerSeries.mk/coeff/map；整数除法的整除证明；强归纳与系数外延；导数乘法恒等式"
+        ]
+      },
+      "effort": {
+        "en": "An infinite coefficient construction with rational uniqueness and integral lifting; the short congruence lemma is an input rather than the entire theorem.",
+        "zh": "完整无限系数构造；短同余引理只是输入，必须同时保留有理唯一性和整数提升。"
+      }
+    },
+    "request-570": {
+      "request": 570,
+      "target_digest": "23f97850294955011fede6db9995e4b1ec3690ee561c11b75e5df8317fde0cb7",
+      "canonical_source_digest": "87939e54676a9883a8cf7b391a5a6c1d2178853e462c15193504716d4e37c6a7",
+      "priority": "next",
+      "why": {
+        "en": "Reuse request #565's triangular construction method and request #563's congruence for feedback depending only on earlier coefficients, then include rational uniqueness for the fixed-prime specialization.",
+        "zh": "复用565的三角构造方法和563的同余，把只依赖早先系数的反馈项放进递推，并补足固定素数源在Q中的唯一性。"
+      },
+      "dependencies": [
+        "request-565"
+      ],
+      "prerequisites": {
+        "en": [
+          "Feedback in triangular recurrences and prescribed-diagonal congruences",
+          "Local coefficient dependence, rational uniqueness, integral lifting and formal derivatives"
+        ],
+        "zh": [
+          "数学背景：三角递推的反馈项；指定对角项同余；固定素数日程",
+          "Lean 背景：系数局部依赖；形式级数有理唯一性；整数提升与导数"
+        ]
+      },
+      "effort": {
+        "en": "A construction extension after the suppliers; retain arbitrary coprime positive composite exponents, signed c and shifts, and the fixed-source first index.",
+        "zh": "供应构造机制后的推广；任意正合数指数、带符号c/t_n以及固定源n=1均保留。"
+      }
+    },
+    "request-581": {
+      "request": 581,
+      "target_digest": "f0836a78c143663ec6ded4fc79dd3df590308d5ebbe0abfc6f6f3d90f592bf0b",
+      "canonical_source_digest": "2971ae0c01d34148dcfe1379a5a449b76180f143298310004c706a4952892ff9",
+      "priority": "deep",
+      "why": {
+        "en": "Glaisher's classical prime-cube congruence supplies the nontrivial large-prime direction in the exact remainder classification. The inspected weaker growth theorem uses only the remainder range and cannot supply it.",
+        "zh": "原文精确余数分类的非平凡大素数方向依赖此经典同余；既有弱增长定理仅用余数范围，不能供应它。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Harmonic-sum congruences modulo primes and prime squares",
+          "Modular units, coprime denominators, binomial products and control of higher terms"
+        ],
+        "zh": [
+          "数学背景：Wilson之外的调和和同余；模p和模p²的单位运算；二项式乘积",
+          "Lean 背景：ZMod/局部模单位；分母互素与同余提升；有限乘积的高次项控制"
+        ]
+      },
+      "effort": {
+        "en": "A complete classical congruence with substantial modular infrastructure; do not divide by n or reduce the conclusion to modulus p.",
+        "zh": "经典完整同余；短书面证明需要较多模算术结构，不能除以n或只证明模p。"
+      }
+    },
+    "request-590": {
+      "request": 590,
+      "target_digest": "d491afb2f0cf6edbb9a454bf42de1298680d1385540bf74fc4e83aa4139f5504",
+      "canonical_source_digest": "865bcc70619cbafb2eba6c6cbc81a85eb30fe1e48045f250c5701c73fbaf32b5",
+      "priority": "deep",
+      "why": {
+        "en": "Complete the signed model, base dependence, fourth column and small-prime parity exceptions together. Reuse the inspected natural-row base-two slice while retaining every converse and exceptional case.",
+        "zh": "一个完整目标同时解决带符号模型、底数依赖、第四列以及小素数奇偶例外；直接复用已知自然行b=2切片，避免只完成容易的素数余数。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Formal logarithms, signed binomial coefficients and factorial divisibility",
+          "PowerSeries.logOf, integer/natural conversions, Wilson/Fermat congruences and parity cases"
+        ],
+        "zh": [
+          "数学背景：形式对数与带符号二项式；阶乘整除；Wilson/Fermat与整数奇偶",
+          "Lean 背景：PowerSeries.logOf及逆；Int/Nat系数转换；分情况同余和整除iff"
+        ]
+      },
+      "effort": {
+        "en": "A multi-part classification: the model bridge, reverse tests and all small-prime exceptions belong to one complete target.",
+        "zh": "多部分完整分类；必须把模型桥接、反向判据和所有异常小素数一起保留。"
+      }
+    },
+    "request-622": {
+      "request": 622,
+      "target_digest": "8ef32e9d53b44537a74717a64a06ffe6f3e8672f6ff509635b16f635619f26b1",
+      "canonical_source_digest": "37011fa75f32cfd54f41d110a7cd3d896601107e8b3af135e075671b127213f1",
+      "priority": "start_here",
+      "why": {
+        "en": "Separate the reusable algebra from the source's transfer matrices: eventual recurrence makes R·F polynomial, coprimality forces D to divide R, and taking R=D attains the minimum order.",
+        "zh": "把代数论证从实例转移矩阵中抽离：最终递推使RF为多项式，互素性给出D|R，随后同时得到下界和达到。可用于原文三个宽六生成函数。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Polynomial coprimality, Bezout and eventual recurrences",
+          "Polynomial/PowerSeries embeddings, coefficient convolution, natDegree and IsLeast"
+        ],
+        "zh": [
+          "数学背景：多项式互素与Bezout；形式级数有限卷积；最终成立的递推",
+          "Lean 背景：Polynomial与PowerSeries嵌入；coeff卷积有限和；IsCoprime整除及natDegree；IsLeast"
+        ]
+      },
+      "effort": {
+        "en": "A focused algebraic theorem without rebuilding the large transfer matrix; zero order, polynomial series and finite exceptional prefixes remain part of the proof.",
+        "zh": "集中代数定理；不需要重建大转移矩阵，但需完整处理零阶、多项式级数和有限异常前缀。"
+      }
+    },
+    "request-827": {
+      "request": 827,
+      "target_digest": "c37317190191e650f38b02a2038189c9dc6dab721dc41b353d38906c578ddd49",
+      "canonical_source_digest": "6dd944204764cb13a7d76644d3c1b6647b77dd92356835cdd3278acc21f41f2c",
+      "priority": "deep",
+      "why": {
+        "en": "The rectangular row criterion and permutation statement for every extremal matrix go beyond the inspected square result. The theorem connects Hall's condition, attainment and sharp counterexamples for incidence matrices.",
+        "zh": "方形既有结果未给出长方形行判据和所有极值矩阵的置换结论；本目标把Hall接口与达到性、尖锐反例连接起来，便于关联矩阵使用。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Hall matching, binary matrices, extremal counting and injection extension",
+          "Finite cardinalities, Boolean matrix counts, IsGreatest/IsLeast and permutations"
+        ],
+        "zh": [
+          "数学背景：Hall匹配；二元矩阵与极值计数；单射延拓为置换",
+          "Lean 背景：Finset基数与Hall；Bool矩阵计数；有限IsGreatest/IsLeast；Equiv.Perm"
+        ]
+      },
+      "effort": {
+        "en": "A complete finite-combinatorial theorem with separate criterion, threshold, all-extremizer and two-row-exception clauses.",
+        "zh": "有限组合全定理；判据、阈值、每个极值矩阵和两行反例是独立必需条款。"
+      }
+    },
+    "request-839": {
+      "request": 839,
+      "target_digest": "157d3e2708b0f965c1db1298cdba01d68921e24e85ee7a2ddc22dcd2d8f460a7",
+      "canonical_source_digest": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
+      "priority": "deep",
+      "why": {
+        "en": "An arbitrary-group near-closure theorem and inclusion-exclusion supply a quantitative constraint on local Cayley realizations. The inspected abelian (5,5) refutation cannot replace the uniform bound 256.",
+        "zh": "任意群的近闭包命题和容斥计数共同供应局部图实现的必要约束；已有(5,5)交换群反驳不能代替统一256界。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Finite-group translations, symmetric differences and approximate-subgroup stability",
+          "Bijections for finite set counts, real error bounds and exact integer quadratic inequalities"
+        ],
+        "zh": [
+          "数学背景：有限群平移与对称差；近子群稳定性；容斥与精确二倍计数",
+          "Lean 背景：有限群Set计数；平移双射；实数误差界与整数二次不等式"
+        ]
+      },
+      "effort": {
+        "en": "A quantitative argument with a substantial stability lemma; retain noncommutative groups, the x=0 boundary and the doubled expression for odd r·x.",
+        "zh": "依赖较深稳定性引理的完整定量论证；必须保留非交换范围和奇数rx的二倍表达式。"
+      }
+    },
+    "request-841": {
+      "request": 841,
+      "target_digest": "2fd6147c0ae4c57d7d02c44e1b458726eb362ef89f69b5b4179ded78f6376e7d",
+      "canonical_source_digest": "97b01cec59397cd1c1cef28a4e8c96c4f71518aaef3d726dc1cae0a9c35a21a0",
+      "priority": "deep",
+      "why": {
+        "en": "A cardinality bound or unordered bijection cannot supply comparison of generated ideals. The complete product-order decomposition preserves and reflects inclusion for maximum Boolean families.",
+        "zh": "最大基数或集合双射还不能供应生成理想的比较操作；本目标提供完整乘积分解和保序/反映，适用于有限分配格的下集表示。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Finite-poset downsets and upsets, maximal elements and product orders",
+          "Set complements and finite cardinalities, subtypes, inverse maps and order isomorphisms"
+        ],
+        "zh": [
+          "数学背景：有限偏序上下集；布尔族与极大元；乘积序同构",
+          "Lean 背景：Set补集/交并与有限基数；子类型与逆映射；OrderIso或等价关系式；空乘积"
+        ]
+      },
+      "effort": {
+        "en": "A complete classification and order structure; preserve the empty poset and empty product as well as nonempty examples.",
+        "zh": "完整分类与序结构；不是大小界或无序双射，空偏序集是目标的一部分。"
+      }
+    },
+    "request-843": {
+      "request": 843,
+      "target_digest": "ffa73cb018838c1dcbfac135f62bb64d28829780535c67148a713756cd11f5bb",
+      "canonical_source_digest": "04db15178e6790d78a9b4fcd68bbbe429a324e8e4d81384b51611a32a0170c9e",
+      "priority": "start_here",
+      "why": {
+        "en": "The inspected existing unnormalized shift theorem supplies the main result. This target adds the exact definition, phase, nonzero-coordinate and normalization bridges, and supplies request #845.",
+        "zh": "已审计的既有非归一化result供应主要数学结论；当前任务是把定义、相位、非零坐标及归一化分式准确接上，不应重复宣称证明新的SIC猜想。它供应845。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Complex inner-product scaling and positive normalization",
+          "Reuse across definitions, finite overlap sums and complex division"
+        ],
+        "zh": [
+          "数学背景：复内积的标量缩放；正范数和非零坐标",
+          "Lean 背景：跨模块定义等价；矩阵重叠与有限和桥接；复数除法和正平方根"
+        ]
+      },
+      "effort": {
+        "en": "A focused bridge to an existing theorem; its exact closed target still requires a proof, pinned elaboration and admission.",
+        "zh": "定义与归一化桥接；主要供应定理已存在，但当前闭合命题仍需真正形式化、编译和准入。"
+      }
+    },
+    "request-844": {
+      "request": 844,
+      "target_digest": "e0063db72a1055e9df61de4e7fb49ee700a7915b220f75db5c0f81369f3e5efc",
+      "canonical_source_digest": "9e61bdda16980765319ac39c2b26ba551b6171349388fe314307af2ff66a5161",
+      "priority": "start_here",
+      "why": {
+        "en": "A focused entry to this source's phase conventions: finite character orthogonality computes the exact clock overlap without a SIC premise. Preserve Bengtsson–Grassl's attribution for the known formula.",
+        "zh": "只需范数和有限循环特征正交性，且不需要SIC假设；适合作为这一组相位约定的首个可审查桥接。原文及审计保留BG已有公式的署名。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Finite cyclic characters and complex-vector normalization",
+          "ZMod character sums, conjugation, normSq and real/complex coercions"
+        ],
+        "zh": [
+          "数学背景：有限循环群特征正交性；复向量范数与归一化",
+          "Lean 背景：ZMod与stdAddChar；有限复数和、conj与normSq；正实数/复数标量转换"
+        ]
+      },
+      "effort": {
+        "en": "One finite Fourier calculation; exact phase conventions and the positive real value require more than an overlap-modulus calculation.",
+        "zh": "单个有限Fourier计算；定义约定和精确正实数值比模长结论更重要。"
+      }
+    },
+    "request-845": {
+      "request": 845,
+      "target_digest": "f6462713cfc37afa41394941015eed79272406eb5ae4f52bf7d57de53fd968aa",
+      "canonical_source_digest": "a281d8c9be704ffc6d19acf180c3220ca8ff67f621e996b020d16013b5a0c9f7",
+      "priority": "next",
+      "why": {
+        "en": "After the normalized shift supplier in request #843, or a proved equivalent, finite character projection and removal of the b=0 term yield the exact signed Weyl sum. This is a phase-convention bridge.",
+        "zh": "843或等价既有移位供应结果到位后，有限特征投影与b=0项相减给出精确带符号结论；它是相位约定桥接，不是又一个模长结论。"
+      },
+      "dependencies": [
+        "request-843"
+      ],
+      "prerequisites": {
+        "en": [
+          "Invertibility of two modulo odd integers and finite character projection",
+          "ZMod units, conjugate reflection, finite-sum removal and displacement phases"
+        ],
+        "zh": [
+          "数学背景：奇数模数中2可逆；有限特征投影；复共轭反射",
+          "Lean 背景：ZMod单位与逆；Finset求和删项；相位标量与矩阵位移定义桥接"
+        ]
+      },
+      "effort": {
+        "en": "A focused phase sum once its supplier is available; include composite odd dimensions and the negative sign, rather than only a modulus.",
+        "zh": "供应后较集中的相位求和；复合奇数维也必须包含。"
+      }
+    },
+    "request-846": {
+      "request": 846,
+      "target_digest": "2a6d5b65187e50a37a235d28a268d8fbcc1cef08cf732b257debd3d60c64202f",
+      "canonical_source_digest": "2c4352868e1188613bee7579b6aa703933befeb393c39656ef8ce22165c003ad",
+      "priority": "next",
+      "why": {
+        "en": "The half-period provides a precise even-dimensional boundary using Fourier suppliers that do not assume odd dimension. Retain the 2022 real-fiducial attribution separately from the note's direct cyclic argument.",
+        "zh": "半周期给出明确的奇偶边界，且可复用不要求奇数维的Fourier前置引理。先行2022实fiducial结果署名已修订并经当前审计绑定支持；它适合作为熟悉本组定义后的范围桥接。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Half-periods in even cyclic groups and Fourier aggregate bounds",
+          "ZMod counting, squares of purely imaginary unit numbers and strict real inequalities"
+        ],
+        "zh": [
+          "数学背景：偶数循环群半周期；Fourier聚合与实部上界；先行实fiducial定理的范围",
+          "Lean 背景：ZMod偶维半周期计数；单位模纯虚数平方；有限项实部界和严格不等式"
+        ]
+      },
+      "effort": {
+        "en": "A parity boundary for the cyclic ansatz, with prior-source credit; it does not assert nonexistence of general even-dimensional SICs.",
+        "zh": "已知数学的奇偶边界桥接；范围限于循环ansatz，不是一般偶维SIC不存在。"
+      }
+    },
+    "request-848": {
+      "request": 848,
+      "target_digest": "5554f518dda866c1c45010cc06e278e75de2b061974fb37f26970dace32caa5a",
+      "canonical_source_digest": "9686209d9730d7919f8a0507295ec52adcc8ed1e5d1adcf15d563241d1daa422",
+      "priority": "next",
+      "why": {
+        "en": "Supply the exact error identity without a SIC assumption, together with both directions of its aggregate criterion. Request #849 uses the identity component for quantitative stability.",
+        "zh": "这一组的精确供应恒等式：同时保留平方误差恒等式和聚合条件的正反两向；849的均方稳定性直接使用恒等式部分。"
+      },
+      "dependencies": [],
+      "prerequisites": {
+        "en": [
+          "Finite Fourier autocorrelation, conjugate reflection and nonnegative square sums",
+          "ZMod reindexing, finite complex sums, real parts and normSq expansions"
+        ],
+        "zh": [
+          "数学背景：有限Fourier自相关；复共轭反射与中点重排；非负平方和和充要条件",
+          "Lean 背景：ZMod置换重索引；有限复数和取实部；normSq展开与非负和"
+        ]
+      },
+      "effort": {
+        "en": "A complete exact identity and equivalence; a theorem requiring a SIC premise does not discharge this target.",
+        "zh": "完整精确恒等式与iff；没有SIC前提，不能直接把既有SIC专用result当作完成。"
+      }
+    },
+    "request-849": {
+      "request": 849,
+      "target_digest": "b9d92303317f8e68c8318b5fc3b87fb077242b94a53ccc8a3130b2ca0564702c",
+      "canonical_source_digest": "c224fe8e784dedb40ae985d8011f992bad0e6f362d96ce2c0412294837578357",
+      "priority": "next",
+      "why": {
+        "en": "Once request #848's exact identity is available, two finite-sum absolute-value bounds and normalization give mean-square stability. This isolates a useful quantitative follow-on from the full Fourier argument.",
+        "zh": "848的精确恒等式完成后，剩余核心是两个有限和的绝对值界、cos≤1和除以d−1；适合安排为同一来源中较集中的后续贡献。"
+      },
+      "dependencies": [
+        "request-848"
+      ],
+      "prerequisites": {
+        "en": [
+          "Finite-sum triangle inequalities, cosine bounds and positive denominators",
+          "Lean absolute sums, real inequalities and division by a positive number"
+        ],
+        "zh": [
+          "数学背景：有限和三角不等式；余弦绝对值界；正分母与误差界",
+          "Lean 背景：Finset.sum_le_sum/abs_sum；实数不等式和非空索引；正数除法保持不等式"
+        ]
+      },
+      "effort": {
+        "en": "A finite estimate with an exact-identity prerequisite; retain the factor 1+2C and the zero-error boundary.",
+        "zh": "依赖精确供应恒等式的有限估计；必须保留1+2C和ε=0，不重新承担整个Fourier恒等式。"
+      }
+    }
+  }
+}

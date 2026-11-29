@@ -1,0 +1,9 @@
+{
+  "number": 848,
+  "title": "[Formalization] Let d≥3 be odd and v satisfy the cyclic almost-flat reflection ansatz, without assuming SIC. Set C=√(d+1)+1, A_k=⟨v,X^(−2k)v⟩, … | No DOI | §1, equations (4)–(5) and (8), and §2, equations (14)–(15), are the source inputs; the strengthened ",
+  "body": "## Exact mathematical statement\n\nLet d≥3 be odd and v satisfy the cyclic almost-flat reflection ansatz, without assuming SIC. Set C=√(d+1)+1, A_k=⟨v,X^(−2k)v⟩, E_a(b)=|⟨v,X^aZ^bv⟩|²−C² for a≠0, P=Σ_(a≠0)E_a(0), and Q=d⁻¹Σ_(a≠0,b)cos(2πab/d)E_a(b). Then Σ_(k≠0)|A_k−Cv_k²|²=P+2CQ. Moreover, P≤0 and Q≤0 together hold if and only if A_k=Cv_k² for every k≠0.\n\n## Source and exact location\n\n- No DOI\n- arXiv: https://arxiv.org/abs/2512.13201v1\n- Public source: https://arxiv.org/abs/2512.13201v1\n- Source location: §1, equations (4)–(5) and (8), and §2, equations (14)–(15), are the source inputs; the strengthened conclusion is Proposition 3 of the note\n- Note location: Proposition 3, equation (6), and the converse paragraph after its proof\n\n## Why formalize it\n\nFormalizes the error identity outside the SIC case and isolates the two aggregate conditions equivalent to the phase equation.\n\n<!-- outreach-formalization:4c4226a4ad9e954e1422a75e662f9f5fad90b031c7b814fa34da6e2074051c7d -->",
+  "state": "open",
+  "updated_at": "2026-11-29T02:49:38Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/848",
+  "source_digest": "9686209d9730d7919f8a0507295ec52adcc8ed1e5d1adcf15d563241d1daa422"
+}

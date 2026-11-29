@@ -1,0 +1,9 @@
+{
+  "number": 844,
+  "title": "[Formalization] For an almost-flat vector v in cyclic dimension d≥2, ψ=v/√L satisfies ⟨ψ,Z^bψ⟩=1/√(d+1) for every b≠0, without a SIC hypothesis. | No DOI | §1, equation (6)",
+  "body": "## Exact mathematical statement\n\nFor an almost-flat vector v in cyclic dimension d≥2, ψ=v/√L satisfies ⟨ψ,Z^bψ⟩=1/√(d+1) for every b≠0, without a SIC hypothesis.\n\n## Source and exact location\n\n- No DOI\n- arXiv: https://arxiv.org/abs/2512.13201v1\n- Public source: https://arxiv.org/abs/2512.13201v1\n- Source location: §1, equation (6)\n- Note location: Section 2, first paragraph\n\n## Why formalize it\n\nSeparates the clock overlaps fixed by the coordinate magnitudes from the shift-overlap conclusion.\n\n<!-- outreach-formalization:786b84c5d9fa3c5c1f8c1db7a1927461ee7cc91e155816ffed0e7dafa77ef580 -->",
+  "state": "open",
+  "updated_at": "2026-11-29T02:37:48Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/844",
+  "source_digest": "9e61bdda16980765319ac39c2b26ba551b6171349388fe314307af2ff66a5161"
+}

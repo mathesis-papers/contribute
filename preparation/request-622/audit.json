@@ -1,0 +1,186 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 622,
+  "source_digest": "37011fa75f32cfd54f41d110a7cd3d896601107e8b3af135e075671b127213f1",
+  "proposal_digest": "83a69b8c267f361042b8686df2a071f9d88e0ba043764b43adc69a3c93588f33",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "eventual-polynomial",
+      "verdict": "matches",
+      "quantifiers": "The target ranges over every pair of rational polynomials N,D and every rational formal power series F with reduced denominator D and D(0)=1. It then covers every natural order bound r and every normalized recurrence polynomial R of degree <=r, with a freely chosen eventual cutoff. The denominator-attainment and least-order claims are conclusions for all such inputs.",
+      "definitions": "embed P is the formal series with coefficients P.coeff. embed D*F=embed N is the exact formal version of F=N/D because D(0)=1 makes D invertible. eventuallyRecurs spells out f_n+sum_(j=0 to r-1) R_(j+1)*f_(n-j-1)=0 eventually, with R_0=1 and degree R<=r. The condition n>=r only prevents truncated natural subtraction and is harmless for an eventual recurrence.",
+      "hypotheses": "IsCoprime N D and D coefficient0=1 are exactly reducedness and normalization. No proper-fraction degree assumption, nonzero numerator, recurrence from index zero, positivity of coefficients, transfer representation, or nonzero F is imposed. R_0=1 implies R nonzero; D_0=1 implies D nonzero, making natDegree the ordinary degree here.",
+      "conclusion": "For n>=r, degree R<=r identifies the target finite lag sum exactly with coefficient_n(embed R*F), since R_0=1 and higher R coefficients vanish. The eventual cutoff can be increased to max(K,r), so this coefficient vanishes eventually. A formal series with a finite tail of zeros is the embedding of a polynomial, exactly the RF polynomial step in the source.",
+      "boundary_cases": "Degree-zero D is allowed: normalization then gives D=1, F is a polynomial and the order-zero recurrence says its coefficients vanish eventually. For F=0, reducedness forces D to be the normalized unit1, again least order0. Improper rational expressions and arbitrary finite exceptional prefixes are allowed. The r=0 sum is empty; no invalid negative coefficient indices enter.",
+      "nonvacuity": "N=1,D=1-X,F=sum_(n>=0) X^n satisfies the hypotheses and has least eventual order1. N any polynomial,D=1 gives least order0. For N=1,D=(1-X)^2 the coefficients n+1 give an example with genuine denominator degree2. Thus the general result is not conditional on an unrealizable recurrence or a special finite transfer certificate.",
+      "dependencies": "The entire immutable 611-line source was independently read, including the final paragraph of Proposition 3 proof and later uses for all three width-six functions. The explicit recurrence implies R*F has only finitely many nonzero coefficients. If R*F=T is polynomial, then D*T=R*N; coprimality (Bezout over Q[X]) gives D|R. Nonzero D,R give degree D<=degree R<=r. Taking R=D makes D*F=N polynomial and supplies the denominator recurrence after the finite numerator prefix.",
+      "scope_and_credit": "This audits the general rational-series principle in Proposition 3 proof, not the numerical transfer certificate, gcd101 computation, concrete generating numerator or all sibling recurrences. The principle is standard algebra; the written argument is Ma (Chrono AI) and Zhang (NUS and Chrono AI), motivated by R. H. Hardin OEIS recurrence. Existing concrete Lean proof contributors retain their distinct credit."
+    },
+    {
+      "clause": "denominator-divisibility",
+      "verdict": "matches",
+      "quantifiers": "The target ranges over every pair of rational polynomials N,D and every rational formal power series F with reduced denominator D and D(0)=1. It then covers every natural order bound r and every normalized recurrence polynomial R of degree <=r, with a freely chosen eventual cutoff. The denominator-attainment and least-order claims are conclusions for all such inputs.",
+      "definitions": "embed P is the formal series with coefficients P.coeff. embed D*F=embed N is the exact formal version of F=N/D because D(0)=1 makes D invertible. eventuallyRecurs spells out f_n+sum_(j=0 to r-1) R_(j+1)*f_(n-j-1)=0 eventually, with R_0=1 and degree R<=r. The condition n>=r only prevents truncated natural subtraction and is harmless for an eventual recurrence.",
+      "hypotheses": "IsCoprime N D and D coefficient0=1 are exactly reducedness and normalization. No proper-fraction degree assumption, nonzero numerator, recurrence from index zero, positivity of coefficients, transfer representation, or nonzero F is imposed. R_0=1 implies R nonzero; D_0=1 implies D nonzero, making natDegree the ordinary degree here.",
+      "conclusion": "The conclusion explicitly contains D|R over Q[X], before the degree lower bound. From polynomial T=RF and DF=N one gets DT=RN in Q[X]; IsCoprime N D gives D|R by Bezout, without cancellation of F or N. This handles zero numerators and is stronger than merely restating degree18.",
+      "boundary_cases": "Degree-zero D is allowed: normalization then gives D=1, F is a polynomial and the order-zero recurrence says its coefficients vanish eventually. For F=0, reducedness forces D to be the normalized unit1, again least order0. Improper rational expressions and arbitrary finite exceptional prefixes are allowed. The r=0 sum is empty; no invalid negative coefficient indices enter.",
+      "nonvacuity": "N=1,D=1-X,F=sum_(n>=0) X^n satisfies the hypotheses and has least eventual order1. N any polynomial,D=1 gives least order0. For N=1,D=(1-X)^2 the coefficients n+1 give an example with genuine denominator degree2. Thus the general result is not conditional on an unrealizable recurrence or a special finite transfer certificate.",
+      "dependencies": "The entire immutable 611-line source was independently read, including the final paragraph of Proposition 3 proof and later uses for all three width-six functions. The explicit recurrence implies R*F has only finitely many nonzero coefficients. If R*F=T is polynomial, then D*T=R*N; coprimality (Bezout over Q[X]) gives D|R. Nonzero D,R give degree D<=degree R<=r. Taking R=D makes D*F=N polynomial and supplies the denominator recurrence after the finite numerator prefix.",
+      "scope_and_credit": "This audits the general rational-series principle in Proposition 3 proof, not the numerical transfer certificate, gcd101 computation, concrete generating numerator or all sibling recurrences. The principle is standard algebra; the written argument is Ma (Chrono AI) and Zhang (NUS and Chrono AI), motivated by R. H. Hardin OEIS recurrence. Existing concrete Lean proof contributors retain their distinct credit."
+    },
+    {
+      "clause": "attained-minimum",
+      "verdict": "matches",
+      "quantifiers": "The target ranges over every pair of rational polynomials N,D and every rational formal power series F with reduced denominator D and D(0)=1. It then covers every natural order bound r and every normalized recurrence polynomial R of degree <=r, with a freely chosen eventual cutoff. The denominator-attainment and least-order claims are conclusions for all such inputs.",
+      "definitions": "embed P is the formal series with coefficients P.coeff. embed D*F=embed N is the exact formal version of F=N/D because D(0)=1 makes D invertible. eventuallyRecurs spells out f_n+sum_(j=0 to r-1) R_(j+1)*f_(n-j-1)=0 eventually, with R_0=1 and degree R<=r. The condition n>=r only prevents truncated natural subtraction and is harmless for an eventual recurrence.",
+      "hypotheses": "IsCoprime N D and D coefficient0=1 are exactly reducedness and normalization. No proper-fraction degree assumption, nonzero numerator, recurrence from index zero, positivity of coefficients, transfer representation, or nonzero F is imposed. R_0=1 implies R nonzero; D_0=1 implies D nonzero, making natDegree the ordinary degree here.",
+      "conclusion": "eventuallyRecurs F D D.natDegree proves the upper bound/attainment directly from DF=N, and IsLeast states that this attained degree is no greater than any other recurrence order. For degree0 it includes eventual zero coefficients. The general denominator-attainment assertion is supported by the same polynomiality mechanism in the complete source, independently of the empirical order18 example.",
+      "boundary_cases": "Degree-zero D is allowed: normalization then gives D=1, F is a polynomial and the order-zero recurrence says its coefficients vanish eventually. For F=0, reducedness forces D to be the normalized unit1, again least order0. Improper rational expressions and arbitrary finite exceptional prefixes are allowed. The r=0 sum is empty; no invalid negative coefficient indices enter.",
+      "nonvacuity": "N=1,D=1-X,F=sum_(n>=0) X^n satisfies the hypotheses and has least eventual order1. N any polynomial,D=1 gives least order0. For N=1,D=(1-X)^2 the coefficients n+1 give an example with genuine denominator degree2. Thus the general result is not conditional on an unrealizable recurrence or a special finite transfer certificate.",
+      "dependencies": "The entire immutable 611-line source was independently read, including the final paragraph of Proposition 3 proof and later uses for all three width-six functions. The explicit recurrence implies R*F has only finitely many nonzero coefficients. If R*F=T is polynomial, then D*T=R*N; coprimality (Bezout over Q[X]) gives D|R. Nonzero D,R give degree D<=degree R<=r. Taking R=D makes D*F=N polynomial and supplies the denominator recurrence after the finite numerator prefix.",
+      "scope_and_credit": "This audits the general rational-series principle in Proposition 3 proof, not the numerical transfer certificate, gcd101 computation, concrete generating numerator or all sibling recurrences. The principle is standard algebra; the written argument is Ma (Chrono AI) and Zhang (NUS and Chrono AI), motivated by R. H. Hardin OEIS recurrence. Existing concrete Lean proof contributors retain their distinct credit."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently read the complete immutable note and rebuilt its general final-paragraph argument before comparing Target.lean. The candidate has all canonical components: any reduced rational formal series with normalized denominator, any eventual homogeneous recurrence with normalized R and degree<=r, denominator divisibility, degree lower bound and attainment of the least eventual order by D. Its explicit coefficient convention is equivalent to eventual polynomiality of R*F and correctly permits an arbitrary prefix. Polynomial/order-zero/zero-series and nonproper cases remain covered, with no new nonzero or early-start restriction. The general attainment follows directly from DF=N by exactly the same coefficient argument, rather than needing any new transfer certificate. No clause was replaced by the narrower concrete order18 result.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Complete independent immutable-source reading, followed by unchanged Target.lean and filtered proposal fields. No author conversation/correspondence/review assertion supplied verification.",
+    "reviewed_at": "2026-11-29T17:37:11.183423+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "37011fa75f32cfd54f41d110a7cd3d896601107e8b3af135e075671b127213f1",
+    "independent_github_title_body_matches": true,
+    "api_revision": 136,
+    "api_source_digest_matches": true,
+    "proposal_file_sha256": "95d18618cfeff3af7fc61068af87e0701769302f4f6524d55ebeb57885cf2acb",
+    "target_lean_sha256": "8ef32e9d53b44537a74717a64a06ffe6f3e8672f6ff509635b16f635619f26b1",
+    "sources": [
+      {
+        "file": "hardin-note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/hardin229532-one-defect-recurrence/63e8e5e65c4e01bfa0c1f2b5e5f5059d48de9146/versions/v4/manuscript/note.tex",
+        "sha256": "5d1a6fe3c9414b54c367354224d92cc50c196063293e095ee3117adf7c851d97",
+        "independently_fetched": true
+      }
+    ],
+    "comparison_sources": [
+      {
+        "file": "HardinA229532Strip.lean",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/9849c0d81bfe0a953a10ad37400f5b1b61f028b5/D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/HardinA229532Strip.lean",
+        "sha256": "5c4fce4e4f9e436aa0c8aa5f707fd250ddba7753935cb24a44055e0b6a44d121",
+        "independently_fetched": true
+      }
+    ]
+  },
+  "bilingual_reading": {
+    "en": "English accurately presents normalized reduced denominator, arbitrary eventual prefixes, D|R, minimality and attainment, explicitly including polynomial series/order0 and improper expressions. It identifies the principle as standard algebra.",
+    "zh": "中文完整表述互素与D(0)=1、任意有限前缀例外、D整除R、阶数下界和分母递推达到最小阶数，并保留多项式级数零阶及非真分式范围；署名不将标准代数原理宣称为新发现。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "This reusable algebraic principle isolates minimal eventual order from costly instance-specific transfer certificates and applies directly to the three source width-six rational functions and other exact enumerations.",
+    "prerequisites": [
+      "Injective polynomial embedding into Q formal series",
+      "Finite coefficient convolution and eventual polynomiality",
+      "Bezout/coprimality divisibility in Q[X]",
+      "Nonzero polynomial degree under multiplication"
+    ],
+    "reuse_limit": "Independently fetched/read the full 186-line HardinA229532Strip module. It proves the concrete order18 recurrence for literal canonical coloring counts via a31-state transfer, with no general rational-series or denominator-divisibility public statement. Its imported transfer prerequisites are not needed for this algebraic target. No exhaustive global/transitive/current-library absence claim is made."
+  },
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler, Cargo build or closed-Prop guard was run",
+    "required_next_steps": [
+      "Protected actual pinned CI elaboration with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and closed-Prop guard",
+      "Protected maintainer admission after source/audit and bounded reuse review"
+    ],
+    "authority": "Supported source correspondence is not target admission, proof verification, a CMA/provider receipt, a CI receipt, completion or credit."
+  },
+  "revision_history": [
+    {
+      "kind": "independent_checker_compatibility_semantic_delta_review",
+      "reviewer_operation": "agent:/root/target_source_audit",
+      "reviewed_at": "2026-11-29T18:43:18.856441+00:00",
+      "disposition": "supported",
+      "scope": "Finite independent review of the actual preserved original and actual revised full Target/proposal; unchanged original mathematical source audit is reused only after verifying this exact delta.",
+      "original": {
+        "proposal_file_sha256": "b1a783ea8dd4d11fdfc8ca82120dfb854d9df04d7aaaa84402429a52a613c789",
+        "proposal_digest": "a9eae4b0b4a331dec73a538ff1c814c92a3e82168683c6d65c9f1f225ac52f2f",
+        "target_sha256": "2351fed37cfdade876572233f2e7a16bfa97e083ae4057069e43daae0ee487e6",
+        "audit_file_sha256": "46431f92e037b462512860333eff8970277248a0d2aae6f201cea6f6b23dc855",
+        "retained_audit_path": "history/checker-compatibility-original/audit.json",
+        "retained_proposal_path": "history/checker-compatibility-original/proposal.json",
+        "retained_target_path": "history/checker-compatibility-original/Target.lean"
+      },
+      "revised": {
+        "proposal_file_sha256": "95d18618cfeff3af7fc61068af87e0701769302f4f6524d55ebeb57885cf2acb",
+        "proposal_digest": "83a69b8c267f361042b8686df2a071f9d88e0ba043764b43adc69a3c93588f33",
+        "target_sha256": "8ef32e9d53b44537a74717a64a06ffe6f3e8672f6ff509635b16f635619f26b1"
+      },
+      "actual_proposal_changed_paths": [
+        "/clauses/0/lean_fragment",
+        "/preparation_status",
+        "/target/lean",
+        "/target/review/reviewer",
+        "/target/review/scope",
+        "/target/target_digest"
+      ],
+      "helper_review": {
+        "retained_qualified_names": [
+          "Prepared.embed",
+          "Prepared.eventuallyRecurs"
+        ],
+        "semantic_argument": "Prepared.embed and Prepared.eventuallyRecurs retain the same bodies, including the finite lag convolution, normalized R, degree bound and eventual cutoff. Only declaration names become explicitly qualified. The entire final reduced-rational-series proposition is byte-identical, preserving D|R, minimum attainment and polynomial/zero/order-zero/nonproper cases. The clause-fragment edit names the same existing qualified helper.",
+        "final_closed_prop_body_byte_identical": true,
+        "final_prop_body_sha256": "847966c11a30c411426d33c0728cce9f78dd8604f337eb531bfbc53e57c1034e",
+        "closedness_review": "The full final declaration remains def wishpool_target_prop : Prop := with the identical internal binders and logical term. Removal of namespace/end and ambient helper variables creates no external proposition parameter. This is source-level scope review, not a run of the protected closed-Prop guard.",
+        "cohort_inventory_only": {
+          "helper_occurrences_before": 158,
+          "helper_occurrences_after": 158,
+          "qualified_name_occurrences_retained_per_packet": true,
+          "distinct_qualified_names": 76,
+          "limit": "Across20 isolated Target files, the declaration-name inventory was read and compared; only these10 helper bodies were semantically reviewed by this auditor. No other auditors new outputs were read."
+        }
+      },
+      "metadata_review": {
+        "reviewer_equals_original_producer_operation": true,
+        "reviewer_meaning": "The target.review reviewer is the original author-operation component identifier, not an independent approval or provider receipt. The independent reviewer identity remains agent:/root/target_source_audit in this audit.",
+        "author_prose_preserved": "Every previous author review mathematical/credit text except its replaced reviewer-label prose remains verbatim inside a current strict review field. For78/552 quantifiers moved into definitions, boundary/nonvacuity into hypotheses and dependencies into correspondence with explicit author-reading labels. These assertions were inspected as data, not accepted as verification.",
+        "credit_reading_environment_source_and_clause_excerpts_unchanged": true,
+        "changed_clause_fragments": "Only helper declaration qualification/binder spelling changed where needed; actual revised fragments still occur in Target.lean and exact written-source excerpts remain unchanged."
+      },
+      "unchanged_evidence": {
+        "canonical_file": "canonical.json",
+        "canonical_file_sha256": "d8f718aaad51ddc6d5137ab5a24a7aa4f24c445031364f7b026e4e13ca18a406",
+        "canonical_title_body_source_digest": "37011fa75f32cfd54f41d110a7cd3d896601107e8b3af135e075671b127213f1",
+        "sources": [
+          {
+            "name": "hardin-note.tex",
+            "sha256": "5d1a6fe3c9414b54c367354224d92cc50c196063293e095ee3117adf7c851d97",
+            "bytes": 28963,
+            "unchanged_from_original_independently_opened_source": true
+          }
+        ],
+        "environment_file_sha256": {
+          "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+          "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+          "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+        },
+        "bilingual_reading_value_identity": true,
+        "all_original_clause_ids_excerpts_and_nonfragment_fields_identical": true,
+        "old_independent_audit_bytes_preserved": true
+      },
+      "verification_method": "Read full original/current Target texts and the complete recursive proposal difference; manually checked qualified helper resolution and explicit parameter use. Finite content equality checks corroborated the listed transformations and exact final term, independently of compatibility-revision.json. This is not an algorithm for arbitrary semantic completeness.",
+      "source_reread_scope": "No mathematical source re-review was needed: actual current source/canonical/comparison bytes match the original independently read evidence, and the complete helper/final-proposition delta is meaning-preserving as explained above. Original clause-level judgments, boundary/nonvacuity arguments, scope/credit limits and provenance are retained.",
+      "validation_limits": {
+        "lean_elaboration": "unperformed",
+        "closed_prop_guard": "unperformed",
+        "protected_admission": "not performed; target remains preparing",
+        "proof_verification": "unperformed",
+        "authority": "This source correspondence revision supplies no compiler/CI/CMA/provider receipt, target admission, proof, completion or credit."
+      }
+    }
+  ]
+}

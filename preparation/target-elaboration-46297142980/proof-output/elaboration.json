@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-29T19:01:21.037339932Z",
+  "closed_prop_guard": true,
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "schema": "mathesis.target-elaboration.v1",
+  "scope": "target elaboration only; no semantic admission, proof receipt or credit",
+  "targets": {
+    "request-251": "4500db7e4d2bda11c8ef6e5f118ae22e0f7bd02f7598385f529bc79ffffd130c",
+    "request-274": "44eefe75ac8a5daa2b08aedd5d3f51b7810df316fb93d470683fed1f2e8ab012",
+    "request-275": "e7afc41d043849c6f5d3565f5bc4c5c54cfe5e1dcb7d30851063de7a48d345fc",
+    "request-552": "34e8dd2fa1a366fab3754db2ced77ef4b1d330151dde608624cc286e42c4e33f",
+    "request-554": "4ebb1f72e6ecbfcf449a13fa5e3d7b05302c9fdc01c7a87fbc14952010a836f6",
+    "request-563": "669eec3f275db0c5fcff5dd1107741693a47cf2a30ed2ed8c32ab70cd910f2a3",
+    "request-565": "5d5cc32a033fb6195cc4c20655cef16b2a36da521421ad5d29865351bd5758b2",
+    "request-570": "23f97850294955011fede6db9995e4b1ec3690ee561c11b75e5df8317fde0cb7",
+    "request-581": "f0836a78c143663ec6ded4fc79dd3df590308d5ebbe0abfc6f6f3d90f592bf0b",
+    "request-590": "d491afb2f0cf6edbb9a454bf42de1298680d1385540bf74fc4e83aa4139f5504",
+    "request-622": "8ef32e9d53b44537a74717a64a06ffe6f3e8672f6ff509635b16f635619f26b1",
+    "request-735": "bed6401e96e5d344fe2647dec524bb356c52733e686037844f69835baf1c2bc3",
+    "request-737": "9fb6cfd2d7a1f940fa84df361bebb6bb39e05587845a255a99d66f71afea3a72",
+    "request-78": "08a7a8e0c7c7a18a4eb84c00382514656c43885446c496b6fbdfc06889ff11d1",
+    "request-827": "c37317190191e650f38b02a2038189c9dc6dab721dc41b353d38906c578ddd49",
+    "request-839": "157d3e2708b0f965c1db1298cdba01d68921e24e85ee7a2ddc22dcd2d8f460a7",
+    "request-841": "2fd6147c0ae4c57d7d02c44e1b458726eb362ef89f69b5b4179ded78f6376e7d",
+    "request-843": "ffa73cb018838c1dcbfac135f62bb64d28829780535c67148a713756cd11f5bb",
+    "request-844": "e0063db72a1055e9df61de4e7fb49ee700a7915b220f75db5c0f81369f3e5efc",
+    "request-845": "f6462713cfc37afa41394941015eed79272406eb5ae4f52bf7d57de53fd968aa",
+    "request-846": "2a6d5b65187e50a37a235d28a268d8fbcc1cef08cf732b257debd3d60c64202f",
+    "request-848": "5554f518dda866c1c45010cc06e278e75de2b061974fb37f26970dace32caa5a",
+    "request-849": "b9d92303317f8e68c8318b5fc3b87fb077242b94a53ccc8a3130b2ca0564702c",
+    "request-97": "4e39f1c6167a2175ab3f6697e0e1204e02bd761d0557ee48940cd0e51a9ecfb9"
+  }
+}

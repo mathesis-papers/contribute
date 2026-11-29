@@ -1,0 +1,182 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 844,
+  "source_digest": "9e61bdda16980765319ac39c2b26ba551b6171349388fe314307af2ff66a5161",
+  "proposal_digest": "6ab50ffcc228a56c3119af4add501fdc89ce17fe4c0fc301d075b61ad6d420e1",
+  "reviewer_operation": "agent:/root/target_source_audit_quantum",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "all-nonzero-clock-overlaps",
+      "verdict": "matches",
+      "quantifiers": "The source allows every cyclic d>=2, every ansatz v and every b!=0. The draft quantifies exactly these, without Odd d, a SIC premise, primality or a finite cutoff.",
+      "definitions": "I derive the source setting first: G=Z/dZ, d>=2, <u,w>=sum_r conj(u_r)w_r, (Xv)_r=v_(r-1), (Zv)_r=omega^r v_r, omega=exp(2pi i/d). Put s=sqrt(d+1)>0, C=s+1>0, L=sC=d+1+s>0. The ansatz fixes v0=i sqrt(s+2), every nonzero coordinate has modulus one, and v_-r=-conj(v_r) for every residue. Its squared norm is (s+2)+(d-1)=L. The draft reproduces these definitions, using a finite sum with phase(b*r). The least-residue exponential is the same cyclic character since changing a representative changes the angle by an integer multiple of 2pi. Normalized is coordinatewise v/sqrt(L); sum norm squares=1 is equivalent to the comparator Hermitian normalization. No source convention is inferred from a URL or a draft review assertion.",
+      "hypotheses": "The full ansatz is sufficient; reflection and its coordinate phases are actually unused by the clock calculation. Keeping the source ansatz is faithful. The only needed facts are the zero-coordinate squared magnitude s+2 and unit squared magnitudes elsewhere; SIC is nowhere assumed.",
+      "conclusion": "The draft states the overlap itself equals positive real 1/s, not only its norm. At a=0, F_0(b)=sum_r |v_r|^2 omega^(br). Since |v_r|^2=1+C delta_(r,0), character orthogonality for b!=0 yields F_0(b)=C. Division by the exact squared norm L=sC gives C/L=1/s, including its positive sign.",
+      "boundary_cases": "b!=0 excludes the identity clock overlap1. Every nontrivial character sums to zero for any d, including composite d and even d=2; b need not be a unit. d=0 is excluded and d=1 has no nonzero clock label. Positivity of s,C,L supplies legitimate division; no d-1 denominator is used.",
+      "nonvacuity": "In every d>=2, choose v0=i sqrt(s+2), all other v_r=i. This satisfies reflection even at order-two residues, unit moduli off zero and the zero value. In d=2 the single nonidentity clock is explicitly ((s+2)-1)/L=C/L=1/s, so this target is not rendered empty by the even-dimensional SIC obstruction.",
+      "dependencies": "Only the finite geometric character sum, coordinate norm squares and normalization are needed. The comparator supplies coordinate_norm_sq and squared_norm with no Odd d; its displacement_overlap_sum identifies the matrix convention. Its result theorem needs SIC and oddness and is not the appropriate proof premise.",
+      "scope_and_credit": "BG already states this exact positive clock equation in2512.13201v1 eq.(6); the later note repeats its direct magnitude proof. Bengtsson and Grassl are the original posers of the general almost-flat SIC implication in arXiv:2512.13201v1, not authors of the later proof. Haobo Ma (Chrono AI, Singapore) and Wenlin Zhang (NUS and Chrono AI, Singapore) authored the complete immutable proof note. Appleby, Dang and Fuchs supplied the quartic Fourier criterion; the existing Lean theorem and its authors retain their own credit. No new mathematical discovery, library admission, proof verification or original-author credit follows from this audit. A formalization should reuse the coordinate-norm and character lemmas and preserve BG credit for this known equation."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I read the complete note and the original BG setting before restricting to the canonical clock request. Section2 first paragraph asserts the full positive complex clock value in every d>=2 directly from the ansatz. The proposed statement includes every nonzero clock b with the same normalized vector, gives equality to 1/s rather than a modulus-only equation, and requires neither SIC nor oddness. The all-d scope follows from the definitions and the character sum even though the source discussion of SIC mainly uses odd dimensions. The other section2 consequences are not clauses of this canonical request. No hidden unit assumption on b, missing even boundary, normalization factor or sign was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit_quantum",
+    "method": "Independent complete immutable written-source reading and mathematical derivation, then comparison with the unchanged author proposal and exact Lean source. Candidate correspondence, target.review and author process assertions were not evidence of correctness.",
+    "reviewed_at": "2026-11-29T17:33:56.590732+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null,
+    "reviewed_contracts": [
+      {
+        "path": "/Users/lexa/Desktop/lexa/omega/mathesis-papers-catalog-repo/docs/REQUEST_CURATION.md",
+        "sha256": "9a0efa877ce18ef85889c3154e9ae2dc85a9d3372f8e92392851edfdb9e3e945"
+      },
+      {
+        "path": "/Users/lexa/Desktop/lexa/omega/wishpool/sdk/proof-harness/src/preparation.rs",
+        "sha256": "8cb33fc8209029d4949252460bc0c569ec2131018c4bb5b91e81eef6c3114a99"
+      }
+    ]
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "9e61bdda16980765319ac39c2b26ba551b6171349388fe314307af2ff66a5161",
+    "independent_github_title_body_matches": true,
+    "proposal_file_sha256": "c8bb0535f6324a6593e6d92018b94afd392977cdaaa57ca47509d691358bfa40",
+    "proposal_digest_format": "SHA256 of UTF-8 sorted-key pretty JSON, two-space indent, final newline, matching Rust packed Value convention.",
+    "target_lean_sha256": "9fad3b976ef697939d8306ef6763a4d14afdf78810b1eed589ca57d9df00fb05",
+    "sources": [
+      {
+        "file": "note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/bengtsson-grassl-2025-almost-flat-sic-conjecture/a685751e0c0e1e748e313a8ddfee784adfa42573/manuscript/note.tex",
+        "revision": "a685751e0c0e1e748e313a8ddfee784adfa42573",
+        "sha256": "cdd87b34c27091c49f6ed30d41f97444b5b4a10f672912c196ac51bb6ac00c1d",
+        "bytes": 10478,
+        "independently_fetched": true
+      }
+    ],
+    "supplementary_source_evidence": [
+      {
+        "file": "note.tex",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/note.tex",
+        "sha256": "cdd87b34c27091c49f6ed30d41f97444b5b4a10f672912c196ac51bb6ac00c1d",
+        "bytes": 10478,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/mathesis-papers/bengtsson-grassl-2025-almost-flat-sic-conjecture/a685751e0c0e1e748e313a8ddfee784adfa42573/manuscript/note.tex"
+      },
+      {
+        "file": "comparison.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/comparison.lean",
+        "sha256": "655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08",
+        "bytes": 16532,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Magic/BengtssonGrasslAlmostFlatSIC.lean"
+      },
+      {
+        "file": "posing.html",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/posing.html",
+        "sha256": "03f5db9d0967f7c2d9dbf14a3c9bb8e9b0c081cf844c254278a180f022cc0c0c",
+        "bytes": 265343,
+        "independently_fetched": true,
+        "url": "https://arxiv.org/html/2512.13201v1"
+      },
+      {
+        "file": "sic-definition.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/sic-definition.lean",
+        "sha256": "34c2258d3f066564e9de554b45072114acbee38e6834223192fb0635c25c3e2b",
+        "bytes": 16581,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Magic/ErewGoldsteinSICStabilizerRefutation.lean"
+      },
+      {
+        "file": "weyl-definition.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/weyl-definition.lean",
+        "sha256": "7d1fde410ad39dcc6a08b6d582b00a58a0f42b1ba545b91a2b6bdd0883218c6c",
+        "bytes": 11478,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Algebra/WeylDisplacement.lean"
+      },
+      {
+        "file": "window-definition.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/window-definition.lean",
+        "sha256": "0db10c09b6bf9ce505ca1ce5289679014bdd3e609f785ebf81d2067caf1ec486",
+        "bytes": 7498,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Observer/WindowRegister.lean"
+      }
+    ]
+  },
+  "independent_source_reading": {
+    "complete_source_scope": "The complete 10,478-byte immutable note was independently retrieved from raw GitHub, hash checked against the proposal, and read from documentclass through end{document}, including all three sections, every proof, scope/coverage paragraph and all six bibliography entries. There are no external TeX input/include files or omitted mathematical appendices. I distinguish its actual requested conclusions from other theorems in the same note.",
+    "definitions": "I derive the source setting first: G=Z/dZ, d>=2, <u,w>=sum_r conj(u_r)w_r, (Xv)_r=v_(r-1), (Zv)_r=omega^r v_r, omega=exp(2pi i/d). Put s=sqrt(d+1)>0, C=s+1>0, L=sC=d+1+s>0. The ansatz fixes v0=i sqrt(s+2), every nonzero coordinate has modulus one, and v_-r=-conj(v_r) for every residue. Its squared norm is (s+2)+(d-1)=L. The draft reproduces these definitions, using a finite sum with phase(b*r). The least-residue exponential is the same cyclic character since changing a representative changes the angle by an integer multiple of 2pi. Normalized is coordinatewise v/sqrt(L); sum norm squares=1 is equivalent to the comparator Hermitian normalization. No source convention is inferred from a URL or a draft review assertion.",
+    "argument_before_candidate_mapping": "Independently expanding F_a(b)=sum_r conj(v_(r+a))v_r omega^(br) gives (1/d)sum_b omega^(bt)|F_a(b)|^2=sum_r f_a(r)conj(f_a(r+t)): orthogonality forces u=r+t. At a=t=j this is the diagonal quartic. Under SIC, unnormalized squared overlaps equal C^2 away from (0,0), and L^2=(d+1)C^2 at (0,0). Summing diagonals gives T=2C^2. Midpoint k=r+j and reflection give T=-sum_k conj(v_k)^2 A_k, with A_k=sum_r conj(v_r)v_(r+2k). Since conj(v0)^2=-(s+2) and A0=L, the nonzero aggregate is C(d-1), by (s+2)L-2C^2=C(d-1). Oddness is needed only to make -2k nonzero for k!=0; SIC then gives |A_k|=C. Each real part of conj(v_k)^2 A_k is <=C, so equality of the finite sum forces every term=C and A_k=Cv_k^2. This is the complete mechanism in the written note, not a model-consensus or compilation inference.",
+    "posing_source_convention_check": "I independently fetched arXiv:2512.13201v1 HTML (SHA256 03f5db9d0967f7c2d9dbf14a3c9bb8e9b0c081cf844c254278a180f022cc0c0c). Sections 1-2 confirm X|r>=|r+1>, Z|r>=omega^r|r>, ZX=omega XZ; eqs.(4)-(5) give the ansatz and normalization; eq.(6) gives positive clock overlap; eqs.(7)-(8) give the exact normalized and unnormalized negative-even-shift equations; Proposition1 and eqs.(10)-(12) give the displacement equivalence; eqs.(14)-(15) give the Fourier/quartic inputs. In odd d, tau=-exp(pi i/d)=omega^((d+1)/2), so tau^(ab)=omega^(ab/2) using the inverse of 2 modulo d. Sections 3.3 and 4 exhibit why the phase equation is not a characterization of SIC; the dimension67 example is explicitly called non-SIC. The posing paper is distinct from the complete later note. No requested proof depends on fetching inaccessible posing text: that text was accessible here."
+  },
+  "comparison": {
+    "coverage": "I independently fetched and read all 379 lines of BengtssonGrasslAlmostFlatSIC.lean at d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1 (SHA256 655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08), including definitions, proofs and theorem result. result proves A_j=C v_j^2 for every positive odd cyclic dimension under matching IsAlmostFlat and IsSICFiducial premises. It does not state any of the six exact proposed closed propositions. squared_norm, coordinate_norm_sq, displacement_overlap_sum, overlap_sum, spectral_autocorrelation, diagonal_quartic, conjugate_reflection, midpoint_contraction and phase_saturation are relevant existing suppliers. I also independently opened the pinned IsSICFiducial, displacement and clock/shift definitions. The draft-to-library bridge must identify its explicit exponential with stdAddChar, norm-sum normalization with Hermitian normalization, and its full reflection ansatz with the comparator ansatz (the zero case is automatic). This is source inspection and mathematical coverage analysis; no fresh kernel or CI verification was performed and no ecosystem-wide absence claim is made.",
+    "remaining_formal_bridge": "The exact all-d, no-SIC positive clock declaration is absent from the inspected module. Existing coordinate_norm_sq, squared_norm and displacement_overlap_sum cover the relevant building blocks; a short character-sum bridge remains. This is already proved mathematics in BG eq.(6)."
+  },
+  "bilingual_reading": {
+    "en": "English retains all cyclic d>=2, every nonzero b, equality to the positive real 1/s, and both absence of SIC and absence of parity restrictions. Its motivation accurately separates magnitude-determined clocks from the SIC shift-phase theorem.",
+    "zh": "中文明确保留所有循环维数 d>=2、每个非零 b、正实数 1/s，并说明不使用 SIC 假设且不限奇数维；对时钟与移位方程的区分与源文一致。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "Useful foundational convention check and reusable clock computation, mathematically established already in BG eq.(6). It should not be marketed as a new corollary of a new SIC theorem.",
+    "prerequisites": [
+      "Coordinate norm-square formula",
+      "Character orthogonality for every nonzero b in ZMod d",
+      "Positive normalization L=sC"
+    ],
+    "reuse_limit": "The comparator has the necessary lower-level helpers but no exact no-SIC clock statement."
+  },
+  "validation_limits": {
+    "lean_elaboration": "UNELABORATED. No Lean, lake, Cargo, build, install, hidden-parameter guard or proof verifier was run.",
+    "required_next_steps": [
+      "Actual pinned CI elaboration of the exact final proposition with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and the closed-Prop guard.",
+      "Protected owner review of the source bytes, separate audit and statement correspondence before any admission."
+    ],
+    "authority": "This is a source audit only. It is not admission, a proof receipt, provider-operation evidence, completion or proof credit."
+  },
+  "formal_coverage": {
+    "all_results_are_previously_written_mathematics": true,
+    "complete_current_fixed_target_verified_lean_proof_identified": false,
+    "assessment_scope": "The exact379-line pinned comparator was independently retrieved and its entire source read. Imported definitions were independently checked. This records no verified proof of the current closed draft proposition; it is a bounded source coverage audit, not an ecosystem-wide absence claim. No CI/kernel receipt was retrieved or rerun for the current target.",
+    "classification": "related_formal_suppliers_exist_explicit_formal_bridge_required",
+    "precise_existing_scope": "coordinate_norm_sq and squared_norm work for all d with NeZero under IsAlmostFlat, without oddness or SIC. displacement_overlap_sum works for arbitrary v and all a,b. The existing result requires oddness/SIC and does not provide this all-d no-SIC positive clock value. No exact positive clock theorem appears in the inspected module.",
+    "existing_declarations": [
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "coordinate_norm_sq",
+        "exact_source_signature": "theorem coordinate_norm_sq (hv : IsAlmostFlat d v) (r : ZMod d) :\n    ‖v r‖ ^ 2 = 1 + if r = 0 then Real.sqrt (d + 1) + 1 else 0"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "squared_norm",
+        "exact_source_signature": "theorem squared_norm (hv : IsAlmostFlat d v) :\n    star v ⬝ᵥ v = (almostFlatNorm d : ℂ)"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "displacement_overlap_sum",
+        "exact_source_signature": "theorem displacement_overlap_sum (v : ZMod d → ℂ) (a b : ZMod d) :\n    star v ⬝ᵥ (displacement d a b *ᵥ v) =\n      ∑ r, conj (v (r + a)) * v r * ZMod.stdAddChar (b * r)"
+      }
+    ],
+    "unfinished_formal_bridges": [
+      "Connect the draft phase, ansatz, normalization and coordinate overlap to the exact pinned library definitions.",
+      "Specialize coordinate_norm_sq to get |v_r|^2=1+C delta_(r,0), in every d>=2.",
+      "Prove the sum of phase(b*r) is zero for every b!=0, including nonunit b and even/composite d; no primality assumption is allowed.",
+      "Use displacement_overlap_sum at a=0 to obtain unnormalized clock overlap C.",
+      "Use squared_norm, L=sC and positive normalization to derive the positive complex equality C/L=1/s, then elaborate the complete final Prop."
+    ],
+    "admission_consequence": "A meaningful formal bridge task remains for this exact current statement. It cannot be labelled formally covered merely because the written mathematics or an informal consequence is known. If a complete previously verified declaration/proof of this exact target is later identified, exclude it from open proof work and retain the original formal credit. Pinned CI must check the final bridge and protected owner review must admit it.",
+    "current_dev_source_check": {
+      "branch_at_read": "dev",
+      "commit": "490279844b52ce84222f9770f4aa5672bbff06fb",
+      "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/490279844b52ce84222f9770f4aa5672bbff06fb/D5/S3/Quantum/Magic/BengtssonGrasslAlmostFlatSIC.lean",
+      "sha256": "655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08",
+      "bytes": 16532,
+      "lines": 379,
+      "identical_to_note_linked_comparator": true,
+      "evidence_bytes_preserved_as": "/tmp/mathesis-good-targets-20261130/audits/request-843/comparison.lean",
+      "line_count_note": "The instruction referred to403 lines; the independently retrieved immutable source and the independently resolved current dev source both contain379 lines at16532 bytes with the same SHA256. Coverage is bound to these exact bytes, not to the informal line count."
+    }
+  }
+}

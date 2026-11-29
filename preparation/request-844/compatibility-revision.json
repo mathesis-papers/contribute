@@ -1,0 +1,68 @@
+{
+  "request": 844,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "c8bb0535f6324a6593e6d92018b94afd392977cdaaa57ca47509d691358bfa40",
+    "proposal_digest": "6ab50ffcc228a56c3119af4add501fdc89ce17fe4c0fc301d075b61ad6d420e1",
+    "target_sha256": "9fad3b976ef697939d8306ef6763a4d14afdf78810b1eed589ca57d9df00fb05",
+    "audit_file_sha256": "58109acd4151825521852478c30659bc589bcace8dd99e70fd6b21fcddb76580",
+    "reviewer_prose": "author-side source decomposition; independent audit pending"
+  },
+  "revised": {
+    "proposal_file_sha256": "e31849c868a0a46c8b0d6bb998ee9cfdaec380085c615fc9e7ce690c354c55bd",
+    "proposal_digest": "740ddf137659d5baadffffbbc776135a74de03367b33271afdda0ace38183150",
+    "target_sha256": "e0063db72a1055e9df61de4e7fb49ee700a7915b220f75db5c0f81369f3e5efc",
+    "reviewer_component": "codex-source-decomposition-theory-20261130-request-844"
+  },
+  "canonical_source_digest": "9e61bdda16980765319ac39c2b26ba551b6171349388fe314307af2ff66a5161",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "s": "AlmostFlatDraft.s",
+      "C": "AlmostFlatDraft.C",
+      "L": "AlmostFlatDraft.L",
+      "phase": "AlmostFlatDraft.phase",
+      "ansatz": "AlmostFlatDraft.ansatz",
+      "normalized": "AlmostFlatDraft.normalized",
+      "overlap": "AlmostFlatDraft.overlap",
+      "sic": "AlmostFlatDraft.sic",
+      "displacementOverlap": "AlmostFlatDraft.displacementOverlap",
+      "A": "AlmostFlatDraft.A",
+      "E": "AlmostFlatDraft.E",
+      "P": "AlmostFlatDraft.P",
+      "Q": "AlmostFlatDraft.Q",
+      "squaredError": "AlmostFlatDraft.squaredError"
+    },
+    "removed_scope_commands": [
+      "noncomputable section",
+      "namespace AlmostFlatDraft",
+      "end AlmostFlatDraft",
+      "open AlmostFlatDraft"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": true,
+    "explicit_helper_parameters": null,
+    "author_review_field_relocation": {
+      "quantifiers": "definitions",
+      "boundary_cases": "hypotheses",
+      "nonvacuity": "hypotheses",
+      "dependencies": "correspondence"
+    },
+    "changed_clause_fragments": [
+      {
+        "id": "all-nonzero-clock-overlaps",
+        "before": "overlap d (normalized d v) 0 b = 1 / (s d : ℂ)",
+        "after": "AlmostFlatDraft.overlap d (AlmostFlatDraft.normalized d v) 0 b = 1 / (AlmostFlatDraft.s d : ℂ)"
+      }
+    ]
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

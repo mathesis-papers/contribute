@@ -1,0 +1,48 @@
+{
+  "request": 827,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "af0df6cc0a2b79f18c23fe5aed3ecb43c6d86e123f72af301b8cc126277bfcc4",
+    "proposal_digest": "151521d9bac161a6ad9713a60663de66769199380a5935b356e90f378dda9884",
+    "target_sha256": "3d124b1225e3ca683441f95f40b02e1dd40d49233069be5bf8d856e23c74e932",
+    "audit_file_sha256": "23baa62575ba33a1c52e685a2f7548ba1bd9b3e4505d1b4231c624cf00e46890",
+    "reviewer_prose": "Author-side preparation only: target_decompose_discrete; no independent audit or approval."
+  },
+  "revised": {
+    "proposal_file_sha256": "6050ecebc9d428e03719ac874e0d95ad2947b70b3e5edfbd9f46869d9bda8cba",
+    "proposal_digest": "0912477a5c75b05666da865ff6d0988f65b7a834c48625c482bf5d485f84e029",
+    "target_sha256": "c37317190191e650f38b02a2038189c9dc6dab721dc41b353d38906c578ddd49",
+    "reviewer_component": "codex-local-source-decomposition-20261130-discrete-request-827"
+  },
+  "canonical_source_digest": "6dd944204764cb13a7d76644d3c1b6647b77dd92356835cdd3278acc21f41f2c",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "Binary": "Prepared.Binary",
+      "rectangleFree": "Prepared.rectangleFree",
+      "zeroTransversal": "Prepared.zeroTransversal",
+      "weight": "Prepared.weight",
+      "zeroDiagonal": "Prepared.zeroDiagonal",
+      "freeWeights": "Prepared.freeWeights",
+      "diagonalWeights": "Prepared.diagonalWeights"
+    },
+    "removed_scope_commands": [
+      "namespace Prepared",
+      "end Prepared"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": false,
+    "explicit_helper_parameters": null,
+    "author_review_field_relocation": {},
+    "changed_clause_fragments": []
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

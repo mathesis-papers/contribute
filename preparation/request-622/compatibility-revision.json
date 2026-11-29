@@ -1,0 +1,49 @@
+{
+  "request": 622,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "b1a783ea8dd4d11fdfc8ca82120dfb854d9df04d7aaaa84402429a52a613c789",
+    "proposal_digest": "a9eae4b0b4a331dec73a538ff1c814c92a3e82168683c6d65c9f1f225ac52f2f",
+    "target_sha256": "2351fed37cfdade876572233f2e7a16bfa97e083ae4057069e43daae0ee487e6",
+    "audit_file_sha256": "46431f92e037b462512860333eff8970277248a0d2aae6f201cea6f6b23dc855",
+    "reviewer_prose": "Author-side preparation: target_decompose_discrete; no independent semantic approval."
+  },
+  "revised": {
+    "proposal_file_sha256": "95d18618cfeff3af7fc61068af87e0701769302f4f6524d55ebeb57885cf2acb",
+    "proposal_digest": "83a69b8c267f361042b8686df2a071f9d88e0ba043764b43adc69a3c93588f33",
+    "target_sha256": "8ef32e9d53b44537a74717a64a06ffe6f3e8672f6ff509635b16f635619f26b1",
+    "reviewer_component": "codex-local-source-decomposition-20261130-discrete-request-622"
+  },
+  "canonical_source_digest": "37011fa75f32cfd54f41d110a7cd3d896601107e8b3af135e075671b127213f1",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "embed": "Prepared.embed",
+      "eventuallyRecurs": "Prepared.eventuallyRecurs"
+    },
+    "removed_scope_commands": [
+      "namespace Prepared",
+      "end Prepared"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": false,
+    "explicit_helper_parameters": null,
+    "author_review_field_relocation": {},
+    "changed_clause_fragments": [
+      {
+        "id": "eventual-polynomial",
+        "before": "def eventuallyRecurs (F : PowerSeries ℚ) (R : Polynomial ℚ) (r : ℕ) : Prop :=",
+        "after": "def Prepared.eventuallyRecurs (F : PowerSeries ℚ) (R : Polynomial ℚ) (r : ℕ) : Prop :="
+      }
+    ]
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

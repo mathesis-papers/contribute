@@ -1,0 +1,12 @@
+{
+  "number": 827,
+  "title": "[Formalization] For a rectangle-free binary m × n matrix with m<n, a zero transversal exists exactly when no row is all ones. For 3≤m≤n the sharp sufficient weight thresh… | No DOI | Rectangular extension of the square conjecture in the 2022-01-29 Comments",
+  "body": "## Exact mathematical statement\n\nFor a rectangle-free binary m × n matrix with m<n, a zero transversal exists exactly when no row is all ones. For 3≤m≤n the sharp sufficient weight threshold is m+n, and every unrestricted extremizer can be permuted to zero diagonal. For m=2<n both maxima are n+1 but not all extremizers have a zero transversal.\n\n## Source and exact location\n\n- No DOI\n- Public source: https://oeis.org/A191873\n- Source location: Rectangular extension of the square conjecture in the 2022-01-29 Comments\n- Note location: Corollary 5 and its proof\n\n## Why formalize it\n\nThe pinned Lean theorem only covers square matrices; the rectangular result changes the obstruction and distinguishes the two-row case.\n\n<!-- outreach-formalization:aae237ba2ddf9ebfca1d422d60ecef3746cd6a21bfff96bd748584b669578e6f -->",
+  "state": "open",
+  "updated_at": "2026-11-29T01:34:01Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/827",
+  "node_id": "I_kwDOVsYW8M8AAAABjcU9ew",
+  "observed_at": "2026-11-29T17:14:35.171353+00:00",
+  "source_digest": "6dd944204764cb13a7d76644d3c1b6647b77dd92356835cdd3278acc21f41f2c",
+  "revision_semantics": "Issue content has no immutable Git revision; exact title/body snapshot and digest fence any later edit."
+}

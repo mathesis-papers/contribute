@@ -1,0 +1,9 @@
+{
+  "number": 846,
+  "title": "[Formalization] For even d≥2, no cyclic vector satisfying the almost-flat ansatz in equation (1) normalizes to a standard Weyl–Heisenberg SIC fiduci… | DOI:10.22331/q-2022-11-03-851 | Proposition 7, via the Fourier transform of a conjugate-reflected vector",
+  "body": "## Exact mathematical statement\n\nFor even d≥2, no cyclic vector satisfying the almost-flat ansatz in equation (1) normalizes to a standard Weyl–Heisenberg SIC fiducial.\n\n## Source and exact location\n\n- DOI: https://doi.org/10.22331/q-2022-11-03-851\n- Public source: https://quantum-journal.org/papers/q-2022-11-03-851/\n- Source location: Proposition 7, via the Fourier transform of a conjugate-reflected vector\n- Note location: Corollary 2\n\n## Why formalize it\n\nDistinguishes the even-dimensional cyclic obstruction from the tensor-product ansatz.\n\n<!-- outreach-formalization:19284e694a95128f0c006dffa668d992ec12ee1876e1eb043f6d84c327ea6f81 -->",
+  "state": "open",
+  "updated_at": "2026-11-29T02:38:26Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/846",
+  "source_digest": "2c4352868e1188613bee7579b6aa703933befeb393c39656ef8ce22165c003ad"
+}

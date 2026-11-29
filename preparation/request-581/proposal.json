@@ -1,0 +1,108 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 581,
+  "source_digest": "2971ae0c01d34148dcfe1379a5a449b76180f143298310004c706a4952892ff9",
+  "producer_operation": "codex-local-source-decomposition-20261130-discrete-request-581",
+  "target_id": "request-581",
+  "target": {
+    "request": 581,
+    "request_source_digest": "2971ae0c01d34148dcfe1379a5a449b76180f143298310004c706a4952892ff9",
+    "title": "Glaisher binomial congruence modulo a prime cube | DOI:10.5281/zenodo.24405795 | Lemma 2, Section 2",
+    "source_url": "https://github.com/mathesis-papers/noe-2013-a222759-prime-cube-growth/blob/a7ffb8202a2ac88e2b6e46b33e6fbe1fa89d2132/versions/v2/manuscript/note.tex",
+    "state": "preparing",
+    "target_digest": "f0836a78c143663ec6ded4fc79dd3df590308d5ebbe0abfc6f6f3d90f592bf0b",
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Nat.ModEq\nimport Mathlib.Data.Nat.Prime.Basic\n\n/-- Glaisher (1900): author-side unelaborated fixed-statement draft. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n p : ℕ, 1 ≤ n → Nat.Prime p → 5 ≤ p →\n    Nat.ModEq (p ^ 3) (Nat.choose (n * p) p) n\n",
+    "review": {
+      "reviewer": "codex-local-source-decomposition-20261130-discrete-request-581",
+      "source_statement": "For every positive integer n and prime p≥5, binom(np,p)≡n modulo p³, including p dividing n. This is a congruence, so equality of the least nonnegative remainder with the integer n needs the additional range n<p³.",
+      "definitions": "Nat.choose (n*p) p is the ordinary integer binomial coefficient. Nat.ModEq modulo p^3 means equality of residues, equivalently integer divisibility of the difference, without asserting literal equality to n. n is a positive natural; p is a natural prime at least five.",
+      "hypotheses": "Include n=1 and all p dividing n, including n=p or powers of p. No coprimality between n and p is assumed. The primes 2 and 3 are intentionally excluded: the note treats them separately. No assertion of binomial remainder equal to n outside 0≤n<p^3 is made.",
+      "conclusion": "For every positive integer n and prime p≥5, binom(np,p)≡n modulo p³, including p dividing n. This is a congruence, so equality of the least nonnegative remainder with the integer n needs the additional range n<p³.",
+      "correspondence": "For n=1 the binomial is exactly one, and for n=p the theorem remains in scope although n is not a unit modulo p. At p=5,n=2 the binomial is 252≡2 mod125, which visibly differs from literal integer equality.",
+      "scope": "This is Glaisher’s 1900 theorem, reproved self-containedly by Haobo Ma and Wenlin Zhang in Lemma 2. Straub’s 2011 account records the attribution and stronger Ljunggren context. T. D. Noe posed the later sequence growth observation; no new theorem priority is claimed.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending."
+    }
+  },
+  "sources": {
+    "noe-note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/noe-2013-a222759-prime-cube-growth/a7ffb8202a2ac88e2b6e46b33e6fbe1fa89d2132/versions/v2/manuscript/note.tex",
+      "revision": "a7ffb8202a2ac88e2b6e46b33e6fbe1fa89d2132",
+      "sha256": "42efb1aba884102f83438652705a44b0cf7dc73db4c955561010a0f912d0ae73",
+      "locator": "v2, Section 2, Lemma 2 (Glaisher) and complete self-contained proof; Section 1 explains congruence versus literal remainder"
+    }
+  },
+  "clauses": [
+    {
+      "id": "glaisher-all-n",
+      "source": "noe-note.tex",
+      "excerpt": "\\begin{lemma}[Glaisher (1900), reproved]\\label{lem:glaisher}\nFor every prime $p\\ge5$ and integer $n\\ge1$,\n$\\binom{np}{p}\\equiv n\\pmod{p^3}$.\n\\end{lemma}",
+      "lean_fragment": "Nat.ModEq (p ^ 3) (Nat.choose (n * p) p) n",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "Nat.choose (n*p) p is the ordinary integer binomial coefficient. Nat.ModEq modulo p^3 means equality of residues, equivalently integer divisibility of the difference, without asserting literal equality to n. n is a positive natural; p is a natural prime at least five.",
+        "boundary_cases": "Include n=1 and all p dividing n, including n=p or powers of p. No coprimality between n and p is assumed. The primes 2 and 3 are intentionally excluded: the note treats them separately. No assertion of binomial remainder equal to n outside 0≤n<p^3 is made.",
+        "nonvacuity": "For n=1 the binomial is exactly one, and for n=p the theorem remains in scope although n is not a unit modulo p. At p=5,n=2 the binomial is 252≡2 mod125, which visibly differs from literal integer equality.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    },
+    {
+      "id": "nonunit-n",
+      "source": "noe-note.tex",
+      "excerpt": "No division by $n$ is used, so the argument also covers $p\\mid n$.",
+      "lean_fragment": "∀ n p : ℕ, 1 ≤ n → Nat.Prime p → 5 ≤ p →",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "Nat.choose (n*p) p is the ordinary integer binomial coefficient. Nat.ModEq modulo p^3 means equality of residues, equivalently integer divisibility of the difference, without asserting literal equality to n. n is a positive natural; p is a natural prime at least five.",
+        "boundary_cases": "Include n=1 and all p dividing n, including n=p or powers of p. No coprimality between n and p is assumed. The primes 2 and 3 are intentionally excluded: the note treats them separately. No assertion of binomial remainder equal to n outside 0≤n<p^3 is made.",
+        "nonvacuity": "For n=1 the binomial is exactly one, and for n=p the theorem remains in scope although n is not a unit modulo p. At p=5,n=2 the binomial is 252≡2 mod125, which visibly differs from literal integer equality.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+  },
+  "reading": {
+    "en": {
+      "statement": "For every positive integer n and prime p≥5, binom(np,p)≡n modulo p³, including p dividing n. This is a congruence, so equality of the least nonnegative remainder with the integer n needs the additional range n<p³.",
+      "motivation": "The remainder-range observation produces many exceptional primes but cannot exclude larger ones. Glaisher’s congruence supplies exactly that exclusion and is the arithmetic input for exact counts and sharp prime-cube thresholds.",
+      "contribution": "Formalize the all-n prime-cube congruence, retaining nonunit n. Reuse existing binomial and modular arithmetic infrastructure; a proof only modulo p or one dividing by n would leave the requested statement incomplete.",
+      "credit": "This is Glaisher’s 1900 theorem, reproved self-containedly by Haobo Ma and Wenlin Zhang in Lemma 2. Straub’s 2011 account records the attribution and stronger Ljunggren context. T. D. Noe posed the later sequence growth observation; no new theorem priority is claimed."
+    },
+    "zh": {
+      "statement": "对每个正整数 n 和素数 p≥5，均有 binom(np,p)≡n（模 p³），其中包含 p 整除 n 的情形。这是同余断言；若要最小非负余数与整数 n 本身相等，还必须要求 n<p³。",
+      "motivation": "仅用余数范围能构造许多异常素数，却无法排除更大的素数。Glaisher 同余恰好提供这种排除，是精确计数与尖锐素数立方阈值的核心算术输入。",
+      "contribution": "形式化对全部正整数 n 成立的素数立方同余，保留 n 在模 p 下不可逆的情形。可复用二项式和模运算库；只证明模 p 版本或在证明中除以 n 均不足以覆盖目标。",
+      "credit": "这是 Glaisher 于 1900 年已证明的定理，Haobo Ma 与 Wenlin Zhang 在引理 2 中给出自足重证；Straub 的 2011 年文章记录其归属和 Ljunggren 推广背景。后来的数列增长观察由 T. D. Noe 提出，不主张新的定理优先权。"
+    }
+  },
+  "priority": {
+    "tier": 1,
+    "reason": "This strong reusable congruence supplies the nontrivial large-prime direction of the exact cubic-remainder classification and hence the sharp converse behind #582/#583. The already formalized weak growth statement uses only the remainder range and does not provide this congruence.",
+    "entry_prerequisites": "Finite fields or local modular units, binomial product expansion and harmonic-sum congruences. No prime number theorem or analytic asymptotics.",
+    "domain": "number theory / binomial congruences"
+  },
+  "evidence": [
+    {
+      "path": "evidence/OeisA222759Growth.lean",
+      "sha256": "b19b0464b56d6cb3a2850aa70e368047c9efc2afc4210b4219e9e5f01d749d90",
+      "read_scope": "Complete named module at its immutable book/source pin; no local Lean execution.",
+      "limit": "The complete pinned OeisA222759Growth file proves existence of k distinct bad primes under a nested-prime threshold using only Nat.mod_lt and prime monotonicity. It contains no prime-cube congruence. This bounded comparison is not an exhaustive current Mathlib theorem search."
+    }
+  ],
+  "remaining": [
+    "Independent whole-source semantic/completeness audit, including all equivalent encodings and canonical clauses",
+    "Actual pinned CI elaboration and closed-Prop guard; this draft has never been compiled",
+    "Extend bounded reuse inspection before asserting current-library global noncoverage",
+    "Protected maintainer admission; no ready label, proof receipt or contribution credit is issued"
+  ],
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  }
+}

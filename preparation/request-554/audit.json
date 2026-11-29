@@ -1,0 +1,133 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 554,
+  "source_digest": "a668e4c43ccab8dd61953a6c596de29331a9bbdd9a6be23595cbfb6ddac27208",
+  "reviewer_operation": "agent:/root/target_source_audit_theory2",
+  "proposal_digest": "60b185bc435933370f463466913aecc8cb1f5281d22fc6237acb35fccc45087c",
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently downloaded/hash-checked and read the complete immutable manuscript, including the Gram/isometry lemma and proof (lines 81–94), the full equal-overlap lemma and proof (145–175), the later uses and measurement discussion, coverage section and bibliography. The live canonical #554 exact target has three inseparable requirements: the exact optimal value for every n≥3 and every real overlap in the full PSD interval, attainment with singular Gram matrices allowed, and nonincrease on [0,1]. Target.lean lines 47–54 include every arbitrary finite-dimensional normalized ensemble, the entire interval [−1/(n−1),1], exact supremum and an actual attaining POVM; line 55 gives the complete scalar monotonicity clause. No positive-overlap, spanning, invertible-Gram, sensor-angle or ambient-dimension restriction is introduced. The redundant diagonal normalization does not narrow the constant-Gram condition. The source’s full singular proof works by a PSD square root and span isometry rather than an inverse. Thus none of the canonical requested clauses is omitted or replaced by the narrower existing sensor theorem. Compatibility-revision clarification: the original Target.lean line references above describe the preserved checker-compatibility-original statement. I independently reviewed the complete current statement, whose wishpool_target_prop begins at line 41, and its full proposal; the explicit qualification and noncomputability changes preserve every source clause and the entire mathematical proposition, as recorded in revision_history. Actual Lean elaboration and the closed-Prop guard remain unperformed.",
+  "clauses": [
+    {
+      "clause": "exact-attained-optimum",
+      "verdict": "matches",
+      "quantifiers": "For every n≥3, every natural finite dimension d, every labelled vector family v:Fin n→Fin d→ℂ and real c in the full interval −1/(n−1)≤c≤1. The universal family is arbitrary: it is not required to arise from sensor firing or from a symmetric probe.",
+      "definitions": "gram is the conjugate-first inner product. Its diagonal one is unit normalization, and its diagonal/off-diagonal conditional is exactly G=(1−c)I+cJ with J all ones. psd is Hermitianity plus all nonnegative real quadratic forms, and povm requires PSD effects summing to I. probability is Re(v†Av). successValues uses prior 1/n; uniformSuccess=(1/n)Σ probability is algebraically identical to its score. F is the exact radical square divided by n².",
+      "hypotheses": "Only n≥3, the full real admissible c range and the normalized constant-Gram equalities are assumed. PSD of G follows from being an actual Gram matrix. Neither c≥0 nor c<1 nor invertibility, independence, spanning or d≥n occurs. n>0 and n−1>0 make all scalar denominators legitimate.",
+      "conclusion": "The target asserts both sSup(all physically attainable scores)=Fₙ(c) and existence of an actual POVM on the given ambient space with success Fₙ(c). For a normalized family this score set is nonempty and bounded in [0,1], so real sSup is the intended optimum; the existence clause rules out a merely unattained supremum.",
+      "boundary_cases": "c=0 gives G=I and F=1. c=1 gives rank-one identical vectors and F=1/n. c=−1/(n−1) gives rank n−1 simplex Gram and F=(n−1)/n. All are included by nonstrict inequalities. Smaller ambient d is allowed whenever it realizes the Gram rank. For d=0, n≥3 makes diagonal normalization impossible, so this extra empty physical space does not remove any requested instance.",
+      "nonvacuity": "For every allowed c, eigenvalues of G are 1+(n−1)c on the all-ones direction and 1−c on its orthogonal complement, both nonnegative; B=√G has column norms one and realizes the hypotheses in dimension n. The basis ensemble at c=0, repeated unit vector at c=1 and simplex endpoint demonstrate actual positive, zero and negative overlap realizations. For every actual ensemble a trivial one-outcome-identity POVM also establishes nonempty successValues.",
+      "dependencies": "Let B=√G and a=Bᵢᵢ=(√(1+(n−1)c)+(n−1)√(1−c))/n. Coordinate projectors on columns Beᵢ attain a². PSD Cauchy–Schwarz gives aB−(Beᵢ)(Beᵢ)†≥0, so Y=aB/n dominates each prior-weighted state and TrY=a² bounds every POVM. Lemma 1’s span isometry transfers all effects to arbitrary same-Gram v; distribute the orthogonal complement to one label. This uses no inverse and covers both singular endpoints. Nonempty bounded score sets plus upper bound and attainment give the sSup equality. These are mathematical dependencies, not already supplied Lean proofs.",
+      "scope_and_credit": "This formalizes the complete written equal-overlap lemma, whose proof explicitly cites Eldar–Forney for square-root measurements and Zhan–Gupta–Hillery Lemma 2 for the formula. Ma (Chrono AI) and Zhang (NUS and Chrono AI) supply this note proof; the sensor context/formula history retains Skotiniotis and collaborators. No new formula, novel-discovery or proof-credit claim is made."
+    },
+    {
+      "clause": "nonincreasing-positive-overlap",
+      "verdict": "matches",
+      "quantifiers": "For each universally quantified n≥3, every real a,b with 0≤a≤b≤1 are quantified independently of an ensemble. The target asserts Fₙ(b)≤Fₙ(a), exactly the source scalar interval.",
+      "definitions": "Request554.F is the same full radical expression used in the optimum clause. The numerator is the square of a nonnegative sum; the fixed denominator n² is strictly positive.",
+      "hypotheses": "The scalar hypotheses are precisely 0≤a, a≤b and b≤1. There is no strict interior-only restriction and no artificial existence-of-an-ensemble premise on the scalar monotonicity.",
+      "conclusion": "Fₙ is nonincreasing on the entire closed interval [0,1]. Equality at a=b is included; the target does not overclaim monotonicity on the negative-overlap interval.",
+      "boundary_cases": "At a=0 the value is 1 and at b=1 it is 1/n. Continuity of square roots includes both endpoints even though the derivative formula has a singular denominator at c=1; differentiation is only used on 0<c<1.",
+      "nonvacuity": "Every a,b in this interval are valid real inputs with nonnegative radicals; the diagonal Gram constructions above also realize each such overlap. For n=3, a=0,b=1 gives the concrete inequality 1/3≤1.",
+      "dependencies": "For 0<c<1 the derivative of the positive radical sum is (n−1)/2·(1/√(1+(n−1)c)−1/√(1−c))≤0 because the first square root is larger. Continuity extends monotonicity to the closed interval; squaring preserves the order of nonnegative sums and division by n² preserves it. The source proof explicitly includes this passage.",
+      "scope_and_credit": "The scalar monotonicity is part of the same written Lemma 3 and is needed by the later probe optimization. The inspected existing private d_antitone already supplies much of this proof for the unsquared root mean, so the formal contribution includes a concrete reuse bridge rather than claiming the scalar fact is new."
+    }
+  ],
+  "evidence_identity": {
+    "canonical_live_digest_matches": true,
+    "target_file_matches_embedded_lean": true,
+    "target_digest": "4ebb1f72e6ecbfcf449a13fa5e3d7b05302c9fdc01c7a87fbc14952010a836f6",
+    "complete_source_sha256": "f44bd05790f9089fc326c6f039641cb9cf314664cc69abac177a063d344172a2",
+    "source_bytes": "note.tex",
+    "opened_evidence_manifest": "evidence.json"
+  },
+  "existing_lean_review": {
+    "classification": "bridge-needed",
+    "pin": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+    "scope": "Independently fetched/hash-checked the complete 984-line DetectorSensorDickeOptimality file, searched its declarations and read the header/contract and relevant Gram/certificate section (390–544), derivative/antitone section (742–783), public bound (832–850) and attainment/result section (872–984). Other module proofs were not represented as independently read.",
+    "evidence": [
+      "constant_diagonal_gram_bound at line 458 quantifies arbitrary PSD H, including singular H, constant nonnegative diagonal d and PSD Nᵢ summing to H², and bounds Σ(Nᵢ)ᵢᵢ≤n d². This is substantial reusable general certificate evidence, with no nonnegative-overlap or invertibility restriction on that declaration.",
+      "gram_decomposition_to_povm at line 420 uses a Penrose inverse for arbitrary Hermitian H and yields positive sub-POVM effects satisfying HKᵢH=Nᵢ. This also handles singular cases and should be reused where useful.",
+      "H_sq at 507 and constant_overlap_certificate at 539 wrap that certificate with c∈[0,1]. The algebraic square-root formula extends to the full PSD interval once both eigenvalue inequalities and the definition bridge are proved.",
+      "d_antitone at 765 is already the complete [0,1] antitone statement for d(n,c), the unsquared radical mean. d_nonneg and F=d² convert it to the requested scalar clause.",
+      "sqrt_povm_exists at 899 explicitly assumes R*H=H*R=I; Hinv_mul_H at 876 requires 0≤c<1 and dicke_attainment at 954 uses cstar. Thus this particular attaining wrapper does not by itself cover negative c or either singular endpoint.",
+      "global_success_upper_bound at 832 and result at 970 are about fired sensor ensembles and the Conjecture-1 angular range, not a single declaration of the complete arbitrary-ensemble optimum plus attainment plus monotonicity."
+    ],
+    "reusable": "Do not reprove the general PSD certificate or scalar antitone theorem merely because their wrappers are narrower. The actual remaining work is extending/instantiating the explicit Gram square root across the full PSD range, connecting coordinate definitions to reusable PSD/POVM infrastructure, transferring measurements between arbitrary equal-Gram spans including singular cases, and combining bound/attainment/sSup.",
+    "limit": "Within the inspected declarations the complete target is not already stated; related files alone do not establish complete coverage. This audit makes no global noncoverage claim about uninspected frozen modules or Mathlib."
+  },
+  "reading_review": {
+    "en": "Supported: names the full [−1/(n−1),1] interval, n≥3, arbitrary finite ambient dimensions, exact optimum and actual attainment, singular endpoints and nonincrease on [0,1]. Motivation, mechanism and prior attribution match the complete source.",
+    "zh": "支持：中文明确保留负重叠、整个半正定区间、奇异端点、任意有限环境维数、精确最优值及存在达到的 POVM；单调性仅在 [0,1] 上主张。证明贡献与英文一致，并保留原公式和平方根测量的先前署名。"
+  },
+  "priority_and_prerequisites": "Prepare after #552’s same-Gram POVM transport or prove that bridge within this target. The full-range Gram square-root/coordinate PSD bridge is useful; the existing general certificate and d_antitone should be reused. The exact value supplies #553 and #557, without requiring their probe combinatorics here.",
+  "validation_status": {
+    "actual_lean_elaboration": "unperformed",
+    "kernel_proof_verification": "unperformed",
+    "admission": "not admitted",
+    "required_next_gates": [
+      "Elaborate this exact Target.lean and run the closed-Prop guard in existing pinned Linux Lean v4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "Require pinned CI and protected maintainer source review/admission; semantic support is not a proof receipt or proof credit."
+    ]
+  },
+  "revision_history": [
+    {
+      "kind": "independent checker-compatibility semantic delta review",
+      "reviewer_operation": "agent:/root/target_source_audit_theory2",
+      "disposition": "supported",
+      "original_identity": {
+        "directory": "history/checker-compatibility-original",
+        "proposal_file_sha256": "c875d129565eba1aae533eecf69235cdd6e109b67294c087775e23f32251b0d4",
+        "proposal_digest": "17b82cf5b75742481be41984a5a5acf7ab7617d2ad18ce0487d7cd70fefe7982",
+        "target_digest": "0a3defb288c9fb258891aa4d141b5072434b3eed2bb28f098560b60f421fb0c9",
+        "audit_file_sha256": "56402c5eccff793ad443880def04dd5f2ff15b4d4acda49b7cf0cc8c524f941c",
+        "source_digest": "a668e4c43ccab8dd61953a6c596de29331a9bbdd9a6be23595cbfb6ddac27208",
+        "producer_operation": "codex-source-decomposition-theory-20261130-request-554",
+        "reviewer_operation": "agent:/root/target_source_audit_theory2"
+      },
+      "current_identity": {
+        "proposal_file_sha256": "fea1552564b01dcd67907a488bd5f764b86e150072e74b07dc6053939029cb91",
+        "proposal_digest": "60b185bc435933370f463466913aecc8cb1f5281d22fc6237acb35fccc45087c",
+        "target_digest": "4ebb1f72e6ecbfcf449a13fa5e3d7b05302c9fdc01c7a87fbc14952010a836f6",
+        "source_digest": "a668e4c43ccab8dd61953a6c596de29331a9bbdd9a6be23595cbfb6ddac27208",
+        "producer_operation": "codex-source-decomposition-theory-20261130-request-554"
+      },
+      "actual_delta_review": {
+        "method": "Read the actual complete preserved-original and current Lean, complete proposal changes, all helper declaration types/bodies and final proposition. Separately checked whole code equality after removing comments/whitespace, replacing only the explicit same-namespace helper qualification, removing the original scope commands and replacing section noncomputability with individual noncomputable-def modifiers. This corroborates direct semantic review; it is not Lean elaboration or a semantic judgment derived from hashes or adaptor claims.",
+        "qualified_declarations": {
+          "gram": "Request554.gram",
+          "psd": "Request554.psd",
+          "povm": "Request554.povm",
+          "probability": "Request554.probability",
+          "statistics": "Request554.statistics",
+          "successValues": "Request554.successValues",
+          "F": "Request554.F",
+          "uniformSuccess": "Request554.uniformSuccess"
+        },
+        "name_resolution": "Each original helper was declared inside namespace Request554; its current declaration uses that exact fully qualified name. Every affected helper call now explicitly refers to the same declaration. Removed namespace/end/open commands introduced no ambient variable or instance declarations; existing import Mathlib, open scoped BigOperators and open Matrix are retained.",
+        "computability": "All 8 helpers formerly governed by noncomputable section are now individually noncomputable def. Their parameters, result types, defining equations and bodies are unchanged apart from explicit helper names. wishpool_target_prop remains the parameterless top-level Prop definition with all mathematical data bound inside its term.",
+        "self_recursion": "There are no recursive helper definitions in this packet; all explicitly qualified calls resolve to the same original namespace-qualified helpers.",
+        "complete_final_scope": "The final proposition term is textually unchanged: all n≥3, every finite ambient d and normalized labelled ensemble, every real c in [−1/(n−1),1], exact supremum and an attaining ambient POVM, plus all 0≤a≤b≤1 scalar monotonicity. The definitions of conjugate-first Gram, PSD, POVM completeness, all outcome statistics, equiprobable score and exact radical F are unchanged except explicit helper qualification/noncomputability. Negative overlaps and both singular endpoints remain included; c=0,1 and −1/(n−1) still give 1,1/n and (n−1)/n, with the same square-root Gram realizations. No inverse, spanning, angle or d≥n hypothesis was added.",
+        "clause_anchors": "All original clause IDs, source keys and exact excerpts are unchanged. Each revised lean_fragment occurs verbatim in the current complete Lean and differs, if at all, only by the same explicit helper qualification; no source clause is replaced or omitted.",
+        "author_review_fields": "Verified exact full-string relocation: original definitions plus verbatim quantifiers now form definitions; original hypotheses plus verbatim boundary_cases and nonvacuity now form hypotheses; original correspondence plus verbatim dependencies now form correspondence. source_statement and conclusion are unchanged. scope retains the complete original text plus an explicit provenance notice. reviewer equals the unchanged original producer_operation component ID, distinct from this audit reviewer; it is not an independent approval.",
+        "unchanged_packet_content": "Complete canonical title/body and digest, immutable source descriptors and actual source bytes, original producer_operation, EN/ZH reading and credit, comparison evidence/scope, environment and environment-file locks, remaining gates and target preparing state are unchanged. All actual proposal differences are the code/digest, qualified clause fragments, stated review-field relocation/component ID, and author preparation-status prose describing unelaborated/stale-audit gates.",
+        "mathematical_findings": "No mathematical or source-coverage gap found in this finite compatibility delta. The complete original clause-level reasoning, source credit, useful dependency order, nonvacuity/equality/boundary reasoning and existing-Lean coverage limits continue to apply."
+      },
+      "preserved_independent_evidence": {
+        "original_audit": "history/checker-compatibility-original/audit.json",
+        "original_evidence_directory": "/tmp/mathesis-good-targets-20261130/audits/request-554",
+        "source_hashes": {
+          "note.tex": "f44bd05790f9089fc326c6f039641cb9cf314664cc69abac177a063d344172a2"
+        },
+        "scope": "Original independent source downloads, live-canonical snapshot at the original read cutoff, DOI-v4 comparison where applicable, comparison module evidence and bounded noncoverage claims are retained. This delta check matched unchanged packet bytes to that evidence; it did not manufacture a fresh live canonical read or broaden the previous coverage search."
+      },
+      "validation_limits": {
+        "actual_lean_elaboration": "unperformed",
+        "closed_prop_guard": "unperformed",
+        "kernel_proof_verification": "unperformed",
+        "maintainer_admission": "not admitted",
+        "required": "All four targets remain preparing. Require actual protected pinned elaboration/closed-Prop guard, pinned CI and protected maintainer source review/admission. This supported source-delta audit is no elaboration record, proof receipt, semantic admission or credit."
+      }
+    }
+  ]
+}

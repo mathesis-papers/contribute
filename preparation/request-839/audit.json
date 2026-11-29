@@ -1,0 +1,185 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 839,
+  "source_digest": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
+  "proposal_digest": "bc478f662ca209fff71caa7d2c3ddaab3c50484c636921c829f97ee4ae2449cd",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "connection-and-counts",
+      "verdict": "matches",
+      "quantifiers": "Every finite group G and every inverse-closed identity-free S are allowed, without commutativity or a generating-set assumption. For all natural r,c equal to the actual connection-set and oriented-edge counts, r>=1 implies existence of a natural x. This is the same as the source nonnegative integer x and includes disconnected Cayley graphs.",
+      "definitions": "localDarts consists of ordered distinct x,y in S with x inverse times y in S, exactly oriented edges in the identity open neighborhood of the undirected Cayley graph. Inverse closure makes adjacency symmetric and exclusion of 1 prevents loops. Nat.card S is r; Nat.card localDarts=2*c is the unordered-edge convention. Left translation gives these same counts at every vertex.",
+      "hypotheses": "Only actual local counts, finite group axioms, inverse closure, identity exclusion and positive r appear. The quantitative inequalities or near-closure conclusion are not assumed. The even oriented-edge count is a consequence of reversing each dart in an undirected graph, so specifying c by 2*c is not a substantive parity restriction on realizable graphs.",
+      "conclusion": "The localDarts subtype exactly represents oriented neighborhood edges. The manuscript map (x,y)->(x,x inverse*y,y inverse) and its inverse identify these with product-one triples. Via inverse closure they also count ordered a,b in S with a*b in S, the near-closure input. This justifies the target count 2*c in arbitrary groups without swapping multiplication order.",
+      "boundary_cases": "r=1 is included and division is safe because r>=1. x=0 is included; it corresponds in the proof to S=H minus {1}, with complete neighborhoods and zero central difference. The source handles this case separately instead of applying the x>=1 inequality. No connectedness, abelianity or strict positivity of c is imposed; empty S/r=0 is excluded by the source.",
+      "nonvacuity": "Take any nontrivial finite group and S=G minus {1}. It is inverse closed and gives r=|G|-1, c=r*(r-1)/2 and x=0, satisfying both conclusions. This also works in a nonabelian group such as S3, so the arbitrary-group domain is not a vacuous extension of the abelian case. For order two it realizes the r=1,c=0 endpoint.",
+      "dependencies": "The full immutable 306-line source was independently read, including the nonabelian dart/product-one correspondence, complete near-subgroup Proposition 3 proof and complete Corollary 4 proof. Put epsilon=1-2c/r squared. The subgroup estimates give alpha<=64epsilon*r,beta<=128epsilon*r and beta>=1. Inclusion-exclusion bounds the doubled residual by (2alpha+beta) squared. Taking x=2alpha+beta-1 gives x+1<=256epsilon*r and the 4x squared bound for x>=1, with the complete-neighborhood x=0 case separately.",
+      "scope_and_credit": "The target covers only the quantitative finite-group Corollary 4, not arbitrary triangle-regular graphs, the full near-subgroup theorem as a public conclusion, or the icosahedral classification. The written nonabelian extension is Ma (Chrono AI) and Zhang (NUS and Chrono AI). Sheffield-Xi Theorem 4/question and Ben-Or-Coppersmith-Luby-Rubinfeld related stability work retain their distinct attribution."
+    },
+    {
+      "clause": "bound-and-parity",
+      "verdict": "matches",
+      "quantifiers": "Every finite group G and every inverse-closed identity-free S are allowed, without commutativity or a generating-set assumption. For all natural r,c equal to the actual connection-set and oriented-edge counts, r>=1 implies existence of a natural x. This is the same as the source nonnegative integer x and includes disconnected Cayley graphs.",
+      "definitions": "localDarts consists of ordered distinct x,y in S with x inverse times y in S, exactly oriented edges in the identity open neighborhood of the undirected Cayley graph. Inverse closure makes adjacency symmetric and exclusion of 1 prevents loops. Nat.card S is r; Nat.card localDarts=2*c is the unordered-edge convention. Left translation gives these same counts at every vertex.",
+      "hypotheses": "Only actual local counts, finite group axioms, inverse closure, identity exclusion and positive r appear. The quantitative inequalities or near-closure conclusion are not assumed. The even oriented-edge count is a consequence of reversing each dart in an undirected graph, so specifying c by 2*c is not a substantive parity restriction on realizable graphs.",
+      "conclusion": "The first bound is the exact rational inequality x+1<=256*(r squared-2*c)/r with r positive. The other two inequalities use integer arithmetic: 0<=2*c-r*(r-1)+r*x<=4*x squared. Doubling the source half-integral central expression gives exactly these inequalities, including odd r*x; no floor, natural subtraction or extra parity hypothesis changes it.",
+      "boundary_cases": "r=1 is included and division is safe because r>=1. x=0 is included; it corresponds in the proof to S=H minus {1}, with complete neighborhoods and zero central difference. The source handles this case separately instead of applying the x>=1 inequality. No connectedness, abelianity or strict positivity of c is imposed; empty S/r=0 is excluded by the source.",
+      "nonvacuity": "Take any nontrivial finite group and S=G minus {1}. It is inverse closed and gives r=|G|-1, c=r*(r-1)/2 and x=0, satisfying both conclusions. This also works in a nonabelian group such as S3, so the arbitrary-group domain is not a vacuous extension of the abelian case. For order two it realizes the r=1,c=0 endpoint.",
+      "dependencies": "The full immutable 306-line source was independently read, including the nonabelian dart/product-one correspondence, complete near-subgroup Proposition 3 proof and complete Corollary 4 proof. Put epsilon=1-2c/r squared. The subgroup estimates give alpha<=64epsilon*r,beta<=128epsilon*r and beta>=1. Inclusion-exclusion bounds the doubled residual by (2alpha+beta) squared. Taking x=2alpha+beta-1 gives x+1<=256epsilon*r and the 4x squared bound for x>=1, with the complete-neighborhood x=0 case separately.",
+      "scope_and_credit": "The target covers only the quantitative finite-group Corollary 4, not arbitrary triangle-regular graphs, the full near-subgroup theorem as a public conclusion, or the icosahedral classification. The written nonabelian extension is Ma (Chrono AI) and Zhang (NUS and Chrono AI). Sheffield-Xi Theorem 4/question and Ben-Or-Coppersmith-Luby-Rubinfeld related stability work retain their distinct attribution."
+    },
+    {
+      "clause": "nonnegative-endpoint",
+      "verdict": "matches",
+      "quantifiers": "Every finite group G and every inverse-closed identity-free S are allowed, without commutativity or a generating-set assumption. For all natural r,c equal to the actual connection-set and oriented-edge counts, r>=1 implies existence of a natural x. This is the same as the source nonnegative integer x and includes disconnected Cayley graphs.",
+      "definitions": "localDarts consists of ordered distinct x,y in S with x inverse times y in S, exactly oriented edges in the identity open neighborhood of the undirected Cayley graph. Inverse closure makes adjacency symmetric and exclusion of 1 prevents loops. Nat.card S is r; Nat.card localDarts=2*c is the unordered-edge convention. Left translation gives these same counts at every vertex.",
+      "hypotheses": "Only actual local counts, finite group axioms, inverse closure, identity exclusion and positive r appear. The quantitative inequalities or near-closure conclusion are not assumed. The even oriented-edge count is a consequence of reversing each dart in an undirected graph, so specifying c by 2*c is not a substantive parity restriction on realizable graphs.",
+      "conclusion": "Existential x has natural type and therefore includes zero exactly. The proof choice x=2alpha+beta-1 is nonnegative because 1 lies in H minus S, so beta>=1. If x=0 then alpha=0,beta=1; hence S=H minus {1} and the doubled central quantity is zero. The target neither drops this endpoint nor asserts the source x>=1 estimate at zero.",
+      "boundary_cases": "r=1 is included and division is safe because r>=1. x=0 is included; it corresponds in the proof to S=H minus {1}, with complete neighborhoods and zero central difference. The source handles this case separately instead of applying the x>=1 inequality. No connectedness, abelianity or strict positivity of c is imposed; empty S/r=0 is excluded by the source.",
+      "nonvacuity": "Take any nontrivial finite group and S=G minus {1}. It is inverse closed and gives r=|G|-1, c=r*(r-1)/2 and x=0, satisfying both conclusions. This also works in a nonabelian group such as S3, so the arbitrary-group domain is not a vacuous extension of the abelian case. For order two it realizes the r=1,c=0 endpoint.",
+      "dependencies": "The full immutable 306-line source was independently read, including the nonabelian dart/product-one correspondence, complete near-subgroup Proposition 3 proof and complete Corollary 4 proof. Put epsilon=1-2c/r squared. The subgroup estimates give alpha<=64epsilon*r,beta<=128epsilon*r and beta>=1. Inclusion-exclusion bounds the doubled residual by (2alpha+beta) squared. Taking x=2alpha+beta-1 gives x+1<=256epsilon*r and the 4x squared bound for x>=1, with the complete-neighborhood x=0 case separately.",
+      "scope_and_credit": "The target covers only the quantitative finite-group Corollary 4, not arbitrary triangle-regular graphs, the full near-subgroup theorem as a public conclusion, or the icosahedral classification. The written nonabelian extension is Ma (Chrono AI) and Zhang (NUS and Chrono AI). Sheffield-Xi Theorem 4/question and Ben-Or-Coppersmith-Luby-Rubinfeld related stability work retain their distinct attribution."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "The entire immutable note was read independently before comparing Target.lean. Corollary 4 requests a necessary inequality for every finite-group Cayley graph, with r positive, an existential nonnegative integer x, the exact 256 bound and the full doubled interval 0<=2c-r(r-1)+rx<=4x squared. Each appears in the target. The connection-set representation is equivalent to its undirected Cayley graph local counts by left translation and dart reversal; it adds no commutativity, generation or connectivity assumption. The rational/int casts preserve signs and the odd-rx case. All dependencies and the exceptional x=0 inference are in the complete written source. No omitted quantitative clause, abelian restriction, truncation, parity assumption or equality-only replacement was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Independent complete immutable-source reading, then exact Target.lean and filtered candidate fields. No author conversations, author correspondence or target.review assertions supplied verification.",
+    "reviewed_at": "2026-11-29T17:34:39.330219+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
+    "independent_github_title_body_matches": true,
+    "api_revision": 136,
+    "api_source_digest_matches": true,
+    "proposal_file_sha256": "a9d0629455e4a19dc589a663eb22c03f4df212afdbe12dcfe44e18cc946e5a38",
+    "target_lean_sha256": "157d3e2708b0f965c1db1298cdba01d68921e24e85ee7a2ddc22dcd2d8f460a7",
+    "sources": [
+      {
+        "file": "sheffield-note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/sheffield-xi-2025-conjecture-1/9197f264ffc2c0e2f45b2cbaa2c12fba8e635ad6/versions/v2/manuscript/note.tex",
+        "sha256": "447b6dce8a28eb0927a18353665d4b1322aa88cb195e9f4de3f70fc205e7eeb8",
+        "independently_fetched": true
+      }
+    ],
+    "comparison_sources": [
+      {
+        "file": "SheffieldXiConjectureOne.lean",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/a2bcc4dad4c757df3fe82b6f2cf7c7c01cfc2ab4/D5/S3/Combinatorics/Graph/TriangleRegularity/SheffieldXiConjectureOne.lean",
+        "sha256": "b6cf9ff5ddece7a8a8864f7e03c2516b3cc187abdff940cf814ac46eb4376955",
+        "independently_fetched": true
+      }
+    ]
+  },
+  "bilingual_reading": {
+    "en": "English accurately specifies arbitrary finite groups, inverse-closed identity-free sets, unordered c, the exact constants and doubled parity convention. It identifies near-subgroup stability as a proof prerequisite, not a target premise.",
+    "zh": "中文准确说明有限非交换群也在范围内，r与c分别为连接集大小和无向邻域边数；保留256常数、完整二倍区间、rx奇数和x=0边界，无额外偶性条件。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "The priority is concrete: it makes the neighborhood obstruction apply to nonabelian groups and supplies reusable near-closure counting, while exact doubled counts avoid a real parity error.",
+    "prerequisites": [
+      "Finite-group left translation and inverse-closed Cayley adjacency",
+      "Oriented-edge/product-one/pair-count bijections",
+      "Full near-subgroup Proposition 3 with constant64",
+      "Inclusion-exclusion estimates and separate x=0 endpoint"
+    ],
+    "reuse_limit": "Independently fetched/read the complete 369-line SheffieldXiConjectureOne module. It proves the (5,5) abelian obstruction and finite icosahedral witness, not arbitrary-group near-subgroup stability or the 256 quantitative inequality. No exhaustive transitive/import/global-current-library absence claim is made."
+  },
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler, Cargo build or closed-Prop guard was run",
+    "required_next_steps": [
+      "Protected actual pinned CI elaboration of these exact bytes with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and closed-Prop guard",
+      "Protected maintainer admission after source and audit review"
+    ],
+    "authority": "Supported source correspondence is not target admission, proof verification, a CMA/provider receipt, a CI receipt, completion or credit."
+  },
+  "revision_history": [
+    {
+      "kind": "independent_checker_compatibility_semantic_delta_review",
+      "reviewer_operation": "agent:/root/target_source_audit",
+      "reviewed_at": "2026-11-29T18:43:18.861983+00:00",
+      "disposition": "supported",
+      "scope": "Finite independent review of the actual preserved original and actual revised full Target/proposal; unchanged original mathematical source audit is reused only after verifying this exact delta.",
+      "original": {
+        "proposal_file_sha256": "2126d6a9ac4cc889d88e9c58a32da5b691cc91e11d592850f6dc5679c618516b",
+        "proposal_digest": "33dfbee51a23055c98248ccb199af736a55dc6e15ffe31501ae4cfd42b02a67f",
+        "target_sha256": "7601662bf93b8fe06c154956a2c5d64abb8fadd02d518aff428b503452c4f393",
+        "audit_file_sha256": "f8a29749b181e601c740c5fb194ee5b42950f84af2abedc2e083cc9f9d96645c",
+        "retained_audit_path": "history/checker-compatibility-original/audit.json",
+        "retained_proposal_path": "history/checker-compatibility-original/proposal.json",
+        "retained_target_path": "history/checker-compatibility-original/Target.lean"
+      },
+      "revised": {
+        "proposal_file_sha256": "a9d0629455e4a19dc589a663eb22c03f4df212afdbe12dcfe44e18cc946e5a38",
+        "proposal_digest": "bc478f662ca209fff71caa7d2c3ddaab3c50484c636921c829f97ee4ae2449cd",
+        "target_sha256": "157d3e2708b0f965c1db1298cdba01d68921e24e85ee7a2ddc22dcd2d8f460a7"
+      },
+      "actual_proposal_changed_paths": [
+        "/clauses/0/lean_fragment",
+        "/preparation_status",
+        "/target/lean",
+        "/target/review/reviewer",
+        "/target/review/scope",
+        "/target/target_digest"
+      ],
+      "helper_review": {
+        "retained_qualified_names": [
+          "Prepared.localDarts"
+        ],
+        "semantic_argument": "The former ambient variable declaration was {G : Type} [Group G]. localDarts uses both through inverse/multiplication, so its original generalized parameters are precisely the new explicit {G : Type} [Group G] binders; no Finite or commutativity parameter is added to the helper. Its subtype body is identical. The final proposition is byte-identical and still internally binds G, Finite G, Group G, S, r,c and x, preserving arbitrary groups and exact doubled inequalities.",
+        "final_closed_prop_body_byte_identical": true,
+        "final_prop_body_sha256": "2df8fca0425a2765bfc7a58d602c81b35d02a68c962c6f3ab6a8ddf4677886b7",
+        "closedness_review": "The full final declaration remains def wishpool_target_prop : Prop := with the identical internal binders and logical term. Removal of namespace/end and ambient helper variables creates no external proposition parameter. This is source-level scope review, not a run of the protected closed-Prop guard.",
+        "cohort_inventory_only": {
+          "helper_occurrences_before": 158,
+          "helper_occurrences_after": 158,
+          "qualified_name_occurrences_retained_per_packet": true,
+          "distinct_qualified_names": 76,
+          "limit": "Across20 isolated Target files, the declaration-name inventory was read and compared; only these10 helper bodies were semantically reviewed by this auditor. No other auditors new outputs were read."
+        }
+      },
+      "metadata_review": {
+        "reviewer_equals_original_producer_operation": true,
+        "reviewer_meaning": "The target.review reviewer is the original author-operation component identifier, not an independent approval or provider receipt. The independent reviewer identity remains agent:/root/target_source_audit in this audit.",
+        "author_prose_preserved": "Every previous author review mathematical/credit text except its replaced reviewer-label prose remains verbatim inside a current strict review field. For78/552 quantifiers moved into definitions, boundary/nonvacuity into hypotheses and dependencies into correspondence with explicit author-reading labels. These assertions were inspected as data, not accepted as verification.",
+        "credit_reading_environment_source_and_clause_excerpts_unchanged": true,
+        "changed_clause_fragments": "Only helper declaration qualification/binder spelling changed where needed; actual revised fragments still occur in Target.lean and exact written-source excerpts remain unchanged."
+      },
+      "unchanged_evidence": {
+        "canonical_file": "canonical.json",
+        "canonical_file_sha256": "fb8c0ab7f6908eeff7f653994981df2f6d5caeee5bd504d0b25c9ac7b4210a97",
+        "canonical_title_body_source_digest": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
+        "sources": [
+          {
+            "name": "sheffield-note.tex",
+            "sha256": "447b6dce8a28eb0927a18353665d4b1322aa88cb195e9f4de3f70fc205e7eeb8",
+            "bytes": 15887,
+            "unchanged_from_original_independently_opened_source": true
+          }
+        ],
+        "environment_file_sha256": {
+          "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+          "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+          "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+        },
+        "bilingual_reading_value_identity": true,
+        "all_original_clause_ids_excerpts_and_nonfragment_fields_identical": true,
+        "old_independent_audit_bytes_preserved": true
+      },
+      "verification_method": "Read full original/current Target texts and the complete recursive proposal difference; manually checked qualified helper resolution and explicit parameter use. Finite content equality checks corroborated the listed transformations and exact final term, independently of compatibility-revision.json. This is not an algorithm for arbitrary semantic completeness.",
+      "source_reread_scope": "No mathematical source re-review was needed: actual current source/canonical/comparison bytes match the original independently read evidence, and the complete helper/final-proposition delta is meaning-preserving as explained above. Original clause-level judgments, boundary/nonvacuity arguments, scope/credit limits and provenance are retained.",
+      "validation_limits": {
+        "lean_elaboration": "unperformed",
+        "closed_prop_guard": "unperformed",
+        "protected_admission": "not performed; target remains preparing",
+        "proof_verification": "unperformed",
+        "authority": "This source correspondence revision supplies no compiler/CI/CMA/provider receipt, target admission, proof, completion or credit."
+      }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 570,
+  "source_digest": "87939e54676a9883a8cf7b391a5a6c1d2178853e462c15193504716d4e37c6a7",
+  "proposal_digest": "ece4766dbb21084718f2abfac9c6935afd2ec4e6952bafdebd6d484011dc4a35",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "variable-shifts",
+      "verdict": "matches",
+      "quantifiers": "The general clause quantifies every integer c, every integer sequence t and every natural exponent sequence m, under positivity and gcd(m_n,n!)=1 for all n>=2. Rational existence/uniqueness follows before the universal claims about every solution. t(0),t(1),m(0),m(1) are ignored in the general equations. The fixed-prime clause independently quantifies all rational series satisfying its source equations.",
+      "definitions": "shifted fixes F_0=1,F_1=c and coeff_n(F^m_n)=(m_n:Q)*(t_n:Q)*coeff_(n-1)(F^m_n) for n>=2. integral F is the coefficientwise integer lift; logarithmic F is derivative F times its formal inverse. prime n=Nat.nth Nat.Prime (n-1) is one-based for positive n, so prime 1=2. hannaShifted imposes constant one and the fixed source equation for every n>=1.",
+      "hypotheses": "Neither t nor c has a sign restriction; the only schedule restriction is positive factorial-coprime m at n>=2. Rational series are not assumed integral and the logarithmic divisibility is not a hypothesis. The fixed-prime source includes n=1, which derives rather than omits the linear coefficient one.",
+      "conclusion": "For the general variable schedule the draft has exists-unique rational F satisfying the equations, then proves every such F integral. This entails exactly the requested unique integral V. Although the displayed source general sentence says unique integral series, its full triangular proof also establishes rational uniqueness because positive m_n is invertible in Q and all right-side coefficients precede degree n.",
+      "boundary_cases": "Zero and negative c or t_n are allowed, as are m_n=1 and composite factorial-coprime exponents. The general recurrence begins at n=2 while the fixed Hanna source begins at n=1. No prime divisibility is asserted at n=1, where alpha_1=1. The degree is n-1; the false printed degree-n formula, parity assertions and unresolved primorial limit are outside this canonical request.",
+      "nonvacuity": "For m_n=1, arbitrary c,t have the explicit integral recursion v_0=1,v_1=c,v_n=t_n*v_(n-1). This realizes the entire allowed signed-shift domain, not just the zero solution. The fixed prime source is consistent as shown by the triangular construction; its first coefficients are 1,1,2,10, giving logarithmic coefficients 1,3,25 with the correct shifted divisibility index.",
+      "dependencies": "The entire immutable 364-line manuscript was independently read. In Corollary 6 the right coefficient of degree n-1 uses only already fixed coefficients, so the triangular recurrence applies with d_n=t_n*coeff_(n-1)(B_n^m_n). Lemma 1 makes that integer d_n divisible by m_n. Prescribed-diagonal differentiation gives logarithmic coeff_(n-1) congruent to n*d_n mod m_n, hence divisible by m_n. Uniqueness over Q follows because the degree n difference is m_n*(f_n-g_n) while the right sides already agree.",
+      "scope_and_credit": "The target is Corollary 6 and its fixed Hanna specialization, not the parity or printed-formula siblings. Paul D. Hanna posed the OEIS questions; the written extension is by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). Existing fixed-prime trureturing and Mathlib proof contributors retain credit. This audit does not grant proof verification or admission.",
+      "source_location": "hanna-note.tex lines 200-218, Corollary 6 and full proof, using Theorem 2 and Corollary 5."
+    },
+    {
+      "clause": "variable-proof",
+      "verdict": "matches",
+      "quantifiers": "The general clause quantifies every integer c, every integer sequence t and every natural exponent sequence m, under positivity and gcd(m_n,n!)=1 for all n>=2. Rational existence/uniqueness follows before the universal claims about every solution. t(0),t(1),m(0),m(1) are ignored in the general equations. The fixed-prime clause independently quantifies all rational series satisfying its source equations.",
+      "definitions": "shifted fixes F_0=1,F_1=c and coeff_n(F^m_n)=(m_n:Q)*(t_n:Q)*coeff_(n-1)(F^m_n) for n>=2. integral F is the coefficientwise integer lift; logarithmic F is derivative F times its formal inverse. prime n=Nat.nth Nat.Prime (n-1) is one-based for positive n, so prime 1=2. hannaShifted imposes constant one and the fixed source equation for every n>=1.",
+      "hypotheses": "Neither t nor c has a sign restriction; the only schedule restriction is positive factorial-coprime m at n>=2. Rational series are not assumed integral and the logarithmic divisibility is not a hypothesis. The fixed-prime source includes n=1, which derives rather than omits the linear coefficient one.",
+      "conclusion": "The general solution is lifted from Z[[x]] and for each n>=2 its logarithmic coefficient at n-1 is m_n*z for an integer z. This preserves the quantitative arithmetic conclusion for variable t_n; it does not replace it with rational divisibility, prime-only schedules or a bare existence claim.",
+      "boundary_cases": "Zero and negative c or t_n are allowed, as are m_n=1 and composite factorial-coprime exponents. The general recurrence begins at n=2 while the fixed Hanna source begins at n=1. No prime divisibility is asserted at n=1, where alpha_1=1. The degree is n-1; the false printed degree-n formula, parity assertions and unresolved primorial limit are outside this canonical request.",
+      "nonvacuity": "For m_n=1, arbitrary c,t have the explicit integral recursion v_0=1,v_1=c,v_n=t_n*v_(n-1). This realizes the entire allowed signed-shift domain, not just the zero solution. The fixed prime source is consistent as shown by the triangular construction; its first coefficients are 1,1,2,10, giving logarithmic coefficients 1,3,25 with the correct shifted divisibility index.",
+      "dependencies": "The entire immutable 364-line manuscript was independently read. In Corollary 6 the right coefficient of degree n-1 uses only already fixed coefficients, so the triangular recurrence applies with d_n=t_n*coeff_(n-1)(B_n^m_n). Lemma 1 makes that integer d_n divisible by m_n. Prescribed-diagonal differentiation gives logarithmic coeff_(n-1) congruent to n*d_n mod m_n, hence divisible by m_n. Uniqueness over Q follows because the degree n difference is m_n*(f_n-g_n) while the right sides already agree.",
+      "scope_and_credit": "The target is Corollary 6 and its fixed Hanna specialization, not the parity or printed-formula siblings. Paul D. Hanna posed the OEIS questions; the written extension is by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). Existing fixed-prime trureturing and Mathlib proof contributors retain credit. This audit does not grant proof verification or admission.",
+      "source_location": "hanna-note.tex lines 170-184 and 210-218: prescribed-diagonal congruence and its variable-shift specialization."
+    },
+    {
+      "clause": "fixed-prime",
+      "verdict": "matches",
+      "quantifiers": "The fixed second/third conjuncts concern all rational F with hannaShifted, using the one-based nth-prime schedule and all source equations for n>=1. They require exactly one such rational F, then integral lift and integer multiple witnesses for every n>1. This adds no uniform-prime or finite-index cutoff.",
+      "definitions": "shifted fixes F_0=1,F_1=c and coeff_n(F^m_n)=(m_n:Q)*(t_n:Q)*coeff_(n-1)(F^m_n) for n>=2. integral F is the coefficientwise integer lift; logarithmic F is derivative F times its formal inverse. prime n=Nat.nth Nat.Prime (n-1) is one-based for positive n, so prime 1=2. hannaShifted imposes constant one and the fixed source equation for every n>=1.",
+      "hypotheses": "Neither t nor c has a sign restriction; the only schedule restriction is positive factorial-coprime m at n>=2. Rational series are not assumed integral and the logarithmic divisibility is not a hypothesis. The fixed-prime source includes n=1, which derives rather than omits the linear coefficient one.",
+      "conclusion": "The source n=1 equation has prime(1)=2 and constant one, so 2*f_1=2 and f_1=1. All n>=2 equations then match the general c=t_n=1 specialization. The separate exists-unique rational fixed-source clause preserves the canonical scope beyond the old integral uniqueness theorem.",
+      "boundary_cases": "Zero and negative c or t_n are allowed, as are m_n=1 and composite factorial-coprime exponents. The general recurrence begins at n=2 while the fixed Hanna source begins at n=1. No prime divisibility is asserted at n=1, where alpha_1=1. The degree is n-1; the false printed degree-n formula, parity assertions and unresolved primorial limit are outside this canonical request.",
+      "nonvacuity": "For m_n=1, arbitrary c,t have the explicit integral recursion v_0=1,v_1=c,v_n=t_n*v_(n-1). This realizes the entire allowed signed-shift domain, not just the zero solution. The fixed prime source is consistent as shown by the triangular construction; its first coefficients are 1,1,2,10, giving logarithmic coefficients 1,3,25 with the correct shifted divisibility index.",
+      "dependencies": "The entire immutable 364-line manuscript was independently read. In Corollary 6 the right coefficient of degree n-1 uses only already fixed coefficients, so the triangular recurrence applies with d_n=t_n*coeff_(n-1)(B_n^m_n). Lemma 1 makes that integer d_n divisible by m_n. Prescribed-diagonal differentiation gives logarithmic coeff_(n-1) congruent to n*d_n mod m_n, hence divisible by m_n. Uniqueness over Q follows because the degree n difference is m_n*(f_n-g_n) while the right sides already agree.",
+      "scope_and_credit": "The target is Corollary 6 and its fixed Hanna specialization, not the parity or printed-formula siblings. Paul D. Hanna posed the OEIS questions; the written extension is by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). Existing fixed-prime trureturing and Mathlib proof contributors retain credit. This audit does not grant proof verification or admission.",
+      "source_location": "hanna-note.tex lines 191-218, fixed source equation, its n=1 interpretation and Corollary 6."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I read the entire independently fetched immutable source, resolving all notation through Theorem 2, the prescribed-diagonal congruence and the full shifted-source proof before inspecting Target.lean. Every requested Corollary 6 component appears: arbitrary integer c,t_n, all positive factorial-coprime m_n, the exact feedback coefficient and exponent, existence and unique integral solution, logarithmic degree n-1 divisibility, and rational uniqueness/integral lift for the complete one-based prime source including n=1. The draft additionally states general rational uniqueness, justified by the unchanged triangular proof over Q; this does not narrow or weaken the requested result. Parity and false printed degree-n statements are genuinely outside the canonical request. No omitted clause, extra sign/prime assumption or off-by-one replacement was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Complete independently fetched written source was read before Target.lean. Mathematical correspondence was rebuilt from the manuscript. No author conversation or target.review field was used as verification.",
+    "input_exposure_note": "A broad proposal-clause display after the complete source reading unexpectedly exposed nested author_correspondence fields. They were treated as untrusted candidate assertions, not verification evidence. Parent was notified and explicitly directed continuation with this record.",
+    "reviewed_at": "2026-11-29T17:24:49.111511+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "87939e54676a9883a8cf7b391a5a6c1d2178853e462c15193504716d4e37c6a7",
+    "independent_github_title_body_matches": true,
+    "api_revision": 135,
+    "api_source_digest_matches": true,
+    "proposal_file_sha256": "98945db4362d66ad2cecf4a428f18431059f418b499e9f25f3b55065e4ad408e",
+    "proposal_digest_format": "SHA256 UTF-8 sorted-key pretty JSON, two-space indent and final newline.",
+    "target_lean_sha256": "23f97850294955011fede6db9995e4b1ec3690ee561c11b75e5df8317fde0cb7",
+    "sources": [
+      {
+        "file": "hanna-note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/hanna-a381355/2a3346045b10b69a52bb55af331d6c54b3f68ec0/versions/v2/manuscript/note.tex",
+        "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+        "bytes": 16833,
+        "independently_fetched": true
+      }
+    ],
+    "comparison_sources": [
+      {
+        "file": "HannaPrimeIndexLogDivisibility.lean",
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Invariants/HannaPrimeIndexLogDivisibility.lean",
+        "sha256": "661e2b32eef772f61f40850c35caa5c01e140f384adb20b83749c2a76032f59c",
+        "independently_fetched": true
+      },
+      {
+        "file": "PrimePowerShiftLogDerivative.lean",
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Parity/PrimePowerShiftLogDerivative.lean",
+        "sha256": "bafa0c86d659dad673eb5a5440a66e8dfcbc2a37de42b0a5e5d983926333e5b2",
+        "independently_fetched": true
+      }
+    ]
+  },
+  "bilingual_reading": {
+    "en": "The English reading preserves arbitrary integer slope/shifts, factorial-coprime exponent schedules, the feedback recurrence, rational uniqueness, integral lift and shifted logarithmic divisibility. Its stronger general rational uniqueness follows from the complete source proof.",
+    "zh": "中文准确保留任意整数初始斜率与移位、互素指数序列、递推右端的 n−1 次项、有理唯一性与整系数提升，并区分固定素数源的 n≥1 定义和 n>1 整除范围。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "This closes the specific rational uniqueness gap in the fixed shifted Hanna source and makes the lifting mechanism reusable for feedback terms and arbitrary integral shifts. The right side depends only on earlier coefficients, which gives a clear proof entry point.",
+    "prerequisites": [
+      "The mathematical coefficient congruence in #563",
+      "The #565 triangular lifting/stability argument and integral inverse",
+      "Prescribed-diagonal logarithmic coefficient congruence",
+      "One-based prime positivity and p_n>n for the fixed specialization"
+    ],
+    "reuse_limit": "Independently fetched/read both full fixed-revision comparison modules. PrimePowerShiftLogDerivative.generating_equation, generating_unique and hanna_conjecture expose the fixed prime source over Z and its divisibility. They should be reused; they do not publicly state rational uniqueness of every fixed source, arbitrary c,t, or composite schedules. No global current-library or transitive-dependency audit was performed."
+  },
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler or closed-Prop guard was run",
+    "required_next_steps": [
+      "Protected actual pinned CI elaboration with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and closed-Prop guard",
+      "Protected maintainer admission after source/audit review and bounded reuse assessment"
+    ],
+    "authority": "Supported source correspondence is not admission, proof verification, a CMA/provider receipt, a CI receipt, completion or credit."
+  },
+  "revision_history": [
+    {
+      "kind": "independent_checker_compatibility_semantic_delta_review",
+      "reviewer_operation": "agent:/root/target_source_audit",
+      "reviewed_at": "2026-11-29T18:43:18.847702+00:00",
+      "disposition": "supported",
+      "scope": "Finite independent review of the actual preserved original and actual revised full Target/proposal; unchanged original mathematical source audit is reused only after verifying this exact delta.",
+      "original": {
+        "proposal_file_sha256": "958f07ba6aefb75ddca3a439ea254c6328c73a488ff499c80ae72a729c0cc146",
+        "proposal_digest": "236c4fddd764f442c99f6c15c664f1c6b9c002b03a8831eeebba36a29c2c96e3",
+        "target_sha256": "2f9e63d6a7de17e8719224fcf081face7719c0b405c9bef03324161185bd5daf",
+        "audit_file_sha256": "9ad0081331edde3cd19b0934284edebdd120bc9e5cf8b2f2735ebfcd3e462bb4",
+        "retained_audit_path": "history/checker-compatibility-original/audit.json",
+        "retained_proposal_path": "history/checker-compatibility-original/proposal.json",
+        "retained_target_path": "history/checker-compatibility-original/Target.lean"
+      },
+      "revised": {
+        "proposal_file_sha256": "98945db4362d66ad2cecf4a428f18431059f418b499e9f25f3b55065e4ad408e",
+        "proposal_digest": "ece4766dbb21084718f2abfac9c6935afd2ec4e6952bafdebd6d484011dc4a35",
+        "target_sha256": "23f97850294955011fede6db9995e4b1ec3690ee561c11b75e5df8317fde0cb7"
+      },
+      "actual_proposal_changed_paths": [
+        "/preparation_status",
+        "/target/lean",
+        "/target/review/reviewer",
+        "/target/review/scope",
+        "/target/target_digest"
+      ],
+      "helper_review": {
+        "retained_qualified_names": [
+          "Prepared.integral",
+          "Prepared.logarithmic",
+          "Prepared.admissible",
+          "Prepared.shifted",
+          "Prepared.prime",
+          "Prepared.hannaShifted"
+        ],
+        "semantic_argument": "All six Prepared declarations retain their old qualified names, binders and bodies. The only internal helper reference change makes prime explicitly Prepared.prime inside hannaShifted, the same constant resolved by the former namespace. The complete final variable-shift and fixed-prime proposition is byte-identical; signed c/t, rational uniqueness, n=1 fixed-source equation and n>1 divisibility are preserved.",
+        "final_closed_prop_body_byte_identical": true,
+        "final_prop_body_sha256": "3ee7609f967c5dd5222e4ce72622693fcf77fd303d71606e78473a96f8eb1e07",
+        "closedness_review": "The full final declaration remains def wishpool_target_prop : Prop := with the identical internal binders and logical term. Removal of namespace/end and ambient helper variables creates no external proposition parameter. This is source-level scope review, not a run of the protected closed-Prop guard.",
+        "cohort_inventory_only": {
+          "helper_occurrences_before": 158,
+          "helper_occurrences_after": 158,
+          "qualified_name_occurrences_retained_per_packet": true,
+          "distinct_qualified_names": 76,
+          "limit": "Across20 isolated Target files, the declaration-name inventory was read and compared; only these10 helper bodies were semantically reviewed by this auditor. No other auditors new outputs were read."
+        }
+      },
+      "metadata_review": {
+        "reviewer_equals_original_producer_operation": true,
+        "reviewer_meaning": "The target.review reviewer is the original author-operation component identifier, not an independent approval or provider receipt. The independent reviewer identity remains agent:/root/target_source_audit in this audit.",
+        "author_prose_preserved": "Every previous author review mathematical/credit text except its replaced reviewer-label prose remains verbatim inside a current strict review field. For78/552 quantifiers moved into definitions, boundary/nonvacuity into hypotheses and dependencies into correspondence with explicit author-reading labels. These assertions were inspected as data, not accepted as verification.",
+        "credit_reading_environment_source_and_clause_excerpts_unchanged": true,
+        "changed_clause_fragments": "Only helper declaration qualification/binder spelling changed where needed; actual revised fragments still occur in Target.lean and exact written-source excerpts remain unchanged."
+      },
+      "unchanged_evidence": {
+        "canonical_file": "canonical.json",
+        "canonical_file_sha256": "73fba4b035943e57bf72ed5cdc05023223eb8ebc8b6c81b1679b5e37f6b3bc80",
+        "canonical_title_body_source_digest": "87939e54676a9883a8cf7b391a5a6c1d2178853e462c15193504716d4e37c6a7",
+        "sources": [
+          {
+            "name": "hanna-note.tex",
+            "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+            "bytes": 16833,
+            "unchanged_from_original_independently_opened_source": true
+          }
+        ],
+        "environment_file_sha256": {
+          "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+          "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+          "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+        },
+        "bilingual_reading_value_identity": true,
+        "all_original_clause_ids_excerpts_and_nonfragment_fields_identical": true,
+        "old_independent_audit_bytes_preserved": true
+      },
+      "verification_method": "Read full original/current Target texts and the complete recursive proposal difference; manually checked qualified helper resolution and explicit parameter use. Finite content equality checks corroborated the listed transformations and exact final term, independently of compatibility-revision.json. This is not an algorithm for arbitrary semantic completeness.",
+      "source_reread_scope": "No mathematical source re-review was needed: actual current source/canonical/comparison bytes match the original independently read evidence, and the complete helper/final-proposition delta is meaning-preserving as explained above. Original clause-level judgments, boundary/nonvacuity arguments, scope/credit limits and provenance are retained.",
+      "validation_limits": {
+        "lean_elaboration": "unperformed",
+        "closed_prop_guard": "unperformed",
+        "protected_admission": "not performed; target remains preparing",
+        "proof_verification": "unperformed",
+        "authority": "This source correspondence revision supplies no compiler/CI/CMA/provider receipt, target admission, proof, completion or credit."
+      }
+    }
+  ]
+}

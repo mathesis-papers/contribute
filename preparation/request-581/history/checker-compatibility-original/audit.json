@@ -1,0 +1,89 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 581,
+  "source_digest": "2971ae0c01d34148dcfe1379a5a449b76180f143298310004c706a4952892ff9",
+  "proposal_digest": "23bdb2bad778d72c791428a2d15f1633dfb1f1e58e0c3a74759d7762975a2315",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "glaisher-all-n",
+      "verdict": "matches",
+      "quantifiers": "The draft quantifies all natural n,p, with n>=1, p prime and p>=5. These are precisely the positive-integer n and prime range in Lemma 2. There is no bound relating n to p, no coprimality assumption on n,p and no fixed finite test range.",
+      "definitions": "Nat.choose(n*p,p) is the integer binomial coefficient in the source. Nat.ModEq(p cubed) chooses equality of residue classes/equality of natural remainders, namely binom(np,p) congruent to n modulo p cubed. It does not assert that the least nonnegative remainder equals the unreduced integer n.",
+      "hypotheses": "Only positivity of n, primality of p and the p>=5 threshold are imposed. In particular p does not have to be coprime to n. The harmonic denominators j,2,6 in the written proof are units modulo p; no step requires n inverse.",
+      "conclusion": "The target states the full prime-cube congruence at p cubed, without replacing it by a congruence modulo p or p squared, a range-only witness, or literal remainder equality. If n>=p cubed, the congruence remains meaningful and the target correctly compares its residue class rather than the integer n itself.",
+      "boundary_cases": "n=1 gives binom(p,p)=1; p=5 is included. Values n divisible by p are included, including n=p and larger powers. p=2,3 are correctly excluded from this uniform cube congruence, as n=2 gives binom(4,2)=6 not congruent to2 mod8 and binom(6,3)=20 not congruent to2 mod27. No n=0 assertion is requested.",
+      "nonvacuity": "For each prime p>=5, both n=1 and n=p satisfy the hypotheses, so the nonunit-n domain is populated. For example p=5,n=5 gives binom(25,5)=53130 congruent to5 mod125. n=p cubed also illustrates why a congruence must not be changed to unreduced remainder equality.",
+      "dependencies": "The entire immutable 369-line standalone manuscript was independently read. Lemma 2 proves H2=0 mod p by inversion of nonzero residues and the sum of squares, then H1=0 mod p squared by j versus p-j pairing, then S2=0 mod p. The product binom(np,p)=n*product_(1<=j<p)(1-np/j) truncates after quadratic terms modulo p cubed. Omitted terms contain three factors p; multiplying by n never requires cancellation of n.",
+      "scope_and_credit": "This is Glaisher 1900, reproved in manuscript Lemma 2 by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI), with Straub 2011 and stronger Ljunggren context cited. Noe posed the later sequence growth observation. The target does not claim the full exact count, sharp growth converse or a new prime-congruence discovery."
+    },
+    {
+      "clause": "nonunit-n",
+      "verdict": "matches",
+      "quantifiers": "The draft quantifies all natural n,p, with n>=1, p prime and p>=5. These are precisely the positive-integer n and prime range in Lemma 2. There is no bound relating n to p, no coprimality assumption on n,p and no fixed finite test range.",
+      "definitions": "Nat.choose(n*p,p) is the integer binomial coefficient in the source. Nat.ModEq(p cubed) chooses equality of residue classes/equality of natural remainders, namely binom(np,p) congruent to n modulo p cubed. It does not assert that the least nonnegative remainder equals the unreduced integer n.",
+      "hypotheses": "Only positivity of n, primality of p and the p>=5 threshold are imposed. In particular p does not have to be coprime to n. The harmonic denominators j,2,6 in the written proof are units modulo p; no step requires n inverse.",
+      "conclusion": "The universal quantifier on n remains unrestricted apart from n>=1, so p dividing n is explicitly included in the actual Lean statement. The source complete proof is valid there because only denominators 1 through p-1 and small units are inverted; the target does not add an n coprimality hypothesis.",
+      "boundary_cases": "n=1 gives binom(p,p)=1; p=5 is included. Values n divisible by p are included, including n=p and larger powers. p=2,3 are correctly excluded from this uniform cube congruence, as n=2 gives binom(4,2)=6 not congruent to2 mod8 and binom(6,3)=20 not congruent to2 mod27. No n=0 assertion is requested.",
+      "nonvacuity": "For each prime p>=5, both n=1 and n=p satisfy the hypotheses, so the nonunit-n domain is populated. For example p=5,n=5 gives binom(25,5)=53130 congruent to5 mod125. n=p cubed also illustrates why a congruence must not be changed to unreduced remainder equality.",
+      "dependencies": "The entire immutable 369-line standalone manuscript was independently read. Lemma 2 proves H2=0 mod p by inversion of nonzero residues and the sum of squares, then H1=0 mod p squared by j versus p-j pairing, then S2=0 mod p. The product binom(np,p)=n*product_(1<=j<p)(1-np/j) truncates after quadratic terms modulo p cubed. Omitted terms contain three factors p; multiplying by n never requires cancellation of n.",
+      "scope_and_credit": "This is Glaisher 1900, reproved in manuscript Lemma 2 by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI), with Straub 2011 and stronger Ljunggren context cited. Noe posed the later sequence growth observation. The target does not claim the full exact count, sharp growth converse or a new prime-congruence discovery."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "The complete immutable source, including the harmonic-sum proof and its final no-division-by-n statement, was independently read before comparing Target.lean. The requested Lemma 2 is exactly the congruence for all positive n and prime p>=5 modulo p cubed. Both its full domain and its full modulus occur in the draft; there is no n<p cubed or gcd(n,p)=1 restriction. Nat.ModEq preserves congruence even when n lies outside the literal-remainder range. The source additional exact-count and sequence results are separate registered tasks, not omitted clauses of this lemma. No weakened modulus, lost nonunit case, finite-only substitute or literal-equality error was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Complete independent immutable-source reading, then unchanged Target.lean and filtered proposal fields; no author conversation/correspondence/review assertion supplied verification.",
+    "reviewed_at": "2026-11-29T17:35:48.226763+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "2971ae0c01d34148dcfe1379a5a449b76180f143298310004c706a4952892ff9",
+    "independent_github_title_body_matches": true,
+    "api_revision": 136,
+    "api_source_digest_matches": true,
+    "proposal_file_sha256": "dbf6df16be548fa55a65036f410a51565519522a9e446b0dafb8e2102fe92c78",
+    "target_lean_sha256": "f0836a78c143663ec6ded4fc79dd3df590308d5ebbe0abfc6f6f3d90f592bf0b",
+    "sources": [
+      {
+        "file": "noe-note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/noe-2013-a222759-prime-cube-growth/a7ffb8202a2ac88e2b6e46b33e6fbe1fa89d2132/versions/v2/manuscript/note.tex",
+        "sha256": "42efb1aba884102f83438652705a44b0cf7dc73db4c955561010a0f912d0ae73",
+        "independently_fetched": true
+      }
+    ],
+    "comparison_sources": [
+      {
+        "file": "OeisA222759Growth.lean",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Arith/PrimeRemainders/OeisA222759Growth.lean",
+        "sha256": "b19b0464b56d6cb3a2850aa70e368047c9efc2afc4210b4219e9e5f01d749d90",
+        "independently_fetched": true
+      }
+    ]
+  },
+  "bilingual_reading": {
+    "en": "English preserves every positive n including p dividing n and clearly separates congruence from literal remainder equality and its extra range condition. Its attribution is explicitly classical rather than a novelty claim.",
+    "zh": "中文准确保留全部正整数n、p≥5、模p³以及p整除n的非可逆情形，并明确余数与整数n相等还需n<p³；历史署名没有将Glaisher既有结果作为新发现。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "The classical cube congruence supplies the substantive exclusion of larger primes needed for exact remainder counts and sharp converses. The existing growth theorem only uses the remainder range, so it cannot fill this role.",
+    "prerequisites": [
+      "Units/local modular arithmetic at denominators prime to p",
+      "Harmonic-sum and quadratic-product congruences",
+      "Binomial product identity valid for all positive n",
+      "Control of omitted terms modulo p cubed"
+    ],
+    "reuse_limit": "Independently fetched/read the complete 46-line pinned OeisA222759Growth module. It constructs k distinct primes under a nested-prime threshold using mod_lt and monotonicity; it has no prime-cube congruence. No exhaustive current Mathlib/import/global-library absence audit or independent historical priority search was performed."
+  },
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler, Cargo build or closed-Prop guard was run",
+    "required_next_steps": [
+      "Protected actual CI elaboration with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and closed-Prop guard",
+      "Protected maintainer admission after source and audit review"
+    ],
+    "authority": "Supported source correspondence is not target admission, proof verification, a CMA/provider receipt, a CI receipt, completion or credit."
+  }
+}

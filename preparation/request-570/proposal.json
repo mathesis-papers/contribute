@@ -1,0 +1,128 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 570,
+  "source_digest": "87939e54676a9883a8cf7b391a5a6c1d2178853e462c15193504716d4e37c6a7",
+  "producer_operation": "codex-local-source-decomposition-20261130-discrete-request-570",
+  "target_id": "request-570",
+  "target": {
+    "request": 570,
+    "request_source_digest": "87939e54676a9883a8cf7b391a5a6c1d2178853e462c15193504716d4e37c6a7",
+    "title": "Variable shifts of coprime powers | DOI:10.5281/zenodo.24406600 | Corollary 6, Section 4",
+    "source_url": "https://github.com/mathesis-papers/hanna-a381355/blob/2a3346045b10b69a52bb55af331d6c54b3f68ec0/versions/v2/manuscript/note.tex",
+    "state": "preparing",
+    "target_digest": "23f97850294955011fede6db9995e4b1ec3690ee561c11b75e5df8317fde0cb7",
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Nat.GCD.Basic\nimport Mathlib.NumberTheory.PrimeCounting\n\n\ndef Prepared.integral (F : PowerSeries ℚ) : Prop :=\n  ∃ G : PowerSeries ℤ, PowerSeries.map (Int.castRingHom ℚ) G = F\n\nnoncomputable def Prepared.logarithmic (F : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.derivative F * F⁻¹\n\ndef Prepared.admissible (m : ℕ → ℕ) : Prop :=\n  ∀ n : ℕ, 2 ≤ n → 0 < m n ∧ Nat.Coprime (m n) (Nat.factorial n)\n\ndef Prepared.shifted (c : ℤ) (t : ℕ → ℤ) (m : ℕ → ℕ) (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 F = 1 ∧ PowerSeries.coeff 1 F = (c : ℚ) ∧\n    ∀ n : ℕ, 2 ≤ n → PowerSeries.coeff n (F ^ m n) =\n      (m n : ℚ) * (t n : ℚ) * PowerSeries.coeff (n - 1) (F ^ m n)\n\nnoncomputable def Prepared.prime (n : ℕ) : ℕ := Nat.nth Nat.Prime (n - 1)\n\ndef Prepared.hannaShifted (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 F = 1 ∧ ∀ n : ℕ, 1 ≤ n →\n    PowerSeries.coeff n (F ^ Prepared.prime n) =\n      (Prepared.prime n : ℚ) * PowerSeries.coeff (n - 1) (F ^ Prepared.prime n)\n\n\n/-- Author-side draft only; not elaborated or independently audited. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (c : ℤ) (t : ℕ → ℤ) (m : ℕ → ℕ), Prepared.admissible m →\n    (∃! F : PowerSeries ℚ, Prepared.shifted c t m F) ∧\n    ∀ F : PowerSeries ℚ, Prepared.shifted c t m F →\n      Prepared.integral F ∧ ∀ n : ℕ, 2 ≤ n → ∃ z : ℤ,\n        PowerSeries.coeff (n - 1) (Prepared.logarithmic F) = (m n : ℚ) * (z : ℚ)) ∧\n  (∃! F : PowerSeries ℚ, Prepared.hannaShifted F) ∧\n  ∀ F : PowerSeries ℚ, Prepared.hannaShifted F →\n    Prepared.integral F ∧ ∀ n : ℕ, 1 < n → ∃ z : ℤ,\n      PowerSeries.coeff (n - 1) (Prepared.logarithmic F) = (Prepared.prime n : ℚ) * (z : ℚ)\n",
+    "review": {
+      "reviewer": "codex-local-source-decomposition-20261130-discrete-request-570",
+      "source_statement": "For arbitrary integers c and t_n and a positive schedule m_n coprime to n!, the shifted diagonal equations coefficient_n(V^(m_n))=m_n t_n coefficient_(n−1)(V^(m_n)), n≥2, with V_0=1,V_1=c have one rational solution, which is integral and has logarithmic coefficient_(n−1) divisible by m_n. In particular the one-based nth-prime source with c=t_n=1 is uniquely determined over Q and has the asserted prime divisibility.",
+      "definitions": "m and t are functions on N whose values at zero and one are ignored by the general equations. The fixed prime(n)=Nat.nth Nat.Prime (n−1) is one-based for positive n. The fixed source includes its n=1 equation, which forces coefficient one to equal one. Integral lift and logarithmic derivative have the same meaning as #565.",
+      "hypotheses": "Negative and zero integer shifts and slopes are permitted; m_n=1 and composite schedules remain included. The fixed source equation starts at n=1 while divisibility starts at n=2. The false printed degree-n formula, parity assertions and unresolved primorial limit are outside this request.",
+      "conclusion": "For arbitrary integers c and t_n and a positive schedule m_n coprime to n!, the shifted diagonal equations coefficient_n(V^(m_n))=m_n t_n coefficient_(n−1)(V^(m_n)), n≥2, with V_0=1,V_1=c have one rational solution, which is integral and has logarithmic coefficient_(n−1) divisible by m_n. In particular the one-based nth-prime source with c=t_n=1 is uniquely determined over Q and has the asserted prime divisibility.",
+      "correspondence": "The complete immutable source is preserved and its requested clauses map to the Lean fragments below. m_n=1 is admissible for all n and makes the recursion v_n=t_n v_(n−1), with v_1=c, providing explicit integer solutions for arbitrary shifts. For c=t_n=1 and the nth prime, the first coefficients are 1,1,2,10 and the logarithmic coefficients are 1,3,25; the degree shift is observable.",
+      "scope": "Corollary 6 and its written proof are by Haobo Ma and Wenlin Zhang, for sequence questions posed by Paul D. Hanna. The fixed-prime integral construction and divisibility already have trureturing code; their original contributors retain credit.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending."
+    }
+  },
+  "sources": {
+    "hanna-note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/hanna-a381355/2a3346045b10b69a52bb55af331d6c54b3f68ec0/versions/v2/manuscript/note.tex",
+      "revision": "2a3346045b10b69a52bb55af331d6c54b3f68ec0",
+      "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+      "locator": "v2, Section 4, Corollary 6 and its proof; Section 3 triangular construction and prescribed-diagonal corollary"
+    }
+  },
+  "clauses": [
+    {
+      "id": "variable-shifts",
+      "source": "hanna-note.tex",
+      "excerpt": "\\begin{corollary}\\label{cor:shift}\nEquation~\\eqref{eq:shift} has a unique rational solution, which is integral,\nand $p_n\\mid\\alpha_n$ for every $n>1$.\nMore generally, for the exponents of Theorem~\\ref{thm:general}, any\nintegers $c,t_2,t_3,\\ldots$ define a unique integral series $V$ by\n\\[\n V(0)=1,\\quad\\coeff1V=c,\\quad\n \\coeff nV^{m_n}=m_nt_n\\coeff{n-1}V^{m_n}\\quad(n\\ge2),\n\\]\nand $m_n\\mid\\coeff{n-1}V'/V$ for every $n\\ge2$.\n\\end{corollary}",
+      "lean_fragment": "(∃! F : PowerSeries ℚ, Prepared.shifted c t m F)",
+      "author_correspondence": {
+        "domains_quantifiers": "m and t are functions on N whose values at zero and one are ignored by the general equations. The fixed prime(n)=Nat.nth Nat.Prime (n−1) is one-based for positive n. The fixed source includes its n=1 equation, which forces coefficient one to equal one. Integral lift and logarithmic derivative have the same meaning as #565.",
+        "boundary_cases": "Negative and zero integer shifts and slopes are permitted; m_n=1 and composite schedules remain included. The fixed source equation starts at n=1 while divisibility starts at n=2. The false printed degree-n formula, parity assertions and unresolved primorial limit are outside this request.",
+        "nonvacuity": "m_n=1 is admissible for all n and makes the recursion v_n=t_n v_(n−1), with v_1=c, providing explicit integer solutions for arbitrary shifts. For c=t_n=1 and the nth prime, the first coefficients are 1,1,2,10 and the logarithmic coefficients are 1,3,25; the degree shift is observable.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    },
+    {
+      "id": "variable-proof",
+      "source": "hanna-note.tex",
+      "excerpt": "The coefficient of degree $n-1$ on the right depends only on the\nalready determined coefficients. Thus the triangular construction applies\nwith $d_n=t_n\\coeff{n-1}B_n^{m_n}$. It is integral and divisible by\n$m_n$ by Lemma~\\ref{lem:low}. The proof of\nCorollary~\\ref{cor:diagonal}, degree by degree, gives the conclusion.\nTake $c=t_n=1$ and $m_n=p_n$ for \\eqref{eq:shift}.\n\\end{proof}",
+      "lean_fragment": "Prepared.integral F ∧ ∀ n : ℕ, 2 ≤ n → ∃ z : ℤ,",
+      "author_correspondence": {
+        "domains_quantifiers": "m and t are functions on N whose values at zero and one are ignored by the general equations. The fixed prime(n)=Nat.nth Nat.Prime (n−1) is one-based for positive n. The fixed source includes its n=1 equation, which forces coefficient one to equal one. Integral lift and logarithmic derivative have the same meaning as #565.",
+        "boundary_cases": "Negative and zero integer shifts and slopes are permitted; m_n=1 and composite schedules remain included. The fixed source equation starts at n=1 while divisibility starts at n=2. The false printed degree-n formula, parity assertions and unresolved primorial limit are outside this request.",
+        "nonvacuity": "m_n=1 is admissible for all n and makes the recursion v_n=t_n v_(n−1), with v_1=c, providing explicit integer solutions for arbitrary shifts. For c=t_n=1 and the nth prime, the first coefficients are 1,1,2,10 and the logarithmic coefficients are 1,3,25; the degree shift is observable.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    },
+    {
+      "id": "fixed-prime",
+      "source": "hanna-note.tex",
+      "excerpt": "u_0=1,\\qquad\n \\coeff nU^{p_n}=p_n\\coeff{n-1}U^{p_n}\\quad(n\\ge1).\n\\end{equation}",
+      "lean_fragment": "(∃! F : PowerSeries ℚ, Prepared.hannaShifted F)",
+      "author_correspondence": {
+        "domains_quantifiers": "m and t are functions on N whose values at zero and one are ignored by the general equations. The fixed prime(n)=Nat.nth Nat.Prime (n−1) is one-based for positive n. The fixed source includes its n=1 equation, which forces coefficient one to equal one. Integral lift and logarithmic derivative have the same meaning as #565.",
+        "boundary_cases": "Negative and zero integer shifts and slopes are permitted; m_n=1 and composite schedules remain included. The fixed source equation starts at n=1 while divisibility starts at n=2. The false printed degree-n formula, parity assertions and unresolved primorial limit are outside this request.",
+        "nonvacuity": "m_n=1 is admissible for all n and makes the recursion v_n=t_n v_(n−1), with v_1=c, providing explicit integer solutions for arbitrary shifts. For c=t_n=1 and the nth prime, the first coefficients are 1,1,2,10 and the logarithmic coefficients are 1,3,25; the degree shift is observable.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+  },
+  "reading": {
+    "en": {
+      "statement": "For arbitrary integers c and t_n and a positive schedule m_n coprime to n!, the shifted diagonal equations coefficient_n(V^(m_n))=m_n t_n coefficient_(n−1)(V^(m_n)), n≥2, with V_0=1,V_1=c have one rational solution, which is integral and has logarithmic coefficient_(n−1) divisible by m_n. In particular the one-based nth-prime source with c=t_n=1 is uniquely determined over Q and has the asserted prime divisibility.",
+      "motivation": "A feedback term in the recursion need not destroy integrality: its right side depends only on earlier coefficients. Formalizing this avoids conflating uniqueness over integers with the stronger rational uniqueness needed by the generating-function definition.",
+      "contribution": "Generalize the fixed-prime integer construction to arbitrary slopes, integer shifts and coprime schedules, then identify the rational fixed source with its integral lift. Existing fixed-prime divisibility should be reused rather than credited again.",
+      "credit": "Corollary 6 and its written proof are by Haobo Ma and Wenlin Zhang, for sequence questions posed by Paul D. Hanna. The fixed-prime integral construction and divisibility already have trureturing code; their original contributors retain credit."
+    },
+    "zh": {
+      "statement": "任取整数 c、整数序列 t_n 及满足 m_n>0、gcd(m_n,n!)=1 的指数序列，条件 V_0=1、V_1=c 与对 n≥2 的等式 [x^n]V^(m_n)=m_n t_n[x^(n−1)]V^(m_n) 唯一确定有理系数解，该解为整系数，且其对数导数 n−1 次项被 m_n 整除。特别地，c=t_n=1、m_n 为第 n 个素数时，原始移位级数在有理系数范围内唯一，并满足素数整除性。",
+      "motivation": "递推右端仅使用已经确定的系数，因此这种反馈移位仍保持整性。形式化可明确区分整数解唯一与生成函数定义所需的有理解唯一，并揭示任意整数移位都可适用的机制。",
+      "contribution": "将固定素数指数的整系数构造推广到任意初始斜率、整数移位和互素指数序列，并将固定源的有理解与整数提升对应。已有固定素数整除性应复用并保留原贡献署名。",
+      "credit": "书面推论 6 及证明由 Haobo Ma 与 Wenlin Zhang 给出，数列问题由 Paul D. Hanna 提出。固定素数的整系数构造和整除性已有 trureturing 代码，保留其原贡献者署名。"
+    }
+  },
+  "priority": {
+    "tier": 2,
+    "reason": "Applies the lifting mechanism to feedback terms depending on already known coefficients. It closes the exact rational-uniqueness gap in the shifted Hanna source and makes the same proof usable for arbitrary integral shifts.",
+    "entry_prerequisites": "#565 lifting/triangular coefficient argument; #563 low-coefficient congruence; formal differentiation. Existing fixed-prime integral constructions can be reused.",
+    "domain": "number theory / formal power series"
+  },
+  "evidence": [
+    {
+      "path": "evidence/HannaPrimeIndexLogDivisibility.lean",
+      "sha256": "661e2b32eef772f61f40850c35caa5c01e140f384adb20b83749c2a76032f59c",
+      "revision": "de81f09d1b5868b1ef5f62c9c8cab94962481c39",
+      "read_scope": "Complete module read; no transitive dependency or global current-branch coverage audit.",
+      "limit": "Prime schedule and slope one only; arbitrary coprime composite schedule and variable shifts remain outside these declaration types."
+    },
+    {
+      "path": "evidence/PrimePowerShiftLogDerivative.lean",
+      "sha256": "bafa0c86d659dad673eb5a5440a66e8dfcbc2a37de42b0a5e5d983926333e5b2",
+      "revision": "de81f09d1b5868b1ef5f62c9c8cab94962481c39",
+      "read_scope": "Complete module read; no transitive dependency or global current-branch coverage audit.",
+      "limit": "Prime schedule and slope one only; arbitrary coprime composite schedule and variable shifts remain outside these declaration types."
+    }
+  ],
+  "remaining": [
+    "Independent whole-source clause-level semantic audit, including the canonical issue and all definitions",
+    "Actual elaboration and closed-Prop guard in pinned existing CI environment; this Lean draft has never been elaborated",
+    "Confirm complete current Mathlib/trureturing reuse before requesting a new proof; the preserved module comparison is bounded",
+    "Protected maintainer admission before ready status; no proof, receipt or credit is issued"
+  ],
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  }
+}

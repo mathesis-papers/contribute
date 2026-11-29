@@ -1,0 +1,110 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 552,
+  "source_digest": "6353b199ad813cee9e13945899cdffe81688bdec61bda1671147615ee74c392a",
+  "proposal_digest": "b5abf7469d3fc1fb1fc1b7ce254e42241e59e2d063056a41b2f7f9bfd6addd8c",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "all-labelled-probabilities",
+      "verdict": "matches",
+      "quantifiers": "The source compares two ensembles with one shared finite label set. The draft universally quantifies independent ambient dimensions d,e and label count n, then every positive finite outcome count k; equality of sets gives both directions for every entire n by k table. No span, independence, equal-dimension or equal-prior assumption appears.",
+      "definitions": "gram is the conjugate-linear-first complex inner product sum conjugate(v_i(r))*v_j(r), matching the manuscript G_ij=<phi_i|phi_j>. psd requires Hermitian matrices and nonnegative real quadratic forms, exactly positive semidefinite complex effects. povm imposes all effects positive and their sum the full ambient identity; probability is the real quadratic expectation. statistics retains every state/outcome label.",
+      "hypotheses": "Both diagonals equal one, so vectors are normalized as required by the canonical request. All Gram entries agree. These are sufficient: equal Gram matrices make the labelwise linear map well defined on the spans because squared linear-combination norms agree. No theorem conclusion is smuggled in as an assumption.",
+      "conclusion": "The statistics sets are equal, rather than merely having equal diagonal success, one witness, or one inequality. Compress each source POVM to the ensemble span, conjugate by the span isometry, and distribute the complement projector to one of k positive outcomes. This preserves every p(i,a). Reverse the isometry for the converse.",
+      "boundary_cases": "Repeated/dependent vectors and proper spans are permitted; zero eigenvalues of the Gram matrix cause no difficulty because the map is defined on the quotient by the null combinations. Distinct d,e are independent. n=0 is harmless for statistics: there is one empty table for any positive outcome count in each finite ambient dimension. d=0 or e=0 with n>0 cannot satisfy normalization. k=0 is excluded, as a measurement needs an outcome to receive the complement.",
+      "nonvacuity": "Take d=1,e=2,n=2 with both labels equal to 1 in the first space and (1,0) in the second. These normalized dependent, nonspanning ensembles have equal all-ones Gram matrix and satisfy the hypotheses; every finite POVM can be transported. This witnesses the specific stronger scope beyond equal ambient dimensions.",
+      "dependencies": "The complete standalone 488-line TeX has no input/include files. Lemma 1 proof uses finite-dimensional span isometry from Gram equality, compression of positive operators, transport and orthogonal-complement extension. The independently fetched 123-line GramUnitaryExtension file proves only a common-codomain unitary theorem; padding and measurement transport would be further derivations, not existing public conclusions.",
+      "scope_and_credit": "This audits precisely manuscript Lemma 1 and the fixed canonical request, not the other flat-family or optimization theorems in the paper. The written source is by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). The comparison retains Sirui Lu, TNLean and the QICLean port notice; historical detector-sensor and square-root-measurement attribution remains distinct. No proof or library credit is granted."
+    },
+    {
+      "clause": "fixed-prior-optimum",
+      "verdict": "matches",
+      "quantifiers": "After the universal ensemble/Gram hypotheses, every real prior vector pi is quantified with nonnegative entries summing to one. Priors are fixed and shared across ensembles; neither uniformity nor strictly positive weights is required. This matches the source any fixed priors.",
+      "definitions": "gram is the conjugate-linear-first complex inner product sum conjugate(v_i(r))*v_j(r), matching the manuscript G_ij=<phi_i|phi_j>. psd requires Hermitian matrices and nonnegative real quadratic forms, exactly positive semidefinite complex effects. povm imposes all effects positive and their sum the full ambient identity; probability is the real quadratic expectation. statistics retains every state/outcome label.",
+      "hypotheses": "Both diagonals equal one, so vectors are normalized as required by the canonical request. All Gram entries agree. These are sufficient: equal Gram matrices make the labelwise linear map well defined on the spans because squared linear-combination norms agree. No theorem conclusion is smuggled in as an assumption.",
+      "conclusion": "successValues is the set of sums pi_i <v_i,M_i v_i> over all n-outcome POVMs. Equality of all tables with k=n implies equality of these sets for n>0 and hence equality of sSup, preserving the optimum value. Finite-dimensional POVMs form a nonempty compact set and the score is continuous, so the source maximum exists; the draft supremum is its value.",
+      "boundary_cases": "Zero prior weights are allowed and do not change the set transport argument. n=1 works with the identity measurement and success one. For n=0 there is no prior vector summing to one, so this conditional conclusion has no spurious physical content. Singular Gram matrices and unequal ambient dimensions retain the same success set.",
+      "nonvacuity": "Take d=1,e=2,n=2 with both labels equal to 1 in the first space and (1,0) in the second. These normalized dependent, nonspanning ensembles have equal all-ones Gram matrix and satisfy the hypotheses; every finite POVM can be transported. This witnesses the specific stronger scope beyond equal ambient dimensions.",
+      "dependencies": "The complete standalone 488-line TeX has no input/include files. Lemma 1 proof uses finite-dimensional span isometry from Gram equality, compression of positive operators, transport and orthogonal-complement extension. The independently fetched 123-line GramUnitaryExtension file proves only a common-codomain unitary theorem; padding and measurement transport would be further derivations, not existing public conclusions.",
+      "scope_and_credit": "This audits precisely manuscript Lemma 1 and the fixed canonical request, not the other flat-family or optimization theorems in the paper. The written source is by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). The comparison retains Sirui Lu, TNLean and the QICLean port notice; historical detector-sensor and square-root-measurement attribution remains distinct. No proof or library credit is granted."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently read the complete immutable 488-line manuscript, including the model and Gram definitions, Lemma 1 and its entire span-isometry/compression/extension proof, later uses and coverage/bibliography. Only after resolving that statement did I compare the Target.lean definitions and both requested clauses. The request is Lemma 1, not all sibling theorems: all labelled probabilities and the consequent fixed-prior optimal minimum-error success are present. Independent dimensions, normalization, dependent/nonspanning families and both transfer directions are retained. The positive outcome condition is the normal finite-measurement scope; empty state families are handled without adding a nonempty hypothesis. No omitted requested source conclusion or additional substantive restriction was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Independent written-source reading followed by mathematical comparison of the unchanged author statement; no author conversation/reasoning or target.review field was used as verification.",
+    "reviewed_at": "2026-11-29T17:20:00.631194+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "6353b199ad813cee9e13945899cdffe81688bdec61bda1671147615ee74c392a",
+    "independent_github_title_body_matches": true,
+    "api_revision": 135,
+    "api_source_digest_matches": true,
+    "api_title_note": "API display title removes the [Formalization] prefix; source_digest matches the exact independently fetched canonical GitHub title/body.",
+    "proposal_file_sha256": "507efaafd102dba4cf6455a6ab448eb5ae3fa40651302546ef6ee156e6ef36c9",
+    "proposal_digest_format": "SHA256 of UTF-8 sorted-key pretty JSON with two-space indent and final newline, matching serde_json Value packing.",
+    "target_lean_sha256": "d9116f492b36019e5f14982e433ae75eda1f268f5a9d60367d05dcaf86580d47",
+    "sources": [
+      {
+        "file": "note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging/548dd69218d6d2ce2ff80c06e5891eb4435c62d6/manuscript/note.tex",
+        "sha256": "f44bd05790f9089fc326c6f039641cb9cf314664cc69abac177a063d344172a2",
+        "bytes": 23988,
+        "independently_fetched": true
+      }
+    ],
+    "comparison_source": {
+      "url": "https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Quantum/Algebra/GramUnitaryExtension.lean",
+      "sha256": "79de88839fd53930646a510fa50278ac2fc25c19f641aec63a5fa634e7b3966a",
+      "independently_fetched": true
+    }
+  },
+  "bilingual_reading": {
+    "en": "The English reading preserves all labelled POVM probabilities, separate dimensions and arbitrary fixed normalized priors, and correctly states the transport proof mechanism.",
+    "zh": "中文准确说明不同环境维数、所有有限标签 POVM 概率表以及任意固定先验分布；动机与贡献说明压缩、等距传递和正交补延拓，未将其缩成单一成功率结论。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "This is a reusable finite-dimensional interface for transporting direct-sum and equal-Gram constructions to physical sensor ensembles, including unambiguous-probability constraints. It avoids separately reproving transport for each later discrimination objective.",
+    "prerequisites": [
+      "Finite complex inner products and Gram-nullspace identities",
+      "Linear isometry of ensemble spans and inverse",
+      "Positive-operator compression/transport and orthogonal-complement projector",
+      "Compactness/continuity or equality-of-success-set argument for the optimal value"
+    ],
+    "reuse_limit": "The one inspected common-codomain matrix theorem is useful but is not itself this different-dimension all-POVM statement. No global absence or novelty search was performed."
+  },
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler or closed-Prop guard was run",
+    "required_next_steps": [
+      "Actual protected CI elaboration of these exact Target.lean bytes with leanprover/lean4:v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, including the closed-Prop guard",
+      "Protected maintainer admission after reviewing immutable source evidence and this independent audit"
+    ],
+    "authority": "Supported source correspondence is not target admission, proof verification, a CMA/provider receipt, a CI receipt, completion or credit."
+  },
+  "revision_history": [
+    {
+      "reviewer": "agent:/root/target_source_audit",
+      "checked_at": "2026-11-29T17:31:56.723517+00:00",
+      "scope": "Metadata-only proposal revision; the independently completed mathematical correspondence audit is reused for unchanged theorem/source bytes.",
+      "json_pointer": "/comparison/scope",
+      "before": "Complete 136-line GramUnitaryExtension.lean read at the requested pin; only one candidate supplier inspected, not a full Mathlib or trureturing inventory.",
+      "after": "Complete 123-line GramUnitaryExtension.lean read at the requested pin; only one candidate supplier inspected, not a full Mathlib or trureturing inventory.",
+      "previous_proposal_file_sha256": "cc489b1d57ad0e1795d769eadd427011f34ef256cdee50fcbb88b4e544ba5d77",
+      "current_proposal_file_sha256": "507efaafd102dba4cf6455a6ab448eb5ae3fa40651302546ef6ee156e6ef36c9",
+      "previous_proposal_digest": "1aff660d3f6af29f19cd839c34e8bf70220ea4cbc84fc25d6f1992a2812229ca",
+      "current_proposal_digest": "b5abf7469d3fc1fb1fc1b7ce254e42241e59e2d063056a41b2f7f9bfd6addd8c",
+      "verification": "Replacing only the named current JSON string by its recorded old string reconstructs exactly the prior proposal file SHA-256 and the prior audit packed-proposal SHA-256. This establishes the complete proposal difference, rather than relying on the author declaration.",
+      "checked_file_sha256": {
+        "Target.lean": "d9116f492b36019e5f14982e433ae75eda1f268f5a9d60367d05dcaf86580d47",
+        "sources/note.tex": "f44bd05790f9089fc326c6f039641cb9cf314664cc69abac177a063d344172a2",
+        "sources/comparison.lean": "79de88839fd53930646a510fa50278ac2fc25c19f641aec63a5fa634e7b3966a"
+      },
+      "independently_counted_comparison_lines": 123
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "request": 848,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "541dd8be1f5d1670279bb388ba039e7f9c55905074fff5e730879b53a851dd06",
+    "proposal_digest": "8805a1a908a152f9d74a647346b6b98e9369f783c32300f11eb3abbce9a86b4d",
+    "target_sha256": "39dacdce51b38e1a6ecc01671ca364465605a90957fad2e7abaa0f0faf18346e",
+    "audit_file_sha256": "3dd86f9d16a3ba7c4e6bcb64536b55760306b779e301e24fb65ebab5b5416125",
+    "reviewer_prose": "author-side source decomposition; independent audit pending"
+  },
+  "revised": {
+    "proposal_file_sha256": "49042a5ea61fef48b038b29dbf78761790c68697f716642b686dfa09e469f717",
+    "proposal_digest": "4baf9f897259e17da7094955219ac84c391cb2d036c167946a9ce9a0db7f6c3a",
+    "target_sha256": "5554f518dda866c1c45010cc06e278e75de2b061974fb37f26970dace32caa5a",
+    "reviewer_component": "codex-source-decomposition-theory-20261130-request-848"
+  },
+  "canonical_source_digest": "9686209d9730d7919f8a0507295ec52adcc8ed1e5d1adcf15d563241d1daa422",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "s": "AlmostFlatDraft.s",
+      "C": "AlmostFlatDraft.C",
+      "L": "AlmostFlatDraft.L",
+      "phase": "AlmostFlatDraft.phase",
+      "ansatz": "AlmostFlatDraft.ansatz",
+      "normalized": "AlmostFlatDraft.normalized",
+      "overlap": "AlmostFlatDraft.overlap",
+      "sic": "AlmostFlatDraft.sic",
+      "displacementOverlap": "AlmostFlatDraft.displacementOverlap",
+      "A": "AlmostFlatDraft.A",
+      "E": "AlmostFlatDraft.E",
+      "P": "AlmostFlatDraft.P",
+      "Q": "AlmostFlatDraft.Q",
+      "squaredError": "AlmostFlatDraft.squaredError"
+    },
+    "removed_scope_commands": [
+      "noncomputable section",
+      "namespace AlmostFlatDraft",
+      "end AlmostFlatDraft",
+      "open AlmostFlatDraft"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": true,
+    "explicit_helper_parameters": null,
+    "author_review_field_relocation": {
+      "quantifiers": "definitions",
+      "boundary_cases": "hypotheses",
+      "nonvacuity": "hypotheses",
+      "dependencies": "correspondence"
+    },
+    "changed_clause_fragments": [
+      {
+        "id": "error-definitions",
+        "before": "def squaredError",
+        "after": "def AlmostFlatDraft.squaredError"
+      },
+      {
+        "id": "exact-error-identity",
+        "before": "squaredError d v = P d v + 2 * C d * Q d v",
+        "after": "AlmostFlatDraft.squaredError d v = AlmostFlatDraft.P d v + 2 * AlmostFlatDraft.C d * AlmostFlatDraft.Q d v"
+      },
+      {
+        "id": "aggregate-equivalence",
+        "before": "((P d v ≤ 0 ∧ Q d v ≤ 0) ↔",
+        "after": "((AlmostFlatDraft.P d v ≤ 0 ∧ AlmostFlatDraft.Q d v ≤ 0) ↔"
+      }
+    ]
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "number": 622,
+  "title": "[Formalization] Let F=N/D be a rational formal power series over Q, with N,D coprime and D(0)=1. If a homogeneous constant-coefficient recurren… | No DOI | A229532 revision 8, Formula field, line 8, is the application; the general rational-series argument ",
+  "body": "## Exact mathematical statement\n\nLet F=N/D be a rational formal power series over Q, with N,D coprime and D(0)=1. If a homogeneous constant-coefficient recurrence of order r holds eventually for its coefficients, then D divides its recurrence polynomial R(z) with R(0)=1 and degree at most r; hence r>=degree(D). The denominator recurrence attains degree(D).\n\n## Source and exact location\n\n- No DOI\n- Public source: https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A229/A229532.seq#L8\n- Source location: A229532 revision 8, Formula field, line 8, is the application; the general rational-series argument is stated in Proposition 3 proof.\n- Note location: Proposition 3 proof, final paragraph; note.tex:247\n\n## Why formalize it\n\nProvides the reusable eventual-order principle used for all three width-six generating functions.\n\n<!-- outreach-formalization:88fbba4dfce74e198b848bf01323f973081de54f109aec974d8c6543c1220660 -->",
+  "state": "open",
+  "updated_at": "2026-11-25T20:44:24Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/622",
+  "node_id": "I_kwDOVsYW8M8AAAABijBLPQ",
+  "observed_at": "2026-11-29T17:22:01.889152+00:00",
+  "source_digest": "37011fa75f32cfd54f41d110a7cd3d896601107e8b3af135e075671b127213f1",
+  "revision_semantics": "Exact title/body snapshot and digest; issue updates are not immutable Git revisions."
+}

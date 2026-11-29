@@ -1,0 +1,62 @@
+{
+  "request": 841,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "fa758a9ded62b2ef37621c93e6f1eeb9a2f3cca4df5cf3485e634382eb3202a5",
+    "proposal_digest": "3b21839d3ae2195a79705f693e534d931f754852564d24016c2f8f4ccf7c7ea0",
+    "target_sha256": "7d70e8343362275dada2e4cbc79431ae8bb053d72df8585ee0c3beab3c73eefd",
+    "audit_file_sha256": "6dedca4a153e919b0ad325697c81dd51b8550ef4f493c3d9169d3d235d2c8087",
+    "reviewer_prose": "Author-side preparation: target_decompose_discrete; no independent semantic approval."
+  },
+  "revised": {
+    "proposal_file_sha256": "308ec25fde5c944f062fb3395a05c405b95e85360150abc42ec2c1ee8559d467",
+    "proposal_digest": "de540ba1683e3a7643169768f58a0993a7ec43a204eed26726c661c814516c87",
+    "target_sha256": "2fd6147c0ae4c57d7d02c44e1b458726eb362ef89f69b5b4179ded78f6376e7d",
+    "reviewer_component": "codex-local-source-decomposition-20261130-discrete-request-841"
+  },
+  "canonical_source_digest": "97b01cec59397cd1c1cef28a4e8c96c4f71518aaef3d726dc1cae0a9c35a21a0",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "lower": "Prepared.lower",
+      "upper": "Prepared.upper",
+      "idealFamily": "Prepared.idealFamily",
+      "booleanFamily": "Prepared.booleanFamily",
+      "maximal": "Prepared.maximal",
+      "region": "Prepared.region",
+      "maximumFamily": "Prepared.maximumFamily",
+      "generatedIdeal": "Prepared.generatedIdeal",
+      "validTuple": "Prepared.validTuple"
+    },
+    "removed_scope_commands": [
+      "namespace Prepared",
+      "variable {P : Type} [PartialOrder P]",
+      "end Prepared"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": false,
+    "explicit_helper_parameters": {
+      "lower": "{P : Type} [PartialOrder P]",
+      "upper": "{P : Type} [PartialOrder P]",
+      "idealFamily": "{P : Type} [PartialOrder P]",
+      "booleanFamily": "{P : Type}",
+      "maximal": "{P : Type} [PartialOrder P]",
+      "region": "{P : Type} [PartialOrder P]",
+      "maximumFamily": "{P : Type} [PartialOrder P]",
+      "generatedIdeal": "{P : Type} [PartialOrder P]",
+      "validTuple": "{P : Type} [PartialOrder P]"
+    },
+    "author_review_field_relocation": {},
+    "changed_clause_fragments": [],
+    "helper_parameter_note": "booleanFamily uses only the set structure, so its explicit helper binder is {P : Type}; the other eight helpers use [PartialOrder P], as their original definitions or referenced helpers require. wishpool_target_prop keeps all finite-poset binders internal."
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

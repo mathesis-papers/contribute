@@ -1,0 +1,204 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 841,
+  "source_digest": "97b01cec59397cd1c1cef28a4e8c96c4f71518aaef3d726dc1cae0a9c35a21a0",
+  "proposal_digest": "de540ba1683e3a7643169768f58a0993a7ec43a204eed26726c661c814516c87",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "boolean-characterization",
+      "verdict": "matches",
+      "quantifiers": "The draft quantifies every finite partially ordered type P, every family C of lower sets, all relevant subfamilies S,T, and all maximum families C,D. The bound is the number of maximal elements. The inverse maps quantify all valid tuples, so they prove surjectivity onto the complete product, not just injectivity or a size comparison.",
+      "definitions": "lower and upper are the ordinary order-closed subsets. booleanFamily excludes top P, imposes an antichain, and states (intersection S) union (intersection T)=intersection(S intersect T), including empty intersection P. maximal is the standard maximal-element predicate. region m contains exactly the points whose maximal elements above them form {m}. validTuple is an arbitrary lower set of region m minus {m} for each maximal m, with empty dummy coordinates elsewhere.",
+      "hypotheses": "Only finiteness and a partial order are assumed. The characterization is restricted to families of lower sets, as the source J(P) requires. No distributivity theorem or product classification is assumed: distributivity follows from these set operations. maximumFamily includes the Boolean condition and size |M|, which defines the source stratum rather than assuming it is inhabited.",
+      "conclusion": "The iff uses the full Boolean-family identity with the antichain/top exclusions and nonempty pairwise-disjoint upper complements. Since idealFamily already supplies lower sets, their complements are upper sets. Pairwise disjoint nonempty complements imply incomparability and pairwise union top; distributive set operations give the entire subfamily identity, including empty subfamilies.",
+      "boundary_cases": "For P empty, the only lower set is top=empty; exclusion of top forces the unique maximum family C=empty of size zero, corresponding to the singleton empty product. A singleton region {m} gives an empty component poset with a single lower set, not a missing factor. P may have points below several maximal elements; those correctly belong to none of the exclusive regions.",
+      "nonvacuity": "For every finite P, complementary singleton upper sets {m} for m maximal are nonempty and pairwise disjoint and realize |M|. For a one-point P the unique maximum family is {empty}, and its product factor is J(empty), a singleton. A two-element chain has one maximal element and two maximum families corresponding to the two lower sets of its lower singleton region.",
+      "dependencies": "The entire immutable 139-line standalone manuscript was independently read, including the Boolean identity and generated-ideal convention in Section 1 and all of Proposition 4 proof. Finite upper sets contain maxima. At maximum size each complement contains exactly one maximal m and lies in P_m; complements in P_m give all induced lower sets. Inclusion of generated ideals forces the compared maximal labels to match, yielding componentwise inclusion in the correct direction.",
+      "scope_and_credit": "This is the complete distributive Proposition 4, not the Tamari-specific main theorem or the other counting corollaries. Ma (Chrono AI) and Zhang (NUS and Chrono AI) wrote the product-order argument. Garber, Goltermann, Horiatakis, Konig and Gottesman posed the questions; the source explicitly credits A. C. Li Theorem 5.1 for the disjoint-upper-set characterization. No novelty or proof/admission credit is granted."
+    },
+    {
+      "clause": "maximum-size",
+      "verdict": "matches",
+      "quantifiers": "The draft quantifies every finite partially ordered type P, every family C of lower sets, all relevant subfamilies S,T, and all maximum families C,D. The bound is the number of maximal elements. The inverse maps quantify all valid tuples, so they prove surjectivity onto the complete product, not just injectivity or a size comparison.",
+      "definitions": "lower and upper are the ordinary order-closed subsets. booleanFamily excludes top P, imposes an antichain, and states (intersection S) union (intersection T)=intersection(S intersect T), including empty intersection P. maximal is the standard maximal-element predicate. region m contains exactly the points whose maximal elements above them form {m}. validTuple is an arbitrary lower set of region m minus {m} for each maximal m, with empty dummy coordinates elsewhere.",
+      "hypotheses": "Only finiteness and a partial order are assumed. The characterization is restricted to families of lower sets, as the source J(P) requires. No distributivity theorem or product classification is assumed: distributivity follows from these set operations. maximumFamily includes the Boolean condition and size |M|, which defines the source stratum rather than assuming it is inhabited.",
+      "conclusion": "IsGreatest is asserted for the set of attained cardinalities, at Nat.card of the maximal-element subtype. It therefore proves both the universal upper bound and actual attainment, not merely cardinality at most |M|. Finiteness of P implies finiteness of every set-of-subsets family, so Set.ncard is the correct family size.",
+      "boundary_cases": "For P empty, the only lower set is top=empty; exclusion of top forces the unique maximum family C=empty of size zero, corresponding to the singleton empty product. A singleton region {m} gives an empty component poset with a single lower set, not a missing factor. P may have points below several maximal elements; those correctly belong to none of the exclusive regions.",
+      "nonvacuity": "For every finite P, complementary singleton upper sets {m} for m maximal are nonempty and pairwise disjoint and realize |M|. For a one-point P the unique maximum family is {empty}, and its product factor is J(empty), a singleton. A two-element chain has one maximal element and two maximum families corresponding to the two lower sets of its lower singleton region.",
+      "dependencies": "The entire immutable 139-line standalone manuscript was independently read, including the Boolean identity and generated-ideal convention in Section 1 and all of Proposition 4 proof. Finite upper sets contain maxima. At maximum size each complement contains exactly one maximal m and lies in P_m; complements in P_m give all induced lower sets. Inclusion of generated ideals forces the compared maximal labels to match, yielding componentwise inclusion in the correct direction.",
+      "scope_and_credit": "This is the complete distributive Proposition 4, not the Tamari-specific main theorem or the other counting corollaries. Ma (Chrono AI) and Zhang (NUS and Chrono AI) wrote the product-order argument. Garber, Goltermann, Horiatakis, Konig and Gottesman posed the questions; the source explicitly credits A. C. Li Theorem 5.1 for the disjoint-upper-set characterization. No novelty or proof/admission credit is granted."
+    },
+    {
+      "clause": "product-order",
+      "verdict": "matches",
+      "quantifiers": "The draft quantifies every finite partially ordered type P, every family C of lower sets, all relevant subfamilies S,T, and all maximum families C,D. The bound is the number of maximal elements. The inverse maps quantify all valid tuples, so they prove surjectivity onto the complete product, not just injectivity or a size comparison.",
+      "definitions": "lower and upper are the ordinary order-closed subsets. booleanFamily excludes top P, imposes an antichain, and states (intersection S) union (intersection T)=intersection(S intersect T), including empty intersection P. maximal is the standard maximal-element predicate. region m contains exactly the points whose maximal elements above them form {m}. validTuple is an arbitrary lower set of region m minus {m} for each maximal m, with empty dummy coordinates elsewhere.",
+      "hypotheses": "Only finiteness and a partial order are assumed. The characterization is restricted to families of lower sets, as the source J(P) requires. No distributivity theorem or product classification is assumed: distributivity follows from these set operations. maximumFamily includes the Boolean condition and size |M|, which defines the source stratum rather than assuming it is inhabited.",
+      "conclusion": "The total functions f,g restrict to mutual inverse maps on precisely maximumFamily and validTuple, and the explicit iff preserves and reflects the required order. validTuple is exactly the product of J(P_m minus {m}); generatedIdeal consists of lower sets contained in one family member. The target thus states the product order, rather than an unstructured bijection or a cardinality equality.",
+      "boundary_cases": "For P empty, the only lower set is top=empty; exclusion of top forces the unique maximum family C=empty of size zero, corresponding to the singleton empty product. A singleton region {m} gives an empty component poset with a single lower set, not a missing factor. P may have points below several maximal elements; those correctly belong to none of the exclusive regions.",
+      "nonvacuity": "For every finite P, complementary singleton upper sets {m} for m maximal are nonempty and pairwise disjoint and realize |M|. For a one-point P the unique maximum family is {empty}, and its product factor is J(empty), a singleton. A two-element chain has one maximal element and two maximum families corresponding to the two lower sets of its lower singleton region.",
+      "dependencies": "The entire immutable 139-line standalone manuscript was independently read, including the Boolean identity and generated-ideal convention in Section 1 and all of Proposition 4 proof. Finite upper sets contain maxima. At maximum size each complement contains exactly one maximal m and lies in P_m; complements in P_m give all induced lower sets. Inclusion of generated ideals forces the compared maximal labels to match, yielding componentwise inclusion in the correct direction.",
+      "scope_and_credit": "This is the complete distributive Proposition 4, not the Tamari-specific main theorem or the other counting corollaries. Ma (Chrono AI) and Zhang (NUS and Chrono AI) wrote the product-order argument. Garber, Goltermann, Horiatakis, Konig and Gottesman posed the questions; the source explicitly credits A. C. Li Theorem 5.1 for the disjoint-upper-set characterization. No novelty or proof/admission credit is granted."
+    },
+    {
+      "clause": "empty-poset",
+      "verdict": "matches",
+      "quantifiers": "The draft quantifies every finite partially ordered type P, every family C of lower sets, all relevant subfamilies S,T, and all maximum families C,D. The bound is the number of maximal elements. The inverse maps quantify all valid tuples, so they prove surjectivity onto the complete product, not just injectivity or a size comparison.",
+      "definitions": "lower and upper are the ordinary order-closed subsets. booleanFamily excludes top P, imposes an antichain, and states (intersection S) union (intersection T)=intersection(S intersect T), including empty intersection P. maximal is the standard maximal-element predicate. region m contains exactly the points whose maximal elements above them form {m}. validTuple is an arbitrary lower set of region m minus {m} for each maximal m, with empty dummy coordinates elsewhere.",
+      "hypotheses": "Only finiteness and a partial order are assumed. The characterization is restricted to families of lower sets, as the source J(P) requires. No distributivity theorem or product classification is assumed: distributivity follows from these set operations. maximumFamily includes the Boolean condition and size |M|, which defines the source stratum rather than assuming it is inhabited.",
+      "conclusion": "IsEmpty P implies there exists exactly one maximum family. Along with the unrestricted inverse-map clause this matches the singleton empty product, with empty family on the source side. It neither excludes the empty poset nor assumes a maximal element exists there.",
+      "boundary_cases": "For P empty, the only lower set is top=empty; exclusion of top forces the unique maximum family C=empty of size zero, corresponding to the singleton empty product. A singleton region {m} gives an empty component poset with a single lower set, not a missing factor. P may have points below several maximal elements; those correctly belong to none of the exclusive regions.",
+      "nonvacuity": "For every finite P, complementary singleton upper sets {m} for m maximal are nonempty and pairwise disjoint and realize |M|. For a one-point P the unique maximum family is {empty}, and its product factor is J(empty), a singleton. A two-element chain has one maximal element and two maximum families corresponding to the two lower sets of its lower singleton region.",
+      "dependencies": "The entire immutable 139-line standalone manuscript was independently read, including the Boolean identity and generated-ideal convention in Section 1 and all of Proposition 4 proof. Finite upper sets contain maxima. At maximum size each complement contains exactly one maximal m and lies in P_m; complements in P_m give all induced lower sets. Inclusion of generated ideals forces the compared maximal labels to match, yielding componentwise inclusion in the correct direction.",
+      "scope_and_credit": "This is the complete distributive Proposition 4, not the Tamari-specific main theorem or the other counting corollaries. Ma (Chrono AI) and Zhang (NUS and Chrono AI) wrote the product-order argument. Garber, Goltermann, Horiatakis, Konig and Gottesman posed the questions; the source explicitly credits A. C. Li Theorem 5.1 for the disjoint-upper-set characterization. No novelty or proof/admission credit is granted."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently read the complete immutable written source before Target.lean, resolving the exact Boolean identity, generated ideal and exclusive maximal-element regions. All of requested Proposition 4 is represented: the complement iff, sharp attained cardinality, the full product of induced lower-set lattices, preservation/reflection of generated-ideal inclusion, and the empty-poset singleton. The relational inverse-map encoding is equivalent to an order isomorphism of these strata: both inverse laws and the complete order iff are present. Nonmaximal dummy coordinates are fixed empty and introduce no extra factors. No weaker size-only or bijection-only replacement, extra uniqueness-of-maximal-element assumption on all P, omitted boundary or reversed order was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Complete independent immutable-source reading, then unchanged Target.lean and filtered proposal excerpt/reading comparison. Author correspondence/review fields and conversations were not used as verification.",
+    "reviewed_at": "2026-11-29T17:33:24.739127+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "97b01cec59397cd1c1cef28a4e8c96c4f71518aaef3d726dc1cae0a9c35a21a0",
+    "independent_github_title_body_matches": true,
+    "api_revision": 136,
+    "api_source_digest_matches": true,
+    "proposal_file_sha256": "308ec25fde5c944f062fb3395a05c405b95e85360150abc42ec2c1ee8559d467",
+    "target_lean_sha256": "2fd6147c0ae4c57d7d02c44e1b458726eb362ef89f69b5b4179ded78f6376e7d",
+    "sources": [
+      {
+        "file": "garber-note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/garber-et-al-2026-tamari-boolean-antichains/cde57d4853b8a0bf3580333ac205fd0d687815e1/versions/v2/manuscript/note.tex",
+        "sha256": "5c426be10d45135e42353cdff583fae0e7de75b7b21ae546d49bc89d09ea467f",
+        "independently_fetched": true
+      }
+    ],
+    "comparison_sources": [
+      {
+        "file": "GarberQuestion62.lean",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/85c46da0f9690e344c90806ae73b8257353526fa/D5/S3/Combinatorics/Lattices/Tamari/GarberQuestion62.lean",
+        "sha256": "4daee704065ccc3ea1e1eb57be863481c77a7e6dc4fa8709bddbeb877edf9a74",
+        "independently_fetched": true
+      }
+    ]
+  },
+  "bilingual_reading": {
+    "en": "The English reading states all four source components, the exclusive-maximal region definition and generated-ideal order, with explicit mutually inverse maps. It distinguishes Li prior characterization from the product-order contribution.",
+    "zh": "中文完整保留下集族、非空两两不交上集补集、最大基数、按生成理想包含关系的乘积序及空乘积；署名准确区分提问者、Li 既有刻画和 Ma/Zhang 的乘积序论证。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "The priority is substantive: it gives classification and comparison operations for arbitrary finite distributive lattices by independent lower-set coordinates, beyond the existing Tamari count/order theorem.",
+    "prerequisites": [
+      "Finite lower/upper sets and maximal elements",
+      "Boolean subfamily identity and distributive set operations",
+      "Induced lower sets on exclusive maximal regions",
+      "Inverse maps with preservation and reflection of order"
+    ],
+    "reuse_limit": "Independently fetched/read the entire 169-line GarberQuestion62 module. Its public result concerns Tamari maximum size and comparison orders. It contains no finite-distributive product theorem. Imports/global Mathlib/current-library coverage were not exhaustively audited; no global noncoverage certificate is claimed."
+  },
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler, Cargo build or closed-Prop guard was run",
+    "required_next_steps": [
+      "Protected actual CI elaboration of exact Target.lean with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and closed-Prop guard",
+      "Protected maintainer admission after immutable source and audit review"
+    ],
+    "authority": "Supported source correspondence is not target admission, proof verification, a CMA/provider receipt, a CI receipt, completion or credit."
+  },
+  "revision_history": [
+    {
+      "kind": "independent_checker_compatibility_semantic_delta_review",
+      "reviewer_operation": "agent:/root/target_source_audit",
+      "reviewed_at": "2026-11-29T18:43:18.865248+00:00",
+      "disposition": "supported",
+      "scope": "Finite independent review of the actual preserved original and actual revised full Target/proposal; unchanged original mathematical source audit is reused only after verifying this exact delta.",
+      "original": {
+        "proposal_file_sha256": "fa758a9ded62b2ef37621c93e6f1eeb9a2f3cca4df5cf3485e634382eb3202a5",
+        "proposal_digest": "3b21839d3ae2195a79705f693e534d931f754852564d24016c2f8f4ccf7c7ea0",
+        "target_sha256": "7d70e8343362275dada2e4cbc79431ae8bb053d72df8585ee0c3beab3c73eefd",
+        "audit_file_sha256": "6dedca4a153e919b0ad325697c81dd51b8550ef4f493c3d9169d3d235d2c8087",
+        "retained_audit_path": "history/checker-compatibility-original/audit.json",
+        "retained_proposal_path": "history/checker-compatibility-original/proposal.json",
+        "retained_target_path": "history/checker-compatibility-original/Target.lean"
+      },
+      "revised": {
+        "proposal_file_sha256": "308ec25fde5c944f062fb3395a05c405b95e85360150abc42ec2c1ee8559d467",
+        "proposal_digest": "de540ba1683e3a7643169768f58a0993a7ec43a204eed26726c661c814516c87",
+        "target_sha256": "2fd6147c0ae4c57d7d02c44e1b458726eb362ef89f69b5b4179ded78f6376e7d"
+      },
+      "actual_proposal_changed_paths": [
+        "/preparation_status",
+        "/target/lean",
+        "/target/review/reviewer",
+        "/target/review/scope",
+        "/target/target_digest"
+      ],
+      "helper_review": {
+        "retained_qualified_names": [
+          "Prepared.lower",
+          "Prepared.upper",
+          "Prepared.idealFamily",
+          "Prepared.booleanFamily",
+          "Prepared.maximal",
+          "Prepared.region",
+          "Prepared.maximumFamily",
+          "Prepared.generatedIdeal",
+          "Prepared.validTuple"
+        ],
+        "semantic_argument": "The former ambient declaration was {P : Type} [PartialOrder P]. Eight helpers use that order directly or via order-dependent helpers and now explicitly bind it. booleanFamily uses only Set P, set inclusion/union/intersection and equality; the unused ambient PartialOrder instance was not generalized originally, and its new binder correctly contains only {P : Type}. All nine helper bodies are retained after explicit qualification. The final finite-poset proposition is byte-identical, retaining attained maximum size, both inverse maps, full order iff and the empty-poset singleton.",
+        "final_closed_prop_body_byte_identical": true,
+        "final_prop_body_sha256": "4f1365bd44d25d55b8f3c0c2ba6088c59b283c3c39a530e718f140af3a24222d",
+        "closedness_review": "The full final declaration remains def wishpool_target_prop : Prop := with the identical internal binders and logical term. Removal of namespace/end and ambient helper variables creates no external proposition parameter. This is source-level scope review, not a run of the protected closed-Prop guard.",
+        "cohort_inventory_only": {
+          "helper_occurrences_before": 158,
+          "helper_occurrences_after": 158,
+          "qualified_name_occurrences_retained_per_packet": true,
+          "distinct_qualified_names": 76,
+          "limit": "Across20 isolated Target files, the declaration-name inventory was read and compared; only these10 helper bodies were semantically reviewed by this auditor. No other auditors new outputs were read."
+        }
+      },
+      "metadata_review": {
+        "reviewer_equals_original_producer_operation": true,
+        "reviewer_meaning": "The target.review reviewer is the original author-operation component identifier, not an independent approval or provider receipt. The independent reviewer identity remains agent:/root/target_source_audit in this audit.",
+        "author_prose_preserved": "Every previous author review mathematical/credit text except its replaced reviewer-label prose remains verbatim inside a current strict review field. For78/552 quantifiers moved into definitions, boundary/nonvacuity into hypotheses and dependencies into correspondence with explicit author-reading labels. These assertions were inspected as data, not accepted as verification.",
+        "credit_reading_environment_source_and_clause_excerpts_unchanged": true,
+        "changed_clause_fragments": "Only helper declaration qualification/binder spelling changed where needed; actual revised fragments still occur in Target.lean and exact written-source excerpts remain unchanged."
+      },
+      "unchanged_evidence": {
+        "canonical_file": "canonical.json",
+        "canonical_file_sha256": "03f88d7f6da5f7a4e70ed16fcce7bd3bc7f52c836d395f5e9cc226a5d5b42c78",
+        "canonical_title_body_source_digest": "97b01cec59397cd1c1cef28a4e8c96c4f71518aaef3d726dc1cae0a9c35a21a0",
+        "sources": [
+          {
+            "name": "garber-note.tex",
+            "sha256": "5c426be10d45135e42353cdff583fae0e7de75b7b21ae546d49bc89d09ea467f",
+            "bytes": 17428,
+            "unchanged_from_original_independently_opened_source": true
+          }
+        ],
+        "environment_file_sha256": {
+          "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+          "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+          "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+        },
+        "bilingual_reading_value_identity": true,
+        "all_original_clause_ids_excerpts_and_nonfragment_fields_identical": true,
+        "old_independent_audit_bytes_preserved": true
+      },
+      "verification_method": "Read full original/current Target texts and the complete recursive proposal difference; manually checked qualified helper resolution and explicit parameter use. Finite content equality checks corroborated the listed transformations and exact final term, independently of compatibility-revision.json. This is not an algorithm for arbitrary semantic completeness.",
+      "source_reread_scope": "No mathematical source re-review was needed: actual current source/canonical/comparison bytes match the original independently read evidence, and the complete helper/final-proposition delta is meaning-preserving as explained above. Original clause-level judgments, boundary/nonvacuity arguments, scope/credit limits and provenance are retained.",
+      "validation_limits": {
+        "lean_elaboration": "unperformed",
+        "closed_prop_guard": "unperformed",
+        "protected_admission": "not performed; target remains preparing",
+        "proof_verification": "unperformed",
+        "authority": "This source correspondence revision supplies no compiler/CI/CMA/provider receipt, target admission, proof, completion or credit."
+      }
+    }
+  ]
+}

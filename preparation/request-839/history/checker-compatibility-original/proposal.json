@@ -1,0 +1,114 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 839,
+  "source_digest": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
+  "producer_operation": "codex-local-source-decomposition-20261130-discrete-request-839",
+  "target_id": "request-839",
+  "target": {
+    "request": 839,
+    "request_source_digest": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
+    "title": "If a Cayley graph on any finite group has local counts (r,c) with r ≥ 1, then some integer x ≥ 0 satisfies x+1 ≤ 256(r²−2c)/r and 0 ≤ 2c−r(r−1)+rx ≤ 4x². | No DOI | §1.1, Theorem 4; §4.2, suggested nonabelian consequence",
+    "source_url": "https://github.com/mathesis-papers/sheffield-xi-2025-conjecture-1/blob/9197f264ffc2c0e2f45b2cbaa2c12fba8e635ad6/versions/v2/manuscript/note.tex",
+    "state": "preparing",
+    "target_digest": "7601662bf93b8fe06c154956a2c5d64abb8fadd02d518aff428b503452c4f393",
+    "lean": "import Mathlib\n\nnamespace Prepared\n\nvariable {G : Type} [Group G]\n\n/-- Oriented edges in the connection-set neighborhood of the identity. -/\ndef localDarts (S : Set G) :=\n  {p : G × G // p.1 ∈ S ∧ p.2 ∈ S ∧ p.1 ≠ p.2 ∧ p.1⁻¹ * p.2 ∈ S}\n\nend Prepared\n\n/-- Author-side draft only; doubled counts keep the odd r*x case exact. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Finite G] [Group G] (S : Set G),\n    1 ∉ S → (∀ a ∈ S, a⁻¹ ∈ S) →\n    ∀ r c : ℕ, Nat.card S = r → Nat.card (Prepared.localDarts S) = 2 * c →\n      1 ≤ r → ∃ x : ℕ,\n        ((x : ℚ) + 1 ≤ 256 * ((r : ℚ)^2 - 2 * (c : ℚ)) / (r : ℚ)) ∧\n        0 ≤ 2 * (c : ℤ) - (r : ℤ) * ((r : ℤ) - 1) + (r : ℤ) * (x : ℤ) ∧\n        2 * (c : ℤ) - (r : ℤ) * ((r : ℤ) - 1) + (r : ℤ) * (x : ℤ) ≤ 4 * (x : ℤ)^2\n",
+    "review": {
+      "reviewer": "Author-side preparation: target_decompose_discrete; no independent semantic approval.",
+      "source_statement": "For any inverse-closed identity-free connection set S in a finite group, let r≥1 be its size and c the unordered edge count in the identity neighborhood. Some nonnegative integer x satisfies x+1≤256(r²−2c)/r and 0≤2c−r(r−1)+rx≤4x². The assertion includes nonabelian groups and retains the exact doubled expression when rx is odd.",
+      "definitions": "The connection set S is inverse-closed and excludes the identity, so x and y are adjacent iff x⁻¹y∈S and the graph is undirected and loop-free. r=|S|. localDarts counts ordered distinct neighborhood endpoints at the identity; its cardinal is twice the unordered edge count c. Left translation gives the same counts at every vertex. x is a natural number, hence is a nonnegative integer. The first inequality is in Q and the last two use integer doubled counts.",
+      "hypotheses": "No abelian, connected or generating hypothesis is imposed. r≥1 excludes the undefined zero-degree denominator. x=0 is retained and corresponds in the proof to a complete neighborhood S=H minus {1}; r*x may be odd, so no rounding or natural subtraction is permitted in the middle expression. c=0, r=1 and disconnected Cayley graphs are included.",
+      "conclusion": "For any inverse-closed identity-free connection set S in a finite group, let r≥1 be its size and c the unordered edge count in the identity neighborhood. Some nonnegative integer x satisfies x+1≤256(r²−2c)/r and 0≤2c−r(r−1)+rx≤4x². The assertion includes nonabelian groups and retains the exact doubled expression when rx is odd.",
+      "correspondence": "Taking a finite subgroup H and S=H minus {1} gives r=|H|−1 and 2c=r(r−1), with x=0 satisfying both assertions. The group of order two gives r=1,c=0 and is a concrete endpoint. Sparse symmetric sets give noncomplete examples. The theorem concerns Cayley graphs rather than arbitrary regular graphs.",
+      "scope": "The nonabelian quantitative extension is Corollary 4 of Haobo Ma and Wenlin Zhang’s note; Sheffield and Xi’s Theorem 4 and near-subgroup question are its source context. Ben-Or, Coppersmith, Luby and Rubinfeld supply related distribution-stability antecedents. Existing abelian-conjecture refutation code retains its original credit."
+    }
+  },
+  "sources": {
+    "sheffield-note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/sheffield-xi-2025-conjecture-1/9197f264ffc2c0e2f45b2cbaa2c12fba8e635ad6/versions/v2/manuscript/note.tex",
+      "revision": "9197f264ffc2c0e2f45b2cbaa2c12fba8e635ad6",
+      "sha256": "447b6dce8a28eb0927a18353665d4b1322aa88cb195e9f4de3f70fc205e7eeb8",
+      "locator": "v2, Section 4, Corollary 4 and full proof; Proposition 3 near-subgroup lemma and the oriented-edge/product-one correspondence in Section 3"
+    }
+  },
+  "clauses": [
+    {
+      "id": "connection-and-counts",
+      "source": "sheffield-note.tex",
+      "excerpt": "For a group $G$ written multiplicatively, take $S=S^{-1}\\subseteq G\\setminus\\{1\\}$.\nIn $\\operatorname{Cay}(G,S)$, adjacency is $x^{-1}y\\in S$, so left\nmultiplication preserves edges and the open neighborhood of $1$ is $S$.\nAn oriented edge $(x,y)$ in this neighborhood corresponds to\n$(x,x^{-1}y,y^{-1})$, with inverse $(a,b,d)\\mapsto(a,d^{-1})$. Thus $c$\nneighborhood edges give $2c$ ordered triples with product $1$.",
+      "lean_fragment": "def localDarts (S : Set G) :=",
+      "author_correspondence": {
+        "domains_quantifiers": "The connection set S is inverse-closed and excludes the identity, so x and y are adjacent iff x⁻¹y∈S and the graph is undirected and loop-free. r=|S|. localDarts counts ordered distinct neighborhood endpoints at the identity; its cardinal is twice the unordered edge count c. Left translation gives the same counts at every vertex. x is a natural number, hence is a nonnegative integer. The first inequality is in Q and the last two use integer doubled counts.",
+        "boundary_cases": "No abelian, connected or generating hypothesis is imposed. r≥1 excludes the undefined zero-degree denominator. x=0 is retained and corresponds in the proof to a complete neighborhood S=H minus {1}; r*x may be odd, so no rounding or natural subtraction is permitted in the middle expression. c=0, r=1 and disconnected Cayley graphs are included.",
+        "nonvacuity": "Taking a finite subgroup H and S=H minus {1} gives r=|H|−1 and 2c=r(r−1), with x=0 satisfying both assertions. The group of order two gives r=1,c=0 and is a concrete endpoint. Sparse symmetric sets give noncomplete examples. The theorem concerns Cayley graphs rather than arbitrary regular graphs.",
+        "coverage": "Author-side complete-statement mapping only; separate reviewer must check every source clause and the relational encoding."
+      }
+    },
+    {
+      "id": "bound-and-parity",
+      "source": "sheffield-note.tex",
+      "excerpt": "\\begin{corollary}\\label{cor:bound}\nIf a Cayley graph on a finite group has local counts $(r,c)$ with $r\\geq1$,\nthen there is an integer $x\\geq0$ with $x+1\\leq256(r^2-2c)/r$ and\n\\[\n 0\\leq c-\\left(\\binom r2-\\frac{rx}{2}\\right)\\leq 2x^2.\n\\]\nIn particular, the bound of Sheffield and Xi's Theorem~4 holds for\narbitrary finite groups, with the central expression interpreted in\ndoubled counts when $rx$ is odd.\n\\end{corollary}",
+      "lean_fragment": "2 * (c : ℤ) - (r : ℤ) * ((r : ℤ) - 1) + (r : ℤ) * (x : ℤ) ≤ 4 * (x : ℤ)^2",
+      "author_correspondence": {
+        "domains_quantifiers": "The connection set S is inverse-closed and excludes the identity, so x and y are adjacent iff x⁻¹y∈S and the graph is undirected and loop-free. r=|S|. localDarts counts ordered distinct neighborhood endpoints at the identity; its cardinal is twice the unordered edge count c. Left translation gives the same counts at every vertex. x is a natural number, hence is a nonnegative integer. The first inequality is in Q and the last two use integer doubled counts.",
+        "boundary_cases": "No abelian, connected or generating hypothesis is imposed. r≥1 excludes the undefined zero-degree denominator. x=0 is retained and corresponds in the proof to a complete neighborhood S=H minus {1}; r*x may be odd, so no rounding or natural subtraction is permitted in the middle expression. c=0, r=1 and disconnected Cayley graphs are included.",
+        "nonvacuity": "Taking a finite subgroup H and S=H minus {1} gives r=|H|−1 and 2c=r(r−1), with x=0 satisfying both assertions. The group of order two gives r=1,c=0 and is a concrete endpoint. Sparse symmetric sets give noncomplete examples. The theorem concerns Cayley graphs rather than arbitrary regular graphs.",
+        "coverage": "Author-side complete-statement mapping only; separate reviewer must check every source clause and the relational encoding."
+      }
+    },
+    {
+      "id": "nonnegative-endpoint",
+      "source": "sheffield-note.tex",
+      "excerpt": "Take $x=2\\alpha+\\beta-1$, which is nonnegative since $1\\in H\\setminus S$.\nFor $x\\geq1$, $(x+1)^2/2\\leq2x^2$. If $x=0$, then $S=H\\setminus\\{1\\}$,\nso each neighborhood is complete and the difference is zero.\n\\end{proof}",
+      "lean_fragment": "1 ≤ r → ∃ x : ℕ,",
+      "author_correspondence": {
+        "domains_quantifiers": "The connection set S is inverse-closed and excludes the identity, so x and y are adjacent iff x⁻¹y∈S and the graph is undirected and loop-free. r=|S|. localDarts counts ordered distinct neighborhood endpoints at the identity; its cardinal is twice the unordered edge count c. Left translation gives the same counts at every vertex. x is a natural number, hence is a nonnegative integer. The first inequality is in Q and the last two use integer doubled counts.",
+        "boundary_cases": "No abelian, connected or generating hypothesis is imposed. r≥1 excludes the undefined zero-degree denominator. x=0 is retained and corresponds in the proof to a complete neighborhood S=H minus {1}; r*x may be odd, so no rounding or natural subtraction is permitted in the middle expression. c=0, r=1 and disconnected Cayley graphs are included.",
+        "nonvacuity": "Taking a finite subgroup H and S=H minus {1} gives r=|H|−1 and 2c=r(r−1), with x=0 satisfying both assertions. The group of order two gives r=1,c=0 and is a concrete endpoint. Sparse symmetric sets give noncomplete examples. The theorem concerns Cayley graphs rather than arbitrary regular graphs.",
+        "coverage": "Author-side complete-statement mapping only; separate reviewer must check every source clause and the relational encoding."
+      }
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+  },
+  "reading": {
+    "en": {
+      "statement": "For any inverse-closed identity-free connection set S in a finite group, let r≥1 be its size and c the unordered edge count in the identity neighborhood. Some nonnegative integer x satisfies x+1≤256(r²−2c)/r and 0≤2c−r(r−1)+rx≤4x². The assertion includes nonabelian groups and retains the exact doubled expression when rx is odd.",
+      "motivation": "Local vertex/triangle counts alone need not come from a Cayley graph. This inequality is a necessary constraint obtained from approximate closure under multiplication and extends the earlier abelian estimate without imposing an unjustified parity condition.",
+      "contribution": "Formalize near-subgroup stability, the ordered-pair count and inclusion-exclusion error bounds, then handle x=0 separately. Reuse the existing oriented-neighborhood viewpoint, while keeping arbitrary finite groups throughout the quantitative argument.",
+      "credit": "The nonabelian quantitative extension is Corollary 4 of Haobo Ma and Wenlin Zhang’s note; Sheffield and Xi’s Theorem 4 and near-subgroup question are its source context. Ben-Or, Coppersmith, Luby and Rubinfeld supply related distribution-stability antecedents. Existing abelian-conjecture refutation code retains its original credit."
+    },
+    "zh": {
+      "statement": "设有限群中的连接集 S 不含单位元且对取逆封闭，r≥1 为其大小，c 为单位元开邻域中的无向边数。存在非负整数 x，使 x+1≤256(r²−2c)/r，且 0≤2c−r(r−1)+rx≤4x²。结论包含非交换群，并在 rx 为奇数时保留精确的二倍计数表达式。",
+      "motivation": "局部顶点数与三角形数未必能由 Cayley 图实现。该必要约束从乘法的近似封闭性推出，将已有交换群估计推广到任意有限群，并避免引入不成立的偶性条件。",
+      "contribution": "形式化近子群稳定性、有序对计数及容斥误差界，再单独处理 x=0 的边界；可复用邻域有向边的观点，但整个定量证明必须保持任意有限群的范围。",
+      "credit": "非交换定量推广是 Haobo Ma 与 Wenlin Zhang 论文的推论 4，源背景为 Sheffield 与 Xi 的定理 4 和近子群问题。Ben-Or、Coppersmith、Luby、Rubinfeld 有相关分布稳定性先行工作；保留已有交换群猜想反驳代码的原署名。"
+    }
+  },
+  "priority": {
+    "tier": 1,
+    "reason": "Extends a Cayley-neighborhood constraint to all finite groups and keeps the half-integral parity case exact. It supplies an applicable obstruction for local graph realizability while motivating reusable near-subgroup stability estimates.",
+    "entry_prerequisites": "Finite group translation, symmetric connection sets, exact counting and inclusion-exclusion; the near-closure subgroup proposition in the same note.",
+    "domain": "graph theory / nonabelian finite groups"
+  },
+  "evidence": [
+    {
+      "path": "evidence/SheffieldXiConjectureOne.lean",
+      "sha256": "b6cf9ff5ddece7a8a8864f7e03c2516b3cc187abdff940cf814ac46eb4376955",
+      "read_scope": "Complete named module, at immutable source-linked revision; no compiler run or global/transitive coverage certificate.",
+      "limit": "The complete SheffieldXiConjectureOne module proves the (5,5) abelian obstruction and finite icosahedral witness. Its result does not quantify the subgroup stability constant 64 or the quantitative 256 bound, nor arbitrary-group near closure."
+    }
+  ],
+  "remaining": [
+    "Separate whole-source semantic audit and full source-to-Lean correspondence review",
+    "Actual pinned elaboration and closed-Prop guard in existing CI; target is unelaborated",
+    "Bounded existing-code comparison must be extended before asserting full current-library noncoverage",
+    "Protected maintainer admission; no ready status, proof receipt or credit is issued"
+  ]
+}

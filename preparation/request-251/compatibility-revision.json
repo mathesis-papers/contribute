@@ -1,0 +1,69 @@
+{
+  "request": 251,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "d188367bff83045878c1a1868f47d8aa0358ae90097b16e59d1bef913ed9339a",
+    "proposal_digest": "f7f7f36ad3268660dc56f39e20e7182bf32e6c219f3d92d4252a63796f262971",
+    "target_sha256": "74a3085649e9f2291e76043eb8af0566060522f2c550e08700ae18995a2a1218",
+    "audit_file_sha256": "40d74ef4a861320fc5f873b6e31b8fcc46f9fb9e6ac3cb016d7582b144eec6f2",
+    "reviewer_prose": "author-side source decomposition; independent audit pending"
+  },
+  "revised": {
+    "proposal_file_sha256": "2e2aa108154a8a30356ee5dbe484bc2350fba7f6a475a4e17f037c7a4805b8a3",
+    "proposal_digest": "2b26b603dd1f13ea0eae9b5eb423cd4b544e81c52aa8aabaf15445a7d25d1c54",
+    "target_sha256": "4500db7e4d2bda11c8ef6e5f118ae22e0f7bd02f7598385f529bc79ffffd130c",
+    "reviewer_component": "codex-source-decomposition-theory-20261130-request-251"
+  },
+  "canonical_source_digest": "74ba57ad89c36db1f7d0f832b5d5d5f24dd36237b289eda2cda28ce2e0131372",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "casimir": "QuadrupoleDraft.casimir",
+      "commutator": "QuadrupoleDraft.commutator",
+      "spinRelations": "QuadrupoleDraft.spinRelations",
+      "Q": "QuadrupoleDraft.Q",
+      "sumSquares": "QuadrupoleDraft.sumSquares"
+    },
+    "removed_scope_commands": [
+      "noncomputable section",
+      "namespace QuadrupoleDraft",
+      "end QuadrupoleDraft",
+      "open QuadrupoleDraft"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": true,
+    "explicit_helper_parameters": null,
+    "author_review_field_relocation": {
+      "quantifiers": "definitions",
+      "boundary_cases": "hypotheses",
+      "nonvacuity": "hypotheses",
+      "dependencies": "correspondence"
+    },
+    "changed_clause_fragments": [
+      {
+        "id": "general-casimir-identity",
+        "before": "((casimir j * (4 * casimir j - 3) / 6 : ℝ) : ℂ)",
+        "after": "((QuadrupoleDraft.casimir j * (4 * QuadrupoleDraft.casimir j - 3) / 6 : ℝ) : ℂ)"
+      },
+      {
+        "id": "complete-spin-relations",
+        "before": "def spinRelations",
+        "after": "def QuadrupoleDraft.spinRelations"
+      },
+      {
+        "id": "zero-normalization-boundaries",
+        "before": "((j = 0 ∨ j = 1 / 2) → sumSquares j J = 0)",
+        "after": "((j = 0 ∨ j = 1 / 2) → QuadrupoleDraft.sumSquares j J = 0)"
+      }
+    ]
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

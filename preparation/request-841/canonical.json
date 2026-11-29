@@ -1,0 +1,12 @@
+{
+  "number": 841,
+  "title": "[Formalization] Let P be a finite poset and M its maximal elements. A family of ideals of P is Boolean exactly when their complements are nonem… | No DOI | §6, Question 6.1, second sentence and Question 6.2, second sentence, PDF p. 22; see also Li, DOI 10.",
+  "body": "## Exact mathematical statement\n\nLet P be a finite poset and M its maximal elements. A family of ideals of P is Boolean exactly when their complements are nonempty pairwise disjoint upper sets. The maximum size is |M|, and the maximum families ordered by inclusion of generated ideals form the product of J(P_m minus {m}) over m in M, with P_m the points below exactly the maximal element m and with the empty product a singleton.\n\n## Source and exact location\n\n- No DOI\n- arXiv: https://arxiv.org/abs/2608.27126v2\n- Public source: https://arxiv.org/html/2608.27126v2#S6.Thmtheorem2\n- Source location: §6, Question 6.1, second sentence and Question 6.2, second sentence, PDF p. 22; see also Li, DOI 10.5281/zenodo.22654914, Theorem 5.1 for the disjoint-upper-set description\n- Note location: Proposition 4\n\n## Why formalize it\n\nVerifies the product order, not just a size bound or a bijection of sets.\n\n<!-- outreach-formalization:2407a8ef4ecdf546bf8cee5bebc7c24833be762e3c923191679b41836dabba3e -->",
+  "state": "open",
+  "updated_at": "2026-11-29T02:24:55Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/841",
+  "node_id": "I_kwDOVsYW8M8AAAABjctgJA",
+  "observed_at": "2026-11-29T17:18:35.482417+00:00",
+  "source_digest": "97b01cec59397cd1c1cef28a4e8c96c4f71518aaef3d726dc1cae0a9c35a21a0",
+  "revision_semantics": "Exact content snapshot and digest; issue edits are not immutable Git commits."
+}

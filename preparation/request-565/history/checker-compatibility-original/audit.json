@@ -1,0 +1,158 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 565,
+  "source_digest": "e3715b1c598eabd621bec353fead3f9fe32ea9140257c28b8e9f09305ecec835",
+  "proposal_digest": "b1a6cc55a53ec2e96d894e734c3335d4274fba288226ea91d5abb42f48499a2e",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "rational-unique",
+      "verdict": "matches",
+      "quantifiers": "For every integer c and natural-number schedule m, admissible m imposes positive m(n) coprime to n! for every n>=2. Existence and uniqueness quantify all rational formal power series F, and the later integral/divisibility claims quantify every F satisfying the equations. Values m(0),m(1) are unused, matching a schedule defined only from n=2.",
+      "definitions": "PowerSeries Q is the ordinary rational formal series ring. source c m F fixes coefficients 0 and 1 to 1 and c and every nth power coefficient to zero for n>=2. integral F means an actual integer series G maps coefficientwise to F under Z->Q. logarithmic F is the formal derivative times F inverse, valid since source fixes constant term one.",
+      "hypotheses": "The only arithmetic schedule assumption is positivity and Nat.Coprime(m n,n!), which is gcd(m_n,n!)=1. Neither primality, slope one, a preselected solution, integrality of the unknown nor divisibility of its coefficients is assumed. This retains arbitrary signed c and composite schedules.",
+      "conclusion": "The exists-unique F ranges over all Q[[x]] solutions of the source equations, not just constructed integer series. The triangular identity makes f_n=-coeff_n(B_n^m_n)/m_n the only possible rational coefficient after earlier ones; its simultaneous integrality supplies existence. This exactly preserves source rational uniqueness as well as existence.",
+      "boundary_cases": "n=0 and n=1 are initial data rather than forbidden power equations; divisibility begins at n=2, so it does not wrongly assert 2 divides the initial coefficient 1 in Hanna. c=0 and negative c are included, as are m_n=1 and positive composite schedules. The n-1 index is taken only with n>=2. No convergence or infinite limiting interchange is required; each coefficient depends on finitely many earlier coefficients.",
+      "nonvacuity": "The schedule m_n=1 satisfies gcd(1,n!)=1 in every index. For any integer c, F=1+c*x is its unique source; logarithmic F=c/(1+c*x) has integer coefficients and divisibility by one. Composite schedules are also realizable, e.g. m_n=(p_n)^2 where p_n is the one-based nth prime and p_n>n. Conversely c=1,m_2=2 would force f_2=-1/2 and is rightly excluded.",
+      "dependencies": "The full 364-line standalone manuscript was independently read, including Lemma 1, Theorem 2 proof and corollaries. At degree n the triangular identity is coeff_n(B_n+t*x^n)^m=coeff_n(B_n^m)+m*t. The low-coefficient congruence makes the recurrence quotient integral; nonzero m makes it unique over Q; later coefficients leave earlier equations fixed. An integral inverse at constant term one and (F^m) derivative=m*(F derivative/F)*F^m then give the all-index logarithmic conclusion.",
+      "scope_and_credit": "This is Theorem 2 plus its prime specialization Corollary 3 under the same canonical request. Hanna posed the OEIS questions; Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI) supplied the written general theorem. Existing prime-case and Mathlib contributors retain proof credit. Source support gives no proof, admission or points. Sibling coefficient/exponential, parity and printed-index results are outside this request.",
+      "source_location": "hanna-note.tex lines 83-111, Theorem 2 and triangular construction."
+    },
+    {
+      "clause": "integral-log",
+      "verdict": "matches",
+      "quantifiers": "For every integer c and natural-number schedule m, admissible m imposes positive m(n) coprime to n! for every n>=2. Existence and uniqueness quantify all rational formal power series F, and the later integral/divisibility claims quantify every F satisfying the equations. Values m(0),m(1) are unused, matching a schedule defined only from n=2.",
+      "definitions": "PowerSeries Q is the ordinary rational formal series ring. source c m F fixes coefficients 0 and 1 to 1 and c and every nth power coefficient to zero for n>=2. integral F means an actual integer series G maps coefficientwise to F under Z->Q. logarithmic F is the formal derivative times F inverse, valid since source fixes constant term one.",
+      "hypotheses": "The only arithmetic schedule assumption is positivity and Nat.Coprime(m n,n!), which is gcd(m_n,n!)=1. Neither primality, slope one, a preselected solution, integrality of the unknown nor divisibility of its coefficients is assumed. This retains arbitrary signed c and composite schedules.",
+      "conclusion": "Every rational solution is the coefficientwise image of some integer series; for each n>=2 the logarithmic coefficient at n-1 equals (m_n:Q)*(z:Q) for an integer z. Cancellation of the nonzero integer m in the differentiated identity followed by coefficient reduction modulo m proves this integral divisibility.",
+      "boundary_cases": "n=0 and n=1 are initial data rather than forbidden power equations; divisibility begins at n=2, so it does not wrongly assert 2 divides the initial coefficient 1 in Hanna. c=0 and negative c are included, as are m_n=1 and positive composite schedules. The n-1 index is taken only with n>=2. No convergence or infinite limiting interchange is required; each coefficient depends on finitely many earlier coefficients.",
+      "nonvacuity": "The schedule m_n=1 satisfies gcd(1,n!)=1 in every index. For any integer c, F=1+c*x is its unique source; logarithmic F=c/(1+c*x) has integer coefficients and divisibility by one. Composite schedules are also realizable, e.g. m_n=(p_n)^2 where p_n is the one-based nth prime and p_n>n. Conversely c=1,m_2=2 would force f_2=-1/2 and is rightly excluded.",
+      "dependencies": "The full 364-line standalone manuscript was independently read, including Lemma 1, Theorem 2 proof and corollaries. At degree n the triangular identity is coeff_n(B_n+t*x^n)^m=coeff_n(B_n^m)+m*t. The low-coefficient congruence makes the recurrence quotient integral; nonzero m makes it unique over Q; later coefficients leave earlier equations fixed. An integral inverse at constant term one and (F^m) derivative=m*(F derivative/F)*F^m then give the all-index logarithmic conclusion.",
+      "scope_and_credit": "This is Theorem 2 plus its prime specialization Corollary 3 under the same canonical request. Hanna posed the OEIS questions; Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI) supplied the written general theorem. Existing prime-case and Mathlib contributors retain proof credit. Source support gives no proof, admission or points. Sibling coefficient/exponential, parity and printed-index results are outside this request.",
+      "source_location": "hanna-note.tex lines 98-133, integral construction, integral inverse and formal derivative proof."
+    },
+    {
+      "clause": "all-log-coefficients",
+      "verdict": "matches",
+      "quantifiers": "For each rational F satisfying source c m F and for every natural j, the draft asks for an integer z whose cast equals coeff_j(F derivative * F inverse). This includes j=0, independently of the n>=2 range for the divisibility conclusion.",
+      "definitions": "PowerSeries Q is the ordinary rational formal series ring. source c m F fixes coefficients 0 and 1 to 1 and c and every nth power coefficient to zero for n>=2. integral F means an actual integer series G maps coefficientwise to F under Z->Q. logarithmic F is the formal derivative times F inverse, valid since source fixes constant term one.",
+      "hypotheses": "The only arithmetic schedule assumption is positivity and Nat.Coprime(m n,n!), which is gcd(m_n,n!)=1. Neither primality, slope one, a preselected solution, integrality of the unknown nor divisibility of its coefficients is assumed. This retains arbitrary signed c and composite schedules.",
+      "conclusion": "The explicit universal coefficient witnesses preserve the full sentence that L=F derivative/F has integer coefficients. This cannot be reduced to integer-multiple witnesses only at a selected prime-indexed subset, and the draft does not make that reduction.",
+      "boundary_cases": "n=0 and n=1 are initial data rather than forbidden power equations; divisibility begins at n=2, so it does not wrongly assert 2 divides the initial coefficient 1 in Hanna. c=0 and negative c are included, as are m_n=1 and positive composite schedules. The n-1 index is taken only with n>=2. No convergence or infinite limiting interchange is required; each coefficient depends on finitely many earlier coefficients.",
+      "nonvacuity": "The schedule m_n=1 satisfies gcd(1,n!)=1 in every index. For any integer c, F=1+c*x is its unique source; logarithmic F=c/(1+c*x) has integer coefficients and divisibility by one. Composite schedules are also realizable, e.g. m_n=(p_n)^2 where p_n is the one-based nth prime and p_n>n. Conversely c=1,m_2=2 would force f_2=-1/2 and is rightly excluded.",
+      "dependencies": "The full 364-line standalone manuscript was independently read, including Lemma 1, Theorem 2 proof and corollaries. At degree n the triangular identity is coeff_n(B_n+t*x^n)^m=coeff_n(B_n^m)+m*t. The low-coefficient congruence makes the recurrence quotient integral; nonzero m makes it unique over Q; later coefficients leave earlier equations fixed. An integral inverse at constant term one and (F^m) derivative=m*(F derivative/F)*F^m then give the all-index logarithmic conclusion.",
+      "scope_and_credit": "This is Theorem 2 plus its prime specialization Corollary 3 under the same canonical request. Hanna posed the OEIS questions; Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI) supplied the written general theorem. Existing prime-case and Mathlib contributors retain proof credit. Source support gives no proof, admission or points. Sibling coefficient/exponential, parity and printed-index results are outside this request.",
+      "source_location": "hanna-note.tex lines 113-116, inverse recurrence and integrality of all coefficients of L."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently read the entire immutable Hanna manuscript, including definitions, Lemma 1, the full triangular construction, rational uniqueness, the integral inverse and derivative/modulo argument, before comparing Target.lean. The canonical request contains general Theorem 2 and a registered prime specialization Corollary 3; the universal theorem covers the latter with c=1,m_n=p_n and the manuscript proof p_n>n, so no separate duplicate prime theorem is required. All clauses are present: arbitrary integer slope, all positive factorial-coprime schedules, rational existence/uniqueness, actual integer-series lift, every logarithmic coefficient integral, and exact n-1 coefficient divisibility for every n>=2. Composite and unit exponents remain included. No omitted requested mathematical clause or extra restrictive assumption was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Complete independently fetched written source was read before inspecting Target.lean. Mathematical correspondence was rebuilt directly from the manuscript. No author conversations or target.review fields were read as verification.",
+    "input_exposure_note": "A broad proposal-clause display after the complete source reading unexpectedly exposed nested author_correspondence fields. These fields were treated only as untrusted candidate assertions and were not evidence for this judgment. Parent was notified and directed continuation with this explicit record.",
+    "reviewed_at": "2026-11-29T17:23:33.947241+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "e3715b1c598eabd621bec353fead3f9fe32ea9140257c28b8e9f09305ecec835",
+    "independent_github_title_body_matches": true,
+    "api_revision": 135,
+    "api_source_digest_matches": true,
+    "proposal_file_sha256": "42cb2be72e62580577623b3234579483af3893de36f3b2d70eba877a2a42fff0",
+    "proposal_digest_format": "SHA256 UTF-8 sorted-key pretty JSON, two-space indent and final newline.",
+    "target_lean_sha256": "93fb28d25a9a1bc9eff3604a341e3ba2ddc7cae74587dad40170a9d5706fad9b",
+    "sources": [
+      {
+        "file": "hanna-note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/hanna-a381355/2a3346045b10b69a52bb55af331d6c54b3f68ec0/versions/v2/manuscript/note.tex",
+        "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+        "bytes": 16833,
+        "independently_fetched": true
+      }
+    ],
+    "comparison_sources": [
+      {
+        "file": "HannaPrimeIndexLogDivisibility.lean",
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Invariants/HannaPrimeIndexLogDivisibility.lean",
+        "sha256": "661e2b32eef772f61f40850c35caa5c01e140f384adb20b83749c2a76032f59c",
+        "independently_fetched": true
+      },
+      {
+        "file": "PrimePowerShiftLogDerivative.lean",
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/de81f09d1b5868b1ef5f62c9c8cab94962481c39/D5/S1/Recurrence/Parity/PrimePowerShiftLogDerivative.lean",
+        "sha256": "bafa0c86d659dad673eb5a5440a66e8dfcbc2a37de42b0a5e5d983926333e5b2",
+        "independently_fetched": true
+      }
+    ]
+  },
+  "bilingual_reading": {
+    "en": "The English statement includes full rational uniqueness, arbitrary integer c, positive factorial-coprime schedules, the integer lift, all logarithmic coefficients and n-1 divisibility. The contribution correctly distinguishes new general scope from the prime case.",
+    "zh": "中文完整表达有理系数范围内的唯一性、任意整数 c、正且与阶乘互素的指数、整系数提升、对数导数所有系数整性及 n−1 次项整除性。对 #563 的复用表述只说明数学依赖，不能当作其已获准证据。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "This supplies a reusable lifting and uniqueness interface beyond the fixed prime schedule and supports subsequent variable shifts. The priority is mathematically meaningful because one coefficient congruence drives existence, integrality and logarithmic divisibility for whole schedule families.",
+    "prerequisites": [
+      "Low-coefficient factorial-coprime congruence (the mathematical statement sought in #563)",
+      "Triangular coefficient change and stability under later corrections",
+      "Strong induction over rational coefficients",
+      "Formal inverse, derivative identity, integer cancellation and coefficient congruence"
+    ],
+    "reuse_limit": "Both full immutable comparison modules were independently fetched/read. HannaPrimeIndexLogDivisibility.result exposes existence and integer-multiple witnesses for the fixed prime schedule and slope one; its uniqueQ and integer cast are private. The shifted module exposes fixed-prime integral results. Neither public signature is the arbitrary-c/arbitrary-coprime combined theorem. No transitive/global current-library absence audit was performed."
+  },
+  "metadata_corrections": [
+    {
+      "field": "priority.reason",
+      "status": "resolved_by_current_revision",
+      "review": "The revised reason clearly distinguishes the admitted ready #563 target from its future formal proof prerequisite. Current source/audit mathematical conclusions are unchanged."
+    }
+  ],
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler or closed-Prop guard was run",
+    "required_next_steps": [
+      "Protected actual pinned CI elaboration with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and closed-Prop guard",
+      "Protected maintainer admission after source/audit and scoped reuse review"
+    ],
+    "authority": "Supported mathematical source correspondence is not admission, proof verification, a CMA/provider receipt, a CI receipt, completion or credit."
+  },
+  "prerequisite_status_evidence": {
+    "target_registry_url": "https://raw.githubusercontent.com/mathesis-papers/contribute/2a04a166e0387f2a0b485da08aa7fc31f90fedc5/targets.json",
+    "target_registry_sha256": "e6daf64db97162e4b4366ae7eb9c5b01287827e287ea192893bd8ed1f5e35353",
+    "request": 563,
+    "state": "ready",
+    "target_digest": "669eec3f275db0c5fcff5dd1107741693a47cf2a30ed2ed8c32ab70cd910f2a3",
+    "request_source_digest": "bcdbce5a579b1d02b652d024985509dd8256b605e059085e2a8f91803c411045",
+    "merged_pr": "https://github.com/mathesis-papers/contribute/pull/13",
+    "merge_commit": "2a04a166e0387f2a0b485da08aa7fc31f90fedc5",
+    "actual_run": "https://github.com/mathesis-papers/contribute/actions/runs/46273948169",
+    "run_head_matches_pr_head": true,
+    "run_conclusion": "success",
+    "scope": "Independently fetched target/PR/run/job metadata confirms fixed-target admission and the successful maintenance extraction step; proof acceptance steps were skipped. This is prerequisite evidence only and supplies no elaboration or proof receipt for request-565."
+  },
+  "revision_history": [
+    {
+      "reviewer": "agent:/root/target_source_audit",
+      "checked_at": "2026-11-29T17:31:56.720638+00:00",
+      "scope": "Metadata-only proposal revision; the independently completed mathematical correspondence audit is reused for unchanged theorem/source bytes.",
+      "json_pointer": "/priority/reason",
+      "before": "The reusable lifting theorem removes the prime-only restriction and supplies existence, rational uniqueness, integrality and logarithmic divisibility for whole families. It directly unblocks #570 and downstream composite exponent schedules after the admitted #563 coefficient lemma.",
+      "after": "The reusable lifting theorem removes the prime-only restriction and supplies existence, rational uniqueness, integrality and logarithmic divisibility for whole families. It depends on the future formal proof of target #563's coefficient congruence and would unblock #570 and downstream composite exponent schedules. #563 is an admitted ready fixed target whose theorem remains unproved.",
+      "previous_proposal_file_sha256": "b8687616093bdd05834a37c6f822cc1e309d68f4f0750fda61ac0208a4663bab",
+      "current_proposal_file_sha256": "42cb2be72e62580577623b3234579483af3893de36f3b2d70eba877a2a42fff0",
+      "previous_proposal_digest": "42d95b920768f52975835b97012ed71b5732d3bc7ccb6b9e64d0686d24beb8e3",
+      "current_proposal_digest": "b1a6cc55a53ec2e96d894e734c3335d4274fba288226ea91d5abb42f48499a2e",
+      "verification": "Replacing only the named current JSON string by its recorded old string reconstructs exactly the prior proposal file SHA-256 and the prior audit packed-proposal SHA-256. This establishes the complete proposal difference, rather than relying on the author declaration.",
+      "checked_file_sha256": {
+        "Target.lean": "93fb28d25a9a1bc9eff3604a341e3ba2ddc7cae74587dad40170a9d5706fad9b",
+        "canonical.json": "c376090e3a6eee1064cba43d256d13fe4a60bc51d6117220b9876617ab469949",
+        "projection.json": "c35944bb4dced971a0e02931ed8a9ebb0d333cbc5a60dc90cce66fb569ab04b9",
+        "sources/hanna-note.tex": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+        "evidence/HannaPrimeIndexLogDivisibility.lean": "661e2b32eef772f61f40850c35caa5c01e140f384adb20b83749c2a76032f59c",
+        "evidence/PrimePowerShiftLogDerivative.lean": "bafa0c86d659dad673eb5a5440a66e8dfcbc2a37de42b0a5e5d983926333e5b2"
+      },
+      "unchanged_file_evidence_scope": "All six current file hashes match the manifest retained hash inventory. Target, mathematical source and comparator bytes also match this audit original independently fetched evidence; canonical title/body matches the original audited digest. No independent historical projection.json file hash was recorded in the first audit."
+    }
+  ]
+}

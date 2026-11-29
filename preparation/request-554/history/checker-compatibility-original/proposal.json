@@ -1,0 +1,106 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 554,
+  "source_digest": "a668e4c43ccab8dd61953a6c596de29331a9bbdd9a6be23595cbfb6ddac27208",
+  "producer_operation": "codex-source-decomposition-theory-20261130-request-554",
+  "target_id": "request-554",
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "NOT performed by preparer",
+    "elaboration": "NOT elaborated",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  },
+  "canonical_input": {
+    "title": "[Formalization] Optimal success for equiprobable equal-overlap pure states | DOI:10.5281/zenodo.24405810 | Lemma 3 (lem:symmetric)",
+    "body": "This is a formalization request for a written result, not an open mathematical conjecture.\n\n### Exact target\n\nFor n≥3 and real −1/(n−1)≤c≤1; allow singular G. J is the all-ones matrix.\n\nFor $n$ equiprobable normalized pure states with Gram matrix\n$G=(1-c)I+cJ\\succeq0$, their optimal success equals\n\\begin{equation}\n F_n(c)=\\frac{\\bigl(\\sqrt{1+(n-1)c}+(n-1)\\sqrt{1-c}\\bigr)^2}{n^2}.\n\\end{equation}\nOn $0\\leq c\\leq1$, this function is nonincreasing.\n\n### Source registered through Mathesis\n\n- Paper: Flat averages refute Zhan–Gupta–Hillery, Section 5, Conjecture 2 (2024, p. 10:11): an extension of Skotiniotis et al. (2018), by Haobo Ma and Wenlin Zhang.\n- Exact source: https://doi.org/10.5281/zenodo.24405810, Lemma 3 (lem:symmetric); [pinned TeX source](https://github.com/mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging/blob/548dd69218d6d2ce2ff80c06e5891eb4435c62d6/manuscript/note.tex).\n- Mathesis record: https://mathesis-omega-research.apps.chrono-ai.fun/papers/zhan-gupta-hillery-detector-sensor-flat-averaging?version=3\n- Paper repository: https://github.com/mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging\n- Use: Compute the exact three-sensor value and optimize over symmetric probes.\n- Historical context: Zhan–Gupta–Hillery, 2024 (DOI:10.1145/3655028); Skotiniotis–Hotz–Calsamiglia–Muñoz-Tapia, arXiv:1808.02729v1 (2018), and the expanded 2024 article (DOI:10.1103/PhysRevResearch.6.033329). See the manuscript for statement-specific attribution and earlier relevant work.\n\n<!-- tbook:mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging:zhan-gupta-hillery-detector-sensor-flat-averaging:equal-overlap -->\nDOI:10.5281/zenodo.24405810 | Lemma 3 (lem:symmetric)\n\n- Book and chapter: https://papers.trureturing.org/zhan-gupta-hillery-detector-sensor-flat-averaging/en/01-flat.html#equal-overlap (source handoff; page may not yet be published), environment `equal-overlap`.\n- Use: Compute the exact three-sensor value and optimize over symmetric probes.\n- Exact statement to formalize: the complete target above, not the frozen comparison.\n- Lean search: `8a24ea4e79de962725aab9d9b49cc605fcc211d8`; inspected Quantum paths and declaration evidence for equal Gram/isometry, Dicke optimisation, strict averaging, measurement, unambiguous discrimination and auxiliary reductions. Closest public declaration: `D5/S3/Quantum/Measurement/DetectorSensorDickeOptimality.global_success_upper_bound`. The frozen sensor bound applies to a single-firing model in the Conjecture 1 angular domain. It does not state the optimal value and attainment for every positive semidefinite constant-overlap Gram matrix, including negative overlap and singular endpoints, or monotonicity on [0,1].\n",
+    "updated_at": "2026-11-23T21:00:18Z",
+    "public_api_revision": 135,
+    "digest_convention": "SHA256(UTF8(canonical GitHub title + newline + canonical body)); public display removes Formalization prefix"
+  },
+  "target": {
+    "request": 554,
+    "title": "Exact attainable success for every admissible equal-overlap Gram matrix",
+    "source_url": "https://github.com/mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging/blob/548dd69218d6d2ce2ff80c06e5891eb4435c62d6/manuscript/note.tex",
+    "request_source_digest": "a668e4c43ccab8dd61953a6c596de29331a9bbdd9a6be23595cbfb6ddac27208",
+    "state": "preparing",
+    "target_digest": "0a3defb288c9fb258891aa4d141b5072434b3eed2bb28f098560b60f421fb0c9",
+    "lean": "import Mathlib\n\n/- Author-side closed statement draft; NOT elaborated, audited, admitted, or ready. -/\nnoncomputable section\nopen scoped BigOperators\nopen Matrix\nnamespace Request554\n\ndef gram {d n : ℕ} (v : Fin n → Fin d → ℂ) (i j : Fin n) : ℂ :=\n  ∑ r, star (v i r) * v j r\n\ndef psd {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  Aᴴ = A ∧ ∀ z : Fin d → ℂ,\n    0 ≤ (∑ r, ∑ s, star (z r) * A r s * z s).re\n\ndef povm {d k : ℕ} (M : Fin k → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, psd (M a)) ∧ ∑ a, M a = 1\n\ndef probability {d : ℕ} (v : Fin d → ℂ)\n    (A : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (∑ r, ∑ s, star (v r) * A r s * v s).re\n\ndef statistics {d n k : ℕ} (v : Fin n → Fin d → ℂ) :\n    Set (Fin n → Fin k → ℝ) :=\n  {p | ∃ M : Fin k → Matrix (Fin d) (Fin d) ℂ,\n    povm M ∧ ∀ i a, p i a = probability (v i) (M a)}\n\ndef successValues {d n : ℕ} (v : Fin n → Fin d → ℂ) (π : Fin n → ℝ) : Set ℝ :=\n  {s | ∃ M : Fin n → Matrix (Fin d) (Fin d) ℂ,\n    povm M ∧ s = ∑ i, π i * probability (v i) (M i)}\n\nend Request554\n\nnamespace Request554\n\ndef F (n : ℕ) (c : ℝ) : ℝ :=\n  (Real.sqrt (1 + ((n : ℝ) - 1) * c) +\n    ((n : ℝ) - 1) * Real.sqrt (1 - c)) ^ 2 / (n : ℝ) ^ 2\n\ndef uniformSuccess {d n : ℕ} (v : Fin n → Fin d → ℂ)\n    (M : Fin n → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (1 / (n : ℝ)) * ∑ i, probability (v i) (M i)\n\nend Request554\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    (∀ (d : ℕ) (v : Fin n → Fin d → ℂ) (c : ℝ),\n      -(1 / ((n : ℝ) - 1)) ≤ c → c ≤ 1 →\n      (∀ i, Request554.gram v i i = 1) →\n      (∀ i j, Request554.gram v i j = if i = j then 1 else (c : ℂ)) →\n      sSup (Request554.successValues v (fun _ => 1 / (n : ℝ))) = Request554.F n c ∧\n      ∃ M : Fin n → Matrix (Fin d) (Fin d) ℂ,\n        Request554.povm M ∧ Request554.uniformSuccess v M = Request554.F n c) ∧\n    (∀ a b : ℝ, 0 ≤ a → a ≤ b → b ≤ 1 → Request554.F n b ≤ Request554.F n a)\n",
+    "review": {
+      "source_statement": "All of canonical #554: every n≥3, all real c in the full PSD range, exact optimum, attainment and nonincreasing behavior on [0,1].",
+      "definitions": "The normalized ensemble and POVM definitions are explicit coordinate definitions as in #552. Constant-overlap Gram entries are 1 on the diagonal and c off it, exactly (1−c)I+cJ. F is the stated real radical expression. The score is the equiprobable success 1/n times the sum of correct-label probabilities.",
+      "quantifiers": "For every n≥3, every ambient dimension d, every normalized n-vector ensemble, and every admissible real c, exact success and an attaining POVM are asserted. The second clause quantifies all 0≤a≤b≤1 without an ensemble restriction.",
+      "hypotheses": "No spanning, linear independence, d≥n, positive-definiteness, c≥0, sensor angle or angular-domain condition is added. Actual ensemble Gram equality ensures PSD; the full c-range is explicitly retained.",
+      "conclusion": "Equality of the supremum of all attainable correct-label success scores with F and existence of a POVM attaining F. A separate scalar clause states F(b)≤F(a) on [0,1].",
+      "boundary_cases": "c=1 gives identical states and success 1/n. c=0 gives orthogonal states and success 1. c=−1/(n−1) is the rank n−1 simplex endpoint and is included. Singular G is never inverted. Zero-dimensional ambient space has no normalized ensemble with n≥3, while arbitrary smaller nonzero ranks are allowed.",
+      "nonvacuity": "For every n≥3 and c in the stated range the matrix (1−c)I+cJ is PSD with diagonal one; its PSD square root columns realize an ensemble in dimension n. c=0 is realized by the standard basis and c=1 by repeated unit states, so both principal endpoints are concrete.",
+      "dependencies": "Canonical #552 supplies Gram/POVM transfer. The complete note proves the measurement construction and dual certificate through PSD Cauchy–Schwarz. The scalar derivative and continuity establish monotonicity. No external optimum assertion is substituted for the proof.",
+      "correspondence": "Full manuscript read and full 984-line DetectorSensorDickeOptimality module read. Exact success, attainment, negative c and singular endpoints remain distinct; source proof does not require G invertible. This is author-side reasoning only.",
+      "scope": "Priority after #552: it supplies the exact error computation in #553 and the global scalar optimizer in #557. The related existing module has valuable certificate machinery but requires extending its c-domain and transporting the statement to arbitrary ensembles.",
+      "reviewer": "author-side source decomposition; independent audit pending"
+    }
+  },
+  "sources": {
+    "note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging/548dd69218d6d2ce2ff80c06e5891eb4435c62d6/manuscript/note.tex",
+      "sha256": "f44bd05790f9089fc326c6f039641cb9cf314664cc69abac177a063d344172a2",
+      "revision": "548dd69218d6d2ce2ff80c06e5891eb4435c62d6",
+      "locator": "Section 2, Lemma 3 (lem:symmetric), complete square-root measurement/dual-certificate proof",
+      "read_scope": "Full standalone TeX manuscript including definitions, proofs, coverage and bibliography; no TeX input/include dependencies"
+    }
+  },
+  "clauses": [
+    {
+      "id": "exact-attained-optimum",
+      "source": "note.tex",
+      "excerpt": "\\begin{lemma}\\label{lem:symmetric}\nFor $n$ equiprobable normalized pure states with Gram matrix\n$G=(1-c)I+cJ\\succeq0$, their optimal success equals\n\\begin{equation}\\label{eq:f}\n F_n(c)=\\frac{\\bigl(\\sqrt{1+(n-1)c}+(n-1)\\sqrt{1-c}\\bigr)^2}{n^2}.\n\\end{equation}\nOn $0\\leq c\\leq1$, this function is nonincreasing.\n\\end{lemma}\n",
+      "lean_fragment": "Request554.uniformSuccess v M = Request554.F n c"
+    },
+    {
+      "id": "nonincreasing-positive-overlap",
+      "source": "note.tex",
+      "excerpt": "On $0\\leq c\\leq1$, this function is nonincreasing.",
+      "lean_fragment": "Request554.F n b ≤ Request554.F n a"
+    }
+  ],
+  "reading": {
+    "en": {
+      "statement": "For n≥3 equiprobable normalized pure states with constant real overlap c in [−1/(n−1),1], the optimal success is Fₙ(c)=(√(1+(n−1)c)+(n−1)√(1−c))²/n² and some POVM attains it. On [0,1], Fₙ is nonincreasing. Singular endpoint Gram matrices and arbitrary finite ambient dimensions are included.",
+      "motivation": "This exact measurement value evaluates the flat three-sensor counterexample and supplies the scalar optimization after the symmetry reduction. The negative-overlap and singular cases are needed for the full Gram statement.",
+      "contribution": "Construct the square-root measurement on the Gram ensemble, establish the matching positive-semidefinite dual certificate, transfer it to any equal-Gram ensemble, and prove monotonicity with continuous endpoints.",
+      "credit": "The note proof is by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). It explicitly credits Eldar–Forney for square-root measurement theory and Zhan–Gupta–Hillery for the equal-overlap formula; the sensor Gram/optimization context is credited to Skotiniotis and collaborators. No novelty claim is attached to this formalization."
+    },
+    "zh": {
+      "statement": "对 n≥3 个等先验归一化纯态，若实数公共重叠 c 属于 [−1/(n−1),1]，最优成功率就是 Fₙ(c)=(√(1+(n−1)c)+(n−1)√(1−c))²/n²，并且存在达到此值的 POVM。Fₙ 在 [0,1] 上单调不增，包含奇异端点和任意有限环境维数。",
+      "motivation": "该精确测量值用于计算三传感器平坦反例，并在对称化以后把全局优化化为标量问题。负重叠和奇异端点是完整 Gram 结论的一部分。",
+      "contribution": "需要在 Gram 系综上构造平方根测量，证明匹配的半正定对偶证书，再传回任意同 Gram 系综，并利用连续性保留单调性的端点。",
+      "credit": "论文中的证明由 Haobo Ma（Chrono AI）与 Wenlin Zhang（NUS 与 Chrono AI）给出，并明确保留 Eldar–Forney 的平方根测量理论、Zhan–Gupta–Hillery 的等重叠公式以及 Skotiniotis 等人的传感器工作署名。形式化不宣称新数学发现。"
+    }
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "comparison": {
+    "scope": "Full 984-line module read, including private square-root and Gram-certificate proofs. No global coverage search is claimed.",
+    "url": "https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Quantum/Measurement/DetectorSensorDickeOptimality.lean",
+    "sha256": "85dd4f06605508fb2f655f2ad8d2402a5724204b7bd88e414b3308b0d7d8b10c",
+    "declarations": [
+      "global_success_upper_bound: sensor-fired ensemble, Conjecture-1 angle domain, upper bound d(n,cstar)^2",
+      "constant_diagonal_gram_bound (private): general PSD H with constant diagonal gives Gram-decomposition upper bound",
+      "constant_overlap_certificate (private): assumes c∈[0,1]",
+      "d_antitone (private): exact radical square-root expression is antitone on [0,1]",
+      "sqrt_povm_exists and dicke_attainment (private): attainment uses H inverse and c<1"
+    ],
+    "exact_limit": "The general PSD constant-diagonal certificate can be reused mathematically. The retained public sensor statement is not an arbitrary-ensemble optimum. The module constant-overlap certificate assumes nonnegative c, and attainment uses inverse H, excluding the singular boundary. Full negative-overlap/singular statement and its arbitrary-dimensional POVM transport require the additional derivations specified here."
+  },
+  "remaining": [
+    "Separate source auditor must read complete immutable sources, review every definition and clause, and emit own audit; this proposal is not that audit.",
+    "Actual Lean elaboration plus closed-Prop guard in the existing pinned Linux environment; no compiler was run here.",
+    "Protected maintainer admission and source-binding review; no registry, proof, credit or environment has been changed."
+  ]
+}

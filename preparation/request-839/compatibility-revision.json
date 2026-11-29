@@ -1,0 +1,51 @@
+{
+  "request": 839,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "2126d6a9ac4cc889d88e9c58a32da5b691cc91e11d592850f6dc5679c618516b",
+    "proposal_digest": "33dfbee51a23055c98248ccb199af736a55dc6e15ffe31501ae4cfd42b02a67f",
+    "target_sha256": "7601662bf93b8fe06c154956a2c5d64abb8fadd02d518aff428b503452c4f393",
+    "audit_file_sha256": "f8a29749b181e601c740c5fb194ee5b42950f84af2abedc2e083cc9f9d96645c",
+    "reviewer_prose": "Author-side preparation: target_decompose_discrete; no independent semantic approval."
+  },
+  "revised": {
+    "proposal_file_sha256": "a9d0629455e4a19dc589a663eb22c03f4df212afdbe12dcfe44e18cc946e5a38",
+    "proposal_digest": "bc478f662ca209fff71caa7d2c3ddaab3c50484c636921c829f97ee4ae2449cd",
+    "target_sha256": "157d3e2708b0f965c1db1298cdba01d68921e24e85ee7a2ddc22dcd2d8f460a7",
+    "reviewer_component": "codex-local-source-decomposition-20261130-discrete-request-839"
+  },
+  "canonical_source_digest": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "localDarts": "Prepared.localDarts"
+    },
+    "removed_scope_commands": [
+      "namespace Prepared",
+      "variable {G : Type} [Group G]",
+      "end Prepared"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": false,
+    "explicit_helper_parameters": {
+      "localDarts": "{G : Type} [Group G]"
+    },
+    "author_review_field_relocation": {},
+    "changed_clause_fragments": [
+      {
+        "id": "connection-and-counts",
+        "before": "def localDarts (S : Set G) :=",
+        "after": "def Prepared.localDarts {G : Type} [Group G] (S : Set G) :="
+      }
+    ]
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

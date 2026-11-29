@@ -1,0 +1,214 @@
+{
+  "observed_at": "2026-11-29T19:11:24.951Z",
+  "run": {
+    "id": 46297142980,
+    "html_url": "https://github.com/mathesis-papers/contribute/actions/runs/46297142980",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "e516b11316581fe7e4593d8b4dfb9ce2bb39fe74",
+    "event": "pull_request_target",
+    "path": ".github/workflows/proof.yml",
+    "created_at": "2026-11-29T18:46:40Z",
+    "updated_at": "2026-11-29T19:01:49Z",
+    "run_attempt": 1,
+    "workflow_id": 433931581,
+    "artifacts_url": "https://api.github.com/repos/mathesis-papers/contribute/actions/runs/46297142980/artifacts"
+  },
+  "artifact": {
+    "id": 15325595076,
+    "node_id": "MDg6QXJ0aWZhY3QxNTMyNTU5NTA3Ng==",
+    "name": "contribution-15-1",
+    "size_in_bytes": 1951,
+    "url": "https://api.github.com/repos/mathesis-papers/contribute/actions/artifacts/15325595076",
+    "archive_download_url": "https://api.github.com/repos/mathesis-papers/contribute/actions/artifacts/15325595076/zip",
+    "expired": false,
+    "created_at": "2026-11-29T19:01:21Z",
+    "updated_at": "2026-11-29T19:01:21Z",
+    "expires_at": "2027-02-27T18:46:41Z",
+    "digest": "sha256:58fb79671cab799e5b1d1917d26abe720a01c13c65d6f8e36a7df832227b0e31",
+    "workflow_run": {
+      "id": 46297142980,
+      "repository_id": 1475848738,
+      "head_repository_id": 1475848738,
+      "head_branch": "prepare/source-audited-targets-20261130",
+      "head_sha": "e516b11316581fe7e4593d8b4dfb9ce2bb39fe74"
+    }
+  },
+  "preserved_files": {
+    "plan.json": {
+      "sha256": "b1eabaff8cee65503803e62b3697193ac906e6dcec3ad6cf2d63530db2254a09",
+      "bytes": 423
+    },
+    "proof-output/elaboration.json": {
+      "sha256": "266db9f3a8de0d1f70e025af9eab0ca4696e2d0ad18d5f54b174efe61aaa8c95",
+      "bytes": 2761
+    },
+    "original-artifact.zip": {
+      "sha256": "58fb79671cab799e5b1d1917d26abe720a01c13c65d6f8e36a7df832227b0e31",
+      "bytes": 1951
+    }
+  },
+  "canonical_recheck": [
+    {
+      "request": 78,
+      "state": "open",
+      "source_digest": "124742de3e14f9f6a0608c9a21f78f201d5236c74e2ca4572b4cd2d74c2e9080",
+      "updated_at": "2026-11-16T15:11:21Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/78",
+      "observed_at": "2026-11-29T19:09:34.821Z"
+    },
+    {
+      "request": 251,
+      "state": "open",
+      "source_digest": "74ba57ad89c36db1f7d0f832b5d5d5f24dd36237b289eda2cda28ce2e0131372",
+      "updated_at": "2026-11-16T09:38:37Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/251",
+      "observed_at": "2026-11-29T19:09:34.802Z"
+    },
+    {
+      "request": 274,
+      "state": "open",
+      "source_digest": "9ac25bc6f10b2e3f919a56fc061b74f84ff0d914228a1ac972bad31ed7537929",
+      "updated_at": "2026-11-19T09:44:51Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/274",
+      "observed_at": "2026-11-29T19:09:35.267Z"
+    },
+    {
+      "request": 275,
+      "state": "open",
+      "source_digest": "3a3b77c282fe065958566f74e31ce2ccaa8647954be85f3dac5a11541f00b471",
+      "updated_at": "2026-11-19T09:44:52Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/275",
+      "observed_at": "2026-11-29T19:09:35.311Z"
+    },
+    {
+      "request": 552,
+      "state": "open",
+      "source_digest": "6353b199ad813cee9e13945899cdffe81688bdec61bda1671147615ee74c392a",
+      "updated_at": "2026-11-23T21:00:16Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/552",
+      "observed_at": "2026-11-29T19:09:35.759Z"
+    },
+    {
+      "request": 554,
+      "state": "open",
+      "source_digest": "a668e4c43ccab8dd61953a6c596de29331a9bbdd9a6be23595cbfb6ddac27208",
+      "updated_at": "2026-11-23T21:00:18Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/554",
+      "observed_at": "2026-11-29T19:09:35.816Z"
+    },
+    {
+      "request": 565,
+      "state": "open",
+      "source_digest": "e3715b1c598eabd621bec353fead3f9fe32ea9140257c28b8e9f09305ecec835",
+      "updated_at": "2026-11-23T21:02:37Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/565",
+      "observed_at": "2026-11-29T19:09:36.253Z"
+    },
+    {
+      "request": 570,
+      "state": "open",
+      "source_digest": "87939e54676a9883a8cf7b391a5a6c1d2178853e462c15193504716d4e37c6a7",
+      "updated_at": "2026-11-23T21:02:41Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/570",
+      "observed_at": "2026-11-29T19:09:36.293Z"
+    },
+    {
+      "request": 581,
+      "state": "open",
+      "source_digest": "2971ae0c01d34148dcfe1379a5a449b76180f143298310004c706a4952892ff9",
+      "updated_at": "2026-11-24T05:57:20Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/581",
+      "observed_at": "2026-11-29T19:09:37.137Z"
+    },
+    {
+      "request": 590,
+      "state": "open",
+      "source_digest": "865bcc70619cbafb2eba6c6cbc81a85eb30fe1e48045f250c5701c73fbaf32b5",
+      "updated_at": "2026-11-24T06:04:59Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/590",
+      "observed_at": "2026-11-29T19:09:36.766Z"
+    },
+    {
+      "request": 622,
+      "state": "open",
+      "source_digest": "37011fa75f32cfd54f41d110a7cd3d896601107e8b3af135e075671b127213f1",
+      "updated_at": "2026-11-25T20:44:24Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/622",
+      "observed_at": "2026-11-29T19:09:37.223Z"
+    },
+    {
+      "request": 827,
+      "state": "open",
+      "source_digest": "6dd944204764cb13a7d76644d3c1b6647b77dd92356835cdd3278acc21f41f2c",
+      "updated_at": "2026-11-29T01:34:01Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/827",
+      "observed_at": "2026-11-29T19:09:37.616Z"
+    },
+    {
+      "request": 839,
+      "state": "open",
+      "source_digest": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
+      "updated_at": "2026-11-29T02:24:08Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/839",
+      "observed_at": "2026-11-29T19:09:37.702Z"
+    },
+    {
+      "request": 841,
+      "state": "open",
+      "source_digest": "97b01cec59397cd1c1cef28a4e8c96c4f71518aaef3d726dc1cae0a9c35a21a0",
+      "updated_at": "2026-11-29T02:24:55Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/841",
+      "observed_at": "2026-11-29T19:09:38.100Z"
+    },
+    {
+      "request": 843,
+      "state": "open",
+      "source_digest": "04db15178e6790d78a9b4fcd68bbbe429a324e8e4d81384b51611a32a0170c9e",
+      "updated_at": "2026-11-29T02:25:45Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/843",
+      "observed_at": "2026-11-29T19:09:38.252Z"
+    },
+    {
+      "request": 844,
+      "state": "open",
+      "source_digest": "9e61bdda16980765319ac39c2b26ba551b6171349388fe314307af2ff66a5161",
+      "updated_at": "2026-11-29T02:37:48Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/844",
+      "observed_at": "2026-11-29T19:09:38.606Z"
+    },
+    {
+      "request": 845,
+      "state": "open",
+      "source_digest": "a281d8c9be704ffc6d19acf180c3220ca8ff67f621e996b020d16013b5a0c9f7",
+      "updated_at": "2026-11-29T02:38:06Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/845",
+      "observed_at": "2026-11-29T19:09:38.721Z"
+    },
+    {
+      "request": 846,
+      "state": "open",
+      "source_digest": "2c4352868e1188613bee7579b6aa703933befeb393c39656ef8ce22165c003ad",
+      "updated_at": "2026-11-29T02:38:26Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/846",
+      "observed_at": "2026-11-29T19:09:39.086Z"
+    },
+    {
+      "request": 848,
+      "state": "open",
+      "source_digest": "9686209d9730d7919f8a0507295ec52adcc8ed1e5d1adcf15d563241d1daa422",
+      "updated_at": "2026-11-29T02:49:38Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/848",
+      "observed_at": "2026-11-29T19:09:39.178Z"
+    },
+    {
+      "request": 849,
+      "state": "open",
+      "source_digest": "c224fe8e784dedb40ae985d8011f992bad0e6f362d96ce2c0412294837578357",
+      "updated_at": "2026-11-29T02:50:02Z",
+      "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/849",
+      "observed_at": "2026-11-29T19:09:39.561Z"
+    }
+  ],
+  "scope": "Original target-elaboration evidence and read-only GitHub provenance. This is not a semantic audit, maintainer merge, proof receipt, completion or credit. The final maintenance commit still requires its own protected CI and owner review."
+}

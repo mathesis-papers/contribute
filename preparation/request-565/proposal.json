@@ -1,0 +1,128 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 565,
+  "source_digest": "e3715b1c598eabd621bec353fead3f9fe32ea9140257c28b8e9f09305ecec835",
+  "producer_operation": "codex-local-source-decomposition-20261130-discrete-request-565",
+  "target_id": "request-565",
+  "target": {
+    "request": 565,
+    "request_source_digest": "e3715b1c598eabd621bec353fead3f9fe32ea9140257c28b8e9f09305ecec835",
+    "title": "Coprime exponent schedules and logarithmic divisibility | DOI:10.5281/zenodo.24406600 | Theorem 2, Section 3",
+    "source_url": "https://github.com/mathesis-papers/hanna-a381355/blob/2a3346045b10b69a52bb55af331d6c54b3f68ec0/versions/v2/manuscript/note.tex",
+    "state": "preparing",
+    "target_digest": "5d5cc32a033fb6195cc4c20655cef16b2a36da521421ad5d29865351bd5758b2",
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Nat.GCD.Basic\nimport Mathlib.NumberTheory.PrimeCounting\n\n\ndef Prepared.integral (F : PowerSeries ℚ) : Prop :=\n  ∃ G : PowerSeries ℤ, PowerSeries.map (Int.castRingHom ℚ) G = F\n\nnoncomputable def Prepared.logarithmic (F : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.derivative F * F⁻¹\n\ndef Prepared.admissible (m : ℕ → ℕ) : Prop :=\n  ∀ n : ℕ, 2 ≤ n → 0 < m n ∧ Nat.Coprime (m n) (Nat.factorial n)\n\ndef Prepared.source (c : ℤ) (m : ℕ → ℕ) (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 F = 1 ∧ PowerSeries.coeff 1 F = (c : ℚ) ∧\n    ∀ n : ℕ, 2 ≤ n → PowerSeries.coeff n (F ^ m n) = 0\n\n\n/-- Author-side draft only; not elaborated or independently audited. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (c : ℤ) (m : ℕ → ℕ), Prepared.admissible m →\n    (∃! F : PowerSeries ℚ, Prepared.source c m F) ∧\n    ∀ F : PowerSeries ℚ, Prepared.source c m F →\n      Prepared.integral F ∧\n      (∀ j : ℕ, ∃ z : ℤ, PowerSeries.coeff j (Prepared.logarithmic F) = (z : ℚ)) ∧\n      ∀ n : ℕ, 2 ≤ n → ∃ z : ℤ,\n        PowerSeries.coeff (n - 1) (Prepared.logarithmic F) = (m n : ℚ) * (z : ℚ)\n",
+    "review": {
+      "reviewer": "codex-local-source-decomposition-20261130-discrete-request-565",
+      "source_statement": "For every integer c and positive schedule m_n for n≥2 with gcd(m_n,n!)=1, exactly one rational formal series has constant term 1, coefficient of x equal to c, and coefficient of x^n in F^(m_n) zero for every n≥2. It lifts from Z[[x]], all coefficients of F′/F are integers, and m_n divides its coefficient of x^(n−1).",
+      "definitions": "F is an ordinary formal power series over Q; integral means coefficientwise image under Z→Q. The logarithmic derivative is derivative F multiplied by its formal inverse; F(0)=1 guarantees invertibility. Values m(0),m(1) are unused.",
+      "hypotheses": "n starts at two; c may be negative or zero. m_n=1 and composite coprime exponents are allowed. All logarithmic coefficients, including degree zero c, are integral, but divisibility is requested only for n≥2. No convergence limit is involved.",
+      "conclusion": "For every integer c and positive schedule m_n for n≥2 with gcd(m_n,n!)=1, exactly one rational formal series has constant term 1, coefficient of x equal to c, and coefficient of x^n in F^(m_n) zero for every n≥2. It lifts from Z[[x]], all coefficients of F′/F are integers, and m_n divides its coefficient of x^(n−1).",
+      "correspondence": "The complete immutable source is preserved and its requested clauses map to the Lean fragments below. For every integer c the constant schedule m_n=1 is admissible and the solution is 1+cx. Prime schedules and their squares supply genuinely nonlinear examples; e.g. m_2=25 is permitted. Dropping coprimality allows c=1,m_2=2 to force −1/2.",
+      "scope": "Theorem 2 is a written result of Haobo Ma and Wenlin Zhang; Paul D. Hanna posed the original OEIS questions. Existing Mathlib and trureturing contributors retain credit; this request does not claim a new mathematical discovery.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending."
+    }
+  },
+  "sources": {
+    "hanna-note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/hanna-a381355/2a3346045b10b69a52bb55af331d6c54b3f68ec0/versions/v2/manuscript/note.tex",
+      "revision": "2a3346045b10b69a52bb55af331d6c54b3f68ec0",
+      "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+      "locator": "v2, Section 3, Theorem 2; Section 2, Lemma 1 and the complete triangular construction proof"
+    }
+  },
+  "clauses": [
+    {
+      "id": "rational-unique",
+      "source": "hanna-note.tex",
+      "excerpt": "\\begin{theorem}\\label{thm:general}\nFix $c\\in\\mathbb Z$ and a sequence of positive integers $(m_n)_{n\\ge2}$\nsuch that $\\gcd(m_n,n!)=1$ for every $n\\ge2$.\nThere is exactly one $F\\in\\mathbb Q[[x]]$ such that\n\\[\n \\coeff0F=1,\\qquad\\coeff1F=c,\\qquad\n \\coeff nF^{m_n}=0\\quad(n\\ge2).\n\\]\nIt belongs to $\\mathbb Z[[x]]$. If $a_n=\\coeff{n-1}F'/F$, then\n$a_n\\in\\mathbb Z$ and $m_n\\mid a_n$ for every $n\\ge2$.\n\\end{theorem}",
+      "lean_fragment": "(∃! F : PowerSeries ℚ, Prepared.source c m F)",
+      "author_correspondence": {
+        "domains_quantifiers": "F is an ordinary formal power series over Q; integral means coefficientwise image under Z→Q. The logarithmic derivative is derivative F multiplied by its formal inverse; F(0)=1 guarantees invertibility. Values m(0),m(1) are unused.",
+        "boundary_cases": "n starts at two; c may be negative or zero. m_n=1 and composite coprime exponents are allowed. All logarithmic coefficients, including degree zero c, are integral, but divisibility is requested only for n≥2. No convergence limit is involved.",
+        "nonvacuity": "For every integer c the constant schedule m_n=1 is admissible and the solution is 1+cx. Prime schedules and their squares supply genuinely nonlinear examples; e.g. m_2=25 is permitted. Dropping coprimality allows c=1,m_2=2 to force −1/2.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    },
+    {
+      "id": "integral-log",
+      "source": "hanna-note.tex",
+      "excerpt": "Since $F(0)=1$, its inverse belongs to $\\mathbb Z[[x]]$: if\n$F^{-1}=\\sum g_jx^j$, then $g_0=1$ and\n$g_n=-\\sum_{j=1}^nf_jg_{n-j}$. Hence $L=F'/F$ has integer coefficients.\nFix $n\\ge2$ and set $m=m_n$. Formal differentiation gives\n\\begin{equation}\\label{eq:derivative}\n (F^m)'=mLF^m.\n\\end{equation}\nThe coefficient of degree $n-1$ on the left is $n\\coeff nF^m=0$.\nAs $m$ is a nonzero integer, \\eqref{eq:derivative} implies\n\\[\n \\coeff{n-1}(LF^m)=0.\n\\]\nLemma~\\ref{lem:low} shows $F^m\\equiv1\\pmod{(m,x^{n+1})}$.\nMultiplication by the integral series $L$ therefore yields\n$\\coeff{n-1}(LF^m)\\equiv\\coeff{n-1}L=a_n\\pmod m$.\nIt follows that $m\\mid a_n$.\n\\end{proof}",
+      "lean_fragment": "Prepared.integral F ∧",
+      "author_correspondence": {
+        "domains_quantifiers": "F is an ordinary formal power series over Q; integral means coefficientwise image under Z→Q. The logarithmic derivative is derivative F multiplied by its formal inverse; F(0)=1 guarantees invertibility. Values m(0),m(1) are unused.",
+        "boundary_cases": "n starts at two; c may be negative or zero. m_n=1 and composite coprime exponents are allowed. All logarithmic coefficients, including degree zero c, are integral, but divisibility is requested only for n≥2. No convergence limit is involved.",
+        "nonvacuity": "For every integer c the constant schedule m_n=1 is admissible and the solution is 1+cx. Prime schedules and their squares supply genuinely nonlinear examples; e.g. m_2=25 is permitted. Dropping coprimality allows c=1,m_2=2 to force −1/2.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    },
+    {
+      "id": "all-log-coefficients",
+      "source": "hanna-note.tex",
+      "excerpt": "Hence $L=F'/F$ has integer coefficients.",
+      "lean_fragment": "(∀ j : ℕ, ∃ z : ℤ, PowerSeries.coeff j (Prepared.logarithmic F) = (z : ℚ))",
+      "author_correspondence": {
+        "domains_quantifiers": "F is an ordinary formal power series over Q; integral means coefficientwise image under Z→Q. The logarithmic derivative is derivative F multiplied by its formal inverse; F(0)=1 guarantees invertibility. Values m(0),m(1) are unused.",
+        "boundary_cases": "n starts at two; c may be negative or zero. m_n=1 and composite coprime exponents are allowed. All logarithmic coefficients, including degree zero c, are integral, but divisibility is requested only for n≥2. No convergence limit is involved.",
+        "nonvacuity": "For every integer c the constant schedule m_n=1 is admissible and the solution is 1+cx. Prime schedules and their squares supply genuinely nonlinear examples; e.g. m_2=25 is permitted. Dropping coprimality allows c=1,m_2=2 to force −1/2.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+  },
+  "reading": {
+    "en": {
+      "statement": "For every integer c and positive schedule m_n for n≥2 with gcd(m_n,n!)=1, exactly one rational formal series has constant term 1, coefficient of x equal to c, and coefficient of x^n in F^(m_n) zero for every n≥2. It lifts from Z[[x]], all coefficients of F′/F are integers, and m_n divides its coefficient of x^(n−1).",
+      "motivation": "This identifies precisely why Hanna’s recursive division stays integral and exposes the general lifting mechanism beyond prime exponents. Rational uniqueness is part of the theorem, rather than an assumption about a preselected integer solution.",
+      "contribution": "Extend the existing prime-schedule construction to arbitrary integer slopes and all coprime schedules; prove coefficient stability, rational uniqueness and the integral logarithmic derivative uniformly. Reuse #563 and the known prime case when possible.",
+      "credit": "Theorem 2 is a written result of Haobo Ma and Wenlin Zhang; Paul D. Hanna posed the original OEIS questions. Existing Mathlib and trureturing contributors retain credit; this request does not claim a new mathematical discovery."
+    },
+    "zh": {
+      "statement": "任取整数 c 及对 n≥2 满足 m_n>0、gcd(m_n,n!)=1 的指数序列，恰有一个有理系数形式幂级数 F 满足常数项为 1、一次项为 c，且 F 的 m_n 次幂的 n 次项为零。该级数来自整系数级数，F′/F 的所有系数为整数，并且其 n−1 次项被 m_n 整除。",
+      "motivation": "该结果准确说明 Hanna 递推中的除法为何始终整除，并将有效机制从素数指数推广到任意与阶乘互素的指数。定理还给出有理系数范围内的唯一性，而不是预先假设某个整系数解。",
+      "contribution": "贡献者需要统一证明任意整数初始斜率、互素指数序列下的系数稳定性、有理唯一性及对数导数整除性；可复用 #563 的低次系数同余及已有素数情形。",
+      "credit": "这是 Haobo Ma 与 Wenlin Zhang 的书面定理 2；原始 OEIS 问题由 Paul D. Hanna 提出。保留 Mathlib 与 trureturing 既有贡献者署名，不将形式化工作表述为新的数学发现。"
+    }
+  },
+  "priority": {
+    "tier": 1,
+    "reason": "The reusable lifting theorem removes the prime-only restriction and supplies existence, rational uniqueness, integrality and logarithmic divisibility for whole families. It depends on the future formal proof of target #563's coefficient congruence and would unblock #570 and downstream composite exponent schedules. #563 is an admitted ready fixed target whose theorem remains unproved.",
+    "entry_prerequisites": "Integer/rational formal power series; coefficient truncation and strong induction; the #563 coefficient congruence. No analytic convergence or prime-counting asymptotics.",
+    "domain": "number theory / formal power series"
+  },
+  "evidence": [
+    {
+      "path": "evidence/HannaPrimeIndexLogDivisibility.lean",
+      "sha256": "661e2b32eef772f61f40850c35caa5c01e140f384adb20b83749c2a76032f59c",
+      "revision": "de81f09d1b5868b1ef5f62c9c8cab94962481c39",
+      "read_scope": "Complete module read; no transitive dependency or global current-branch coverage audit.",
+      "limit": "Prime schedule and slope one only; arbitrary coprime composite schedule and variable shifts remain outside these declaration types."
+    },
+    {
+      "path": "evidence/PrimePowerShiftLogDerivative.lean",
+      "sha256": "bafa0c86d659dad673eb5a5440a66e8dfcbc2a37de42b0a5e5d983926333e5b2",
+      "revision": "de81f09d1b5868b1ef5f62c9c8cab94962481c39",
+      "read_scope": "Complete module read; no transitive dependency or global current-branch coverage audit.",
+      "limit": "Prime schedule and slope one only; arbitrary coprime composite schedule and variable shifts remain outside these declaration types."
+    }
+  ],
+  "remaining": [
+    "Independent whole-source clause-level semantic audit, including the canonical issue and all definitions",
+    "Actual elaboration and closed-Prop guard in pinned existing CI environment; this Lean draft has never been elaborated",
+    "Confirm complete current Mathlib/trureturing reuse before requesting a new proof; the preserved module comparison is bounded",
+    "Protected maintainer admission before ready status; no proof, receipt or credit is issued"
+  ],
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  }
+}
