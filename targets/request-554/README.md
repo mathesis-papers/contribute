@@ -1,8 +1,8 @@
 # Exact attained success for equal-overlap ensembles / 等重叠系综的精确且可达最优成功率
 
-Status: **preparing**. The separate whole-source audit supports the preserved original draft. This checker compatibility revision awaits independent review and audit rebinding, actual pinned Lean elaboration, the closed-Prop check and protected maintainer admission. No proof receipt, completion or credit is issued.
+Status: **ready** in this registry. The [independent source audit](../../preparation/request-554/audit.json) supports this exact revised proposal. [Pinned CI 46297142980](https://github.com/mathesis-papers/contribute/actions/runs/46297142980) elaborated the unchanged target and passed the closed-Prop guard; its [original evidence](../../preparation/target-elaboration-46297142980/README.md) is preserved here. Readiness takes effect through the protected maintainer merge; use the default branch for a proof PR. Target preparation grants no proof receipt, completion or credit.
 
-状态：**准备中**。独立全文来源审计支持所保留的原始草稿；本次检查器兼容修订仍待独立复核和审计重新绑定、实际固定环境 Lean 编译、closed-Prop 检查及受保护的维护者准入。当前不接收此目标的固定证明提交，也未发放证明回执、完成状态或积分。
+状态：本注册表中为**可参与证明**。独立来源审计已绑定此修订的精确提案，固定环境 CI 已实际编译未改动的命题并通过 closed-Prop 检查，原始证据已永久保留。准入经受保护的维护者合并生效；提交证明时以默认分支为准。目标准备本身不产生证明回执、完成状态或积分。
 
 ## Mathematics and value / 数学与价值
 
@@ -46,21 +46,25 @@ Recorded source proof inputs or construction reuse: #552. These are editorial re
 
 ## Participate / 参与
 
-Discuss the mathematics on the [existing shared request #554](https://github.com/the-omega-institute/trureturing-requests/issues/554). While this candidate is preparing, source and preparation corrections belong in protected target maintenance. For a currently admitted proof entry, see [request #563](../request-563/Target.lean) or [request #97](../request-97/README.md).
+Read the [exact fixed statement](Target.lean), its definitions and all quantified cases above. Follow the [contribution instructions](../../CONTRIBUTING.md) using GitHub's web editor or a fork:
 
-请在[已有共享请求 #554](https://github.com/the-omega-institute/trureturing-requests/issues/554)讨论数学；准备阶段的来源与命题修订走受保护的目标维护流程。现有可接收证明的入口是 [#563](../request-563/Target.lean) 和 [#97](../request-97/README.md)。
+1. Coordinate and claim the [existing shared request #554](https://github.com/the-omega-institute/trureturing-requests/issues/554) with `/claim`; use `/unclaim` if you stop.
+2. Fork this repository and add `proofs/request-554/Solution.lean` with `import Target` and `theorem wishpool_solution : wishpool_target_prop := by ...`. Optional helper modules go under `proofs/request-554/Modules/`. Prove the complete fixed proposition.
+3. Open a PR against `mathesis-papers/contribute:main` changing only that solution and its helpers. CI checks the proof in the pinned environment; local Lean is optional. Read the actual check output and push corrections to the same PR.
 
-After actual pinned CI and maintainer admission, follow the [fixed-target contribution instructions](../../CONTRIBUTING.md): prove this exact closed proposition in `proofs/request-554/Solution.lean`, with optional helpers under `proofs/request-554/Modules/`. Retain every quantified case, assumption and conclusion. Target, environment and accepted proof bytes keep their existing authority.
+先阅读[精确固定命题](Target.lean)、上述定义及所有量词情形，再按[贡献步骤](../../CONTRIBUTING.md)使用 GitHub 网页编辑器或 fork：
 
-实际固定环境 CI 与维护者准入完成后，按[固定目标贡献步骤](../../CONTRIBUTING.md)，在 `proofs/request-554/Solution.lean` 证明此精确闭合命题；辅助模块可放在 `proofs/request-554/Modules/`。保留全部量词、假设、结论及边界情形。
+1. 在[已有共享请求 #554](https://github.com/the-omega-institute/trureturing-requests/issues/554)协调并用 `/claim`认领；停止时用 `/unclaim`释放。
+2. Fork 本仓库，在 `proofs/request-554/Solution.lean` 中导入 `Target`，给出完整 `wishpool_solution : wishpool_target_prop` 证明；辅助模块仅放在 `proofs/request-554/Modules/`。
+3. 向 `mathesis-papers/contribute:main` 提交只修改该证明及辅助模块的 PR。无需本地安装 Lean，可由 CI 在固定环境检查；根据实际日志修正并推送到同一 PR。
 
 ## Exact inputs / 精确输入
 
 - [Target.lean](Target.lean), SHA-256 `4ebb1f72e6ecbfcf449a13fa5e3d7b05302c9fdc01c7a87fbc14952010a836f6`.
-- [Current author-side proposal](../../preparation/request-554/proposal.json) and [compatibility change record](../../preparation/request-554/compatibility-revision.json). The [original proposal](../../preparation/request-554/history/checker-compatibility-original/proposal.json), [original Target](../../preparation/request-554/history/checker-compatibility-original/Target.lean) and [original independent audit](../../preparation/request-554/history/checker-compatibility-original/audit.json) are preserved byte-for-byte; the [current audit file](../../preparation/request-554/audit.json) still covers that original proposal and is stale for this revision.
+- [Current author-side proposal](../../preparation/request-554/proposal.json) and [compatibility change record](../../preparation/request-554/compatibility-revision.json). The [original proposal](../../preparation/request-554/history/checker-compatibility-original/proposal.json), [original Target](../../preparation/request-554/history/checker-compatibility-original/Target.lean) and [original independent audit](../../preparation/request-554/history/checker-compatibility-original/audit.json) are preserved byte-for-byte; the [current audit file](../../preparation/request-554/audit.json) now binds the exact revised proposal digest and records its independent whole-source and compatibility-delta review.
 - Canonical title/body SHA-256: `a668e4c43ccab8dd61953a6c596de29331a9bbdd9a6be23595cbfb6ddac27208`. Later canonical edits require renewed source review.
 - [note.tex](../../preparation/request-554/sources/note.tex): Section 2, Lemma 3 (lem:symmetric), complete square-root measurement/dual-certificate proof. SHA-256 `f44bd05790f9089fc326c6f039641cb9cf314664cc69abac177a063d344172a2`.
 
-The original source audit establishes its recorded judgment on the original draft. It does not approve this revised proposal. Only independent source review may rebind the audit; compilation establishes elaboration only, and eventual proof acceptance still needs the independent checker receipt and original credit.
+The preparation proposal and its original history retain their recorded drafting status. The separate current audit supplies source correspondence for the exact revised proposal; the linked original CI evidence supplies elaboration of these target bytes. Protected owner admission remains the authority for readiness, and eventual proof acceptance still needs the independent checker receipt and original credit.
 
-原始来源审计仅建立对原始草稿的对应判断，不批准本次修订。审计只能在独立来源复核后重新绑定；编译只证明可编译，后续证明接收仍须独立检查器回执并保留原有署名。
+准备提案及其原始历史保留当时的草稿状态记录。当前独立审计给出此修订提案的来源对应判断，所链接的原始 CI 证据证明这些命题字节已经实际编译。可参与状态仍由受保护的维护者准入决定；后续证明接收仍须独立检查器回执并保留原有署名。
