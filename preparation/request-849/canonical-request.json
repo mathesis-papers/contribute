@@ -1,0 +1,9 @@
+{
+  "number": 849,
+  "title": "[Formalization] Under the hypotheses and definitions of Proposition 3, if |E_a(b)|≤ε for every a≠0 and every b, then (d−1)⁻¹Σ_(k≠0)|A_k−Cv_k²|²… | No DOI | §1, equations (4)–(5) and (8), give the ansatz and target identity; the bound is Proposition 3 of th",
+  "body": "## Exact mathematical statement\n\nUnder the hypotheses and definitions of Proposition 3, if |E_a(b)|≤ε for every a≠0 and every b, then (d−1)⁻¹Σ_(k≠0)|A_k−Cv_k²|²≤(1+2C)ε.\n\n## Source and exact location\n\n- No DOI\n- arXiv: https://arxiv.org/abs/2512.13201v1\n- Public source: https://arxiv.org/abs/2512.13201v1\n- Source location: §1, equations (4)–(5) and (8), give the ansatz and target identity; the bound is Proposition 3 of the note\n- Note location: Proposition 3, equation (7)\n\n## Why formalize it\n\nGives a quantitative bound for approximate overlap intensities, outside the scope of the exact SIC theorem.\n\n<!-- outreach-formalization:b91dd6be0bf08b56b199cd6a91fe687ee8ad1dea9e1b0ae6a4c811cde2875c4d -->",
+  "state": "open",
+  "updated_at": "2026-11-29T02:50:02Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/849",
+  "source_digest": "c224fe8e784dedb40ae985d8011f992bad0e6f362d96ce2c0412294837578357"
+}

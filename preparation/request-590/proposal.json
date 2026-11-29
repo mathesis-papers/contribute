@@ -1,0 +1,150 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 590,
+  "source_digest": "865bcc70619cbafb2eba6c6cbc81a85eb30fe1e48045f250c5701c73fbaf32b5",
+  "producer_operation": "codex-local-source-decomposition-20261130-discrete-request-590",
+  "target_id": "request-590",
+  "target": {
+    "request": 590,
+    "request_source_digest": "865bcc70619cbafb2eba6c6cbc81a85eb30fe1e48045f250c5701c73fbaf32b5",
+    "title": "Signed logarithmic coefficients and sharp prime quotients | DOI:10.5281/zenodo.24406609 | Corollary 8",
+    "source_url": "https://github.com/mathesis-papers/tebni355257-logcoef/blob/19754beee5b1ff154dd23c8f9720e3c080962462/versions/v2/manuscript/note.tex",
+    "state": "preparing",
+    "target_digest": "d491afb2f0cf6edbb9a454bf42de1298680d1385540bf74fc4e83aa4139f5504",
+    "lean": "import Mathlib.RingTheory.PowerSeries.Log\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Nat.Choose.Basic\n\nopen scoped BigOperators\n\n\n/-- Coefficient of (1-X)^(-n), for signed integer n. -/\ndef Prepared.rowCoefficient (n : ℤ) (t : ℕ) : ℤ :=\n  if 0 ≤ n then (Nat.choose (n.toNat + t - 1) t : ℤ)\n  else (-1 : ℤ)^t * (Nat.choose (-n).toNat t : ℤ)\n\n/-- An integer model; the zeroth summand is zero, including k=0. -/\ndef Prepared.C (b n : ℤ) (k : ℕ) : ℤ :=\n  ∑ j ∈ Finset.range (k + 1),\n    ((Nat.factorial k / j : ℕ) : ℤ) * (b^j - 1) * Prepared.rowCoefficient n (k - j)\n\nnoncomputable def Prepared.row (n : ℤ) : PowerSeries ℚ :=\n  if 0 ≤ n then ((1 - PowerSeries.X : PowerSeries ℚ)^n.toNat)⁻¹\n  else (1 - PowerSeries.X : PowerSeries ℚ)^(-n).toNat\n\nnoncomputable def Prepared.writtenCoefficient (b n : ℤ) (k : ℕ) : ℚ :=\n  (Nat.factorial k : ℚ) * PowerSeries.coeff k\n    (Prepared.row n * PowerSeries.logOf\n      ((1 - PowerSeries.X : PowerSeries ℚ) *\n        (1 - PowerSeries.C (b : ℚ) * PowerSeries.X)⁻¹))\n\n\n/-- Author-side draft only; all signed parameters and sharp quotient clauses. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (b n : ℤ) (k : ℕ), Prepared.writtenCoefficient b n k = (Prepared.C b n k : ℚ)) ∧\n  (∀ b n : ℤ, Prepared.C b n 0 = 0) ∧\n  (∀ (b n : ℤ) (k : ℕ), 1 ≤ k →\n    Int.ModEq (k : ℤ) (Prepared.C b n k)\n      ((Nat.factorial (k - 1) : ℤ) * (b^k - 1))) ∧\n  (∀ (b n : ℤ) (k : ℕ), 1 < k → ¬ Nat.Prime k → k ≠ 4 →\n    (k : ℤ) ∣ Prepared.C b n k) ∧\n  (∀ b n : ℤ, (4 : ℤ) ∣ Prepared.C b n 4 ↔ Odd b) ∧\n  (∀ (b n : ℤ) (p : ℕ), Nat.Prime p →\n    Int.ModEq (p : ℤ) (Prepared.C b n p) (1 - b) ∧\n    ((p : ℤ) ∣ Prepared.C b n p ↔ (p : ℤ) ∣ b - 1) ∧\n    (((p : ℤ) - 1) ∣ Prepared.C b n p ↔ p = 2 ∨ 7 ≤ p ∨ Odd b ∨ Even n) ∧\n    ∀ q : ℤ, Prepared.C b n p = ((p : ℤ) - 1) * q →\n      Int.ModEq (p : ℤ) q (b - 1)) ∧\n  (∀ a : ℕ, Int.ModEq 4 (Prepared.C 2 (a : ℤ) 4) 2) ∧\n  (∀ a p : ℕ, Odd a → Nat.Prime p →\n    (((p : ℤ) - 1) ∣ Prepared.C 2 (a : ℤ) p ↔ p = 2 ∨ 7 ≤ p))\n",
+    "review": {
+      "reviewer": "codex-local-source-decomposition-20261130-discrete-request-590",
+      "source_statement": "For signed integers b,n, the factorial-scaled coefficients C_b(n,k) of (1−X)^(−n) log((1−X)/(1−bX)) are integers. For k≥1 their residue modulo k is (k−1)!(b^k−1), and for prime p their residue is 1−b. Every composite k≠4 divides C; p divides C_b(n,p) exactly when p divides b−1, while 4 divides C_b(n,4) exactly when b is odd. The quotient by p−1 is integral precisely when p=2, p≥7, b odd or n even, and every integral quotient has residue b−1 modulo p. The b=2 natural-row column-four and odd-row consequences are included.",
+      "definitions": "C is an explicit finite integer coefficient sum with j=0 contributing zero; rowCoefficient implements [X^t](1−X)^(−n) for all signed n. writtenCoefficient is the original formal logarithmic expression. Their all-k equality is an explicit target conjunct, so defining an integer model does not assume the claimed integrality. Quotient integrality is divisibility by p−1 and a quotient witness q has its residue separately specified.",
+      "hypotheses": "Both b and n may be negative or zero; k=0 has value zero, k=1 uses modulus one, p=2 gives divisor p−1=1. Prime p=3,5 require even n only when b is even; primes at least seven and odd b work for every signed n. Column four is explicit. b=1 makes every coefficient zero and satisfies the stated iff conditions. Natural-row b=2 residual clauses are included explicitly.",
+      "conclusion": "For signed integers b,n, the factorial-scaled coefficients C_b(n,k) of (1−X)^(−n) log((1−X)/(1−bX)) are integers. For k≥1 their residue modulo k is (k−1)!(b^k−1), and for prime p their residue is 1−b. Every composite k≠4 divides C; p divides C_b(n,p) exactly when p divides b−1, while 4 divides C_b(n,4) exactly when b is odd. The quotient by p−1 is integral precisely when p=2, p≥7, b odd or n even, and every integral quotient has residue b−1 modulo p. The b=2 natural-row column-four and odd-row consequences are included.",
+      "correspondence": "b=2,n=1 gives C(3)=29 and C(5)=1774, so quotient integrality fails at p=3,5; at p=7 it is 218868=6·36478. Negative n=−1 gives a polynomial factor (1−X). b=1 gives zero coefficients and confirms the prime-divisibility equivalence without excluding a degenerate but valid parameter.",
+      "scope": "The signed extension and written proof are Corollary 8 of Haobo Ma and Wenlin Zhang’s note. Peter Luschny and Mélika Tebni authored the OEIS source; Benyattou–Mihoubi and Fried are credited antecedents for the prime-residue slice. Existing natural-row Lean authors retain their credit; this task does not reassign earlier results.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending."
+    }
+  },
+  "sources": {
+    "tebni-note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/tebni355257-logcoef/19754beee5b1ff154dd23c8f9720e3c080962462/versions/v2/manuscript/note.tex",
+      "revision": "19754beee5b1ff154dd23c8f9720e3c080962462",
+      "sha256": "b70dd62696c2ed312c04f28c3f09478ff306851e85d686f547122e82d1465100",
+      "locator": "v2, Section 5, Corollary 8 and full proof; Section 2 coefficient sum, Section 3 quotient proof, and Theorem 1 residual arithmetic"
+    }
+  },
+  "clauses": [
+    {
+      "id": "signed-coefficient-model",
+      "source": "tebni-note.tex",
+      "excerpt": "\\begin{corollary}\\label{cor:extension}\nFor integers $b,n$, let\n$C_b(n,k)=k![x^k](1-x)^{-n}\\log((1-x)/(1-bx))$.\nThese are integers,",
+      "lean_fragment": "(∀ (b n : ℤ) (k : ℕ), Prepared.writtenCoefficient b n k = (Prepared.C b n k : ℚ))",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "C is an explicit finite integer coefficient sum with j=0 contributing zero; rowCoefficient implements [X^t](1−X)^(−n) for all signed n. writtenCoefficient is the original formal logarithmic expression. Their all-k equality is an explicit target conjunct, so defining an integer model does not assume the claimed integrality. Quotient integrality is divisibility by p−1 and a quotient witness q has its residue separately specified.",
+        "boundary_cases": "Both b and n may be negative or zero; k=0 has value zero, k=1 uses modulus one, p=2 gives divisor p−1=1. Prime p=3,5 require even n only when b is even; primes at least seven and odd b work for every signed n. Column four is explicit. b=1 makes every coefficient zero and satisfies the stated iff conditions. Natural-row b=2 residual clauses are included explicitly.",
+        "nonvacuity": "b=2,n=1 gives C(3)=29 and C(5)=1774, so quotient integrality fails at p=3,5; at p=7 it is 218868=6·36478. Negative n=−1 gives a polynomial factor (1−X). b=1 gives zero coefficients and confirms the prime-divisibility equivalence without excluding a degenerate but valid parameter.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    },
+    {
+      "id": "coefficient-bridge-proof",
+      "source": "tebni-note.tex",
+      "excerpt": "For negative $n$, $B_n(t)=(-1)^t\\binom{-n}{t}$, so the\ncoefficients remain integers and $B_n(1)=n$ for all integer $n$.\nReplace $2^j-1$ by $b^j-1$ in~\\eqref{eq:sum}",
+      "lean_fragment": "def Prepared.rowCoefficient (n : ℤ) (t : ℕ) : ℤ :=",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "C is an explicit finite integer coefficient sum with j=0 contributing zero; rowCoefficient implements [X^t](1−X)^(−n) for all signed n. writtenCoefficient is the original formal logarithmic expression. Their all-k equality is an explicit target conjunct, so defining an integer model does not assume the claimed integrality. Quotient integrality is divisibility by p−1 and a quotient witness q has its residue separately specified.",
+        "boundary_cases": "Both b and n may be negative or zero; k=0 has value zero, k=1 uses modulus one, p=2 gives divisor p−1=1. Prime p=3,5 require even n only when b is even; primes at least seven and odd b work for every signed n. Column four is explicit. b=1 makes every coefficient zero and satisfies the stated iff conditions. Natural-row b=2 residual clauses are included explicitly.",
+        "nonvacuity": "b=2,n=1 gives C(3)=29 and C(5)=1774, so quotient integrality fails at p=3,5; at p=7 it is 218868=6·36478. Negative n=−1 gives a polynomial factor (1−X). b=1 gives zero coefficients and confirms the prime-divisibility equivalence without excluding a degenerate but valid parameter.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    },
+    {
+      "id": "general-modular-formula",
+      "source": "tebni-note.tex",
+      "excerpt": "C_b(n,k)\\equiv(k-1)!(b^k-1)\\pmod k,\\qquad\n C_b(n,p)\\equiv1-b\\pmod p.\n\\]\nEvery composite $k\\ne4$ divides $C_b(n,k)$; a prime $p$ divides\n$C_b(n,p)$ exactly when $p\\mid b-1$; and $4\\mid C_b(n,4)$\nexactly when $b$ is odd.\nThe quotient $C_b(n,p)/(p-1)$ is integral for every $n$ if\n$p=2$, $p\\geq7$ or $b$ is odd. For even $b$ and $p=3,5$ it is\nintegral exactly when $n$ is even. Each integral quotient has\nresidue $b-1$ modulo $p$.\n\\end{corollary}",
+      "lean_fragment": "Int.ModEq (k : ℤ) (Prepared.C b n k)",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "C is an explicit finite integer coefficient sum with j=0 contributing zero; rowCoefficient implements [X^t](1−X)^(−n) for all signed n. writtenCoefficient is the original formal logarithmic expression. Their all-k equality is an explicit target conjunct, so defining an integer model does not assume the claimed integrality. Quotient integrality is divisibility by p−1 and a quotient witness q has its residue separately specified.",
+        "boundary_cases": "Both b and n may be negative or zero; k=0 has value zero, k=1 uses modulus one, p=2 gives divisor p−1=1. Prime p=3,5 require even n only when b is even; primes at least seven and odd b work for every signed n. Column four is explicit. b=1 makes every coefficient zero and satisfies the stated iff conditions. Natural-row b=2 residual clauses are included explicitly.",
+        "nonvacuity": "b=2,n=1 gives C(3)=29 and C(5)=1774, so quotient integrality fails at p=3,5; at p=7 it is 218868=6·36478. Negative n=−1 gives a polynomial factor (1−X). b=1 gives zero coefficients and confirms the prime-divisibility equivalence without excluding a degenerate but valid parameter.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    },
+    {
+      "id": "prime-and-quotient-classification",
+      "source": "tebni-note.tex",
+      "excerpt": "Every composite $k\\ne4$ divides $C_b(n,k)$; a prime $p$ divides\n$C_b(n,p)$ exactly when $p\\mid b-1$; and $4\\mid C_b(n,4)$\nexactly when $b$ is odd.\nThe quotient $C_b(n,p)/(p-1)$ is integral for every $n$ if\n$p=2$, $p\\geq7$ or $b$ is odd. For even $b$ and $p=3,5$ it is\nintegral exactly when $n$ is even. Each integral quotient has\nresidue $b-1$ modulo $p$.\n\\end{corollary}",
+      "lean_fragment": "(((p : ℤ) - 1) ∣ Prepared.C b n p ↔ p = 2 ∨ 7 ≤ p ∨ Odd b ∨ Even n)",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "C is an explicit finite integer coefficient sum with j=0 contributing zero; rowCoefficient implements [X^t](1−X)^(−n) for all signed n. writtenCoefficient is the original formal logarithmic expression. Their all-k equality is an explicit target conjunct, so defining an integer model does not assume the claimed integrality. Quotient integrality is divisibility by p−1 and a quotient witness q has its residue separately specified.",
+        "boundary_cases": "Both b and n may be negative or zero; k=0 has value zero, k=1 uses modulus one, p=2 gives divisor p−1=1. Prime p=3,5 require even n only when b is even; primes at least seven and odd b work for every signed n. Column four is explicit. b=1 makes every coefficient zero and satisfies the stated iff conditions. Natural-row b=2 residual clauses are included explicitly.",
+        "nonvacuity": "b=2,n=1 gives C(3)=29 and C(5)=1774, so quotient integrality fails at p=3,5; at p=7 it is 218868=6·36478. Negative n=−1 gives a polynomial factor (1−X). b=1 gives zero coefficients and confirms the prime-divisibility equivalence without excluding a degenerate but valid parameter.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    },
+    {
+      "id": "b-two-residual",
+      "source": "tebni-note.tex",
+      "excerpt": "At the excluded index, $A(n,4)\\equiv2\\pmod4$.\n\\item If $p=2$ or $p\\geq7$ is prime, then $A(n,p)/(p-1)$ is an\ninteger congruent to $1$ modulo $p$ for every $n$.\nFor $p\\in\\{3,5\\}$, it is an integer if and only if $n$ is even;\nwhenever it is an integer, its residue modulo $p$ is~$1$.\n\\end{enumerate}\n\\end{theorem}",
+      "lean_fragment": "(∀ a : ℕ, Int.ModEq 4 (Prepared.C 2 (a : ℤ) 4) 2)",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "C is an explicit finite integer coefficient sum with j=0 contributing zero; rowCoefficient implements [X^t](1−X)^(−n) for all signed n. writtenCoefficient is the original formal logarithmic expression. Their all-k equality is an explicit target conjunct, so defining an integer model does not assume the claimed integrality. Quotient integrality is divisibility by p−1 and a quotient witness q has its residue separately specified.",
+        "boundary_cases": "Both b and n may be negative or zero; k=0 has value zero, k=1 uses modulus one, p=2 gives divisor p−1=1. Prime p=3,5 require even n only when b is even; primes at least seven and odd b work for every signed n. Column four is explicit. b=1 makes every coefficient zero and satisfies the stated iff conditions. Natural-row b=2 residual clauses are included explicitly.",
+        "nonvacuity": "b=2,n=1 gives C(3)=29 and C(5)=1774, so quotient integrality fails at p=3,5; at p=7 it is 218868=6·36478. Negative n=−1 gives a polynomial factor (1−X). b=1 gives zero coefficients and confirms the prime-divisibility equivalence without excluding a degenerate but valid parameter.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+  },
+  "reading": {
+    "en": {
+      "statement": "For signed integers b,n, the factorial-scaled coefficients C_b(n,k) of (1−X)^(−n) log((1−X)/(1−bX)) are integers. For k≥1 their residue modulo k is (k−1)!(b^k−1), and for prime p their residue is 1−b. Every composite k≠4 divides C; p divides C_b(n,p) exactly when p divides b−1, while 4 divides C_b(n,4) exactly when b is odd. The quotient by p−1 is integral precisely when p=2, p≥7, b odd or n even, and every integral quotient has residue b−1 modulo p. The b=2 natural-row column-four and odd-row consequences are included.",
+      "motivation": "The existing natural-row b=2 tests leave negative rows, other bases and the exact exceptional parity cases uncovered. A signed coefficient model ties all arithmetic assertions to the actual formal logarithm and exposes where the quotient integrality really fails.",
+      "contribution": "Prove the bridge from the original series to the finite integer model, then the full modular formula and sharp divisor/quotient classifications. Reuse natural b=2 residue and even-row quotient results where applicable; do not omit the logarithmic model or the exceptional small primes.",
+      "credit": "The signed extension and written proof are Corollary 8 of Haobo Ma and Wenlin Zhang’s note. Peter Luschny and Mélika Tebni authored the OEIS source; Benyattou–Mihoubi and Fried are credited antecedents for the prime-residue slice. Existing natural-row Lean authors retain their credit; this task does not reassign earlier results."
+    },
+    "zh": {
+      "statement": "对整数 b、n，(1−X)^(−n)log((1−X)/(1−bX)) 的阶乘缩放系数 C_b(n,k) 均为整数。对 k≥1，其模 k 余数为 (k−1)!(b^k−1)；在素数列 p 上余数为 1−b。每个非 4 合数 k 都整除对应系数；p 整除 C_b(n,p) 当且仅当 p 整除 b−1；4 整除第四列当且仅当 b 为奇数。除以 p−1 的商为整数当且仅当 p=2、p≥7、b 为奇数或 n 为偶数，且所有整数商模 p 的余数为 b−1。目标还显式包含 b=2 自然数行的第四列与奇数行后果。",
+      "motivation": "已有 b=2 自然数行的检验没有覆盖负行、其他底数及精确的异常奇偶情形。带符号系数模型将所有算术断言联系到真正的形式对数，并准确说明商整性何时失败。",
+      "contribution": "先证明原始级数与有限整数和的对应，再证明完整同余公式和尖锐的整除、商整性分类。已有自然数行 b=2 的余数和偶数行商结果可复用，但不能略去形式对数模型或小素数例外。",
+      "credit": "带符号推广及书面证明是 Haobo Ma 与 Wenlin Zhang 的推论 8。OEIS 原条目由 Peter Luschny、Mélika Tebni 创作，素数余数切片的先行结果归于 Benyattou–Mihoubi 与 Fried；保留已有 Lean 作者署名，不重新分配既有成果。"
+    }
+  },
+  "priority": {
+    "tier": 2,
+    "reason": "Combines the genuinely missing signed-parameter model, exceptional column four and exact odd-row quotient cases in one target, reusing the available natural-row b=2 results. It prevents proving only an easy prime residue while omitting the requested classification.",
+    "entry_prerequisites": "Formal logarithms over Q, signed binomial coefficients, factorial divisibility, Wilson/Fermat congruences and integer parity. Existing b=2 natural-row lemmas are bounded reusable evidence, not a proof of the signed target.",
+    "domain": "number theory / signed generating-function coefficients"
+  },
+  "evidence": [
+    {
+      "path": "evidence/TebniA355257Divisibility.lean",
+      "sha256": "95b673f6537c1d4e3b499d5294fb887f27d909bf26feb9dee34a2da1aa656215",
+      "read_scope": "Complete named module at its immutable book/source pin; no local Lean execution.",
+      "limit": "Complete divisibility and quotient modules read at the book pin. A_eq_Z, prime_residue and result use natural rows and b=2; even_pred_divides and quotient.result require even natural rows. They do not express signed rows/bases, the general formula, k=4, or the sharp odd-row classification. No global current-library noncoverage certificate is claimed."
+    },
+    {
+      "path": "evidence/TebniA355257Quotient.lean",
+      "sha256": "952ee9724cf4ce0073668a3554766d3f843e85fc9cf7ed0991ea73ea48bc786b",
+      "read_scope": "Complete named module at its immutable book/source pin; no local Lean execution.",
+      "limit": "Complete divisibility and quotient modules read at the book pin. A_eq_Z, prime_residue and result use natural rows and b=2; even_pred_divides and quotient.result require even natural rows. They do not express signed rows/bases, the general formula, k=4, or the sharp odd-row classification. No global current-library noncoverage certificate is claimed."
+    }
+  ],
+  "remaining": [
+    "Independent whole-source semantic/completeness audit, including all equivalent encodings and canonical clauses",
+    "Actual pinned CI elaboration and closed-Prop guard; this draft has never been compiled",
+    "Extend bounded reuse inspection before asserting current-library global noncoverage",
+    "Protected maintainer admission; no ready label, proof receipt or contribution credit is issued"
+  ],
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  }
+}

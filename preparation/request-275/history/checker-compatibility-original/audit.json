@@ -1,0 +1,78 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 275,
+  "source_digest": "3a3b77c282fe065958566f74e31ce2ccaa8647954be85f3dac5a11541f00b471",
+  "reviewer_operation": "agent:/root/target_source_audit_theory2",
+  "proposal_digest": "1f09c60fe949163f0b1dcc49e86f6366465424f6fa87cc4a178c74f10a9cfed6",
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently downloaded/hash-checked and read the complete 364-line manuscript, including definitions (lines 50–59), the full projection theorem and proof (99–199), and the entire positive-contraction corollary and spectral-threshold proof (209–222). Canonical #275 requests the bound for every positive length, positive finite dimension and density matrix with arbitrary Hermitian effects, and both attainable endpoints over all finite-dimensional instances at each length. The target has exactly those three mathematical clauses and uses the same n=r+1 indexing and scalar recurrence. Its separate imaginary-trace equality makes the source real-valued expectation explicit. The spectral-threshold decomposition, zero-operator treatment and multilinearity are proof dependencies explained in the audit; the canonical target does not demand an additional independent theorem about every possible decomposition. Neither scalar asymptotics from #274 nor Gaussian/commuting corollaries are substituted for the two requested extrema.",
+  "clauses": [
+    {
+      "clause": "positive-contraction-interval",
+      "verdict": "matches",
+      "quantifiers": "Every natural r and d>0, every complex d×d density matrix and every family indexed by Fin(r+1) are universally quantified. This is all positive measurement lengths n=r+1 with arbitrary mixed states and arbitrary effects, as requested.",
+      "definitions": "effect A is psd A ∧ psd(I−A). The psd definition includes A†=A and nonnegative quadratic forms, so the predicate is exactly Hermitian 0≤A≤I. density is PSD plus trace one. nested r uses right-nested (AX+XA)/2 with r=0 equal to the sole effect; c r is manuscript c_(r+1).",
+      "hypotheses": "No projection, rank, commuting-family, pure-state, fixed-dimension or spectrum-only-{0,1} restriction is imposed. Positive dimension and unit trace match the physical setup at manuscript lines 50–59.",
+      "conclusion": "For every effect family the imaginary trace is zero and the real mean lies in [−c r,1]. This matches the same exact interval asserted at lines 209–211, with realness justified by Hermitian recursion and trace cyclicity.",
+      "boundary_cases": "The length-one case is [0,1]; the zero effect is permitted and yields zero. Eigenvalues exactly 0 and exactly 1 are included. A repeated eigenvalue is harmless because the threshold decomposition uses distinct positive eigenvalues. Empty positive spectrum is the zero operator, treated separately in source line 219.",
+      "nonvacuity": "For all d>0 the density I/d and all effects I satisfy the hypotheses, giving mean 1. Any zero factor gives mean 0. Nonprojective effects such as Aᵢ=I/2 are also admitted, so this genuinely enlarges the quantified family.",
+      "dependencies": "The full projection theorem supplies −cₙ≤μ≤1. Spectral decomposition writes A=Σ(λᵢ−λᵢ₋₁)1_[λᵢ,1](A)+(1−λₖ)0, whose weights are nonnegative and sum to one; for A=0 take weight one at zero. Multilinearity in all ordered factors makes the effect mean a finite convex combination of projection means for the same ρ. This proof retains order and works for mixed states.",
+      "scope_and_credit": "This is the written positive-contraction corollary of Ma (Chrono AI) and Zhang (NUS and Chrono AI), using the note’s projection theorem and finite spectral decomposition. The underlying recursion/rate are credited to Sun–Luo–Ye, the Jordan estimate to Strang, and the pointer question to Abbott and collaborators. Existing Lean witness authorship is preserved."
+    },
+    {
+      "clause": "lower-endpoint-attained",
+      "verdict": "matches",
+      "quantifiers": "For every r≥0 the target existentially selects some finite d>0, density ρ and r+1 effects. The source requests attainment over all such dimensions/families/states at each length, not at every fixed dimension or for every fixed state.",
+      "definitions": "The same effect predicate, nested mean and shifted c r as in the universal bound occur in the witness clause. The equality is to −c r, so the witnessing value is the actual finite-length lower endpoint.",
+      "hypotheses": "The witnesses must satisfy density ρ and effect(Aᵢ) individually; positivity and normalization are not left as informal prose. Projections are allowed effects because 0≤P≤I for every orthogonal projection.",
+      "conclusion": "The second conjunct explicitly asserts mean=−c r for each r. Together with the first conjunct it proves exactness of the lower bound; the endpoint is not replaced by an approximating sequence or merely by the old −1/6 counterexample.",
+      "boundary_cases": "At length one take d=1, ρ=[1], A₁=0, attaining −c₁=0. At longer lengths the real codimension-one source projections are valid effects even though they lie on the spectral boundary. No division by c r is required.",
+      "nonvacuity": "The manuscript constructs dimension n=r+1 unit real vectors qᵢ,v with Pᵢ=I−qᵢqᵢᵀ and ρ=vvᵀ giving −cₙ, lines 150–189. Such Pᵢ are positive contractions, so the effect witnesses exist at every length.",
+      "dependencies": "Use the projection attainment construction (maintained eigenvector −cᵣ plus unused identity coordinates), prove each real orthogonal projection and its complement PSD, and reuse its exact mean. This requires the actual projection endpoint result, as in request #274, in addition to the bound-transfer argument.",
+      "scope_and_credit": "This is the written positive-contraction corollary of Ma (Chrono AI) and Zhang (NUS and Chrono AI), using the note’s projection theorem and finite spectral decomposition. The underlying recursion/rate are credited to Sun–Luo–Ye, the Jordan estimate to Strang, and the pointer question to Abbott and collaborators. Existing Lean witness authorship is preserved."
+    },
+    {
+      "clause": "upper-endpoint-attained",
+      "verdict": "matches",
+      "quantifiers": "For every r≥0 there exist a finite positive dimension, density matrix and r+1 effects with upper endpoint mean. Existential d matches the unrestricted-dimension statement in canonical #275.",
+      "definitions": "The upper witness uses the same density/effect/nested-mean definitions. Taking every effect to be I is permitted by 0≤I≤I and leaves every nested product equal to I.",
+      "hypotheses": "The clause requires a positive-dimensional unit-trace PSD state and all effects valid. The identity choice obeys these hypotheses, with I−I=0 PSD.",
+      "conclusion": "The third conjunct asserts mean=1 at every length. This retains the second extremum explicitly, so the proposal is stronger than a one-sided positive-contraction inequality.",
+      "boundary_cases": "For d=1 and any length, ρ=[1] and Aᵢ=[1] attain 1, including r=0. Zero complement and eigenvalue-one boundary effects are allowed without an invertibility restriction.",
+      "nonvacuity": "A concrete witness is always dimension 1 with ρ=I and all Aᵢ=I. Its trace is one, positivity is immediate and the scalar mean is exactly one.",
+      "dependencies": "This follows directly by induction on nested and trace normalization, or by reusing the identity-projection witness in Theorem 1, lines 148 and 118. It is independent of any spectral-threshold existence or asymptotic argument.",
+      "scope_and_credit": "This is the written positive-contraction corollary of Ma (Chrono AI) and Zhang (NUS and Chrono AI), using the note’s projection theorem and finite spectral decomposition. The underlying recursion/rate are credited to Sun–Luo–Ye, the Jordan estimate to Strang, and the pointer question to Abbott and collaborators. Existing Lean witness authorship is preserved."
+    }
+  ],
+  "evidence_identity": {
+    "canonical_live_digest_matches": true,
+    "target_file_matches_embedded_lean": true,
+    "target_digest": "4a9e5fd92606e10e6b862bb3b7d1017ddaef23b0215aadbd1f42b6243b0df5ef",
+    "complete_source_sha256": "be88abca77659a879bca77ea54205614f48708a4c754b7811c9a092fa5045c31",
+    "source_bytes": "note.tex",
+    "opened_evidence_manifest": "evidence.json"
+  },
+  "existing_lean_review": {
+    "classification": "bridge-needed",
+    "pin": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+    "scope": "Independently fetched and read the complete SequentialWeakPointerRefutation module (comparison.lean).",
+    "evidence": "Its nestedAnti and pointerMean correctly supply the normalization convention: r+1 factors with prefactor 2^(-r). Its result : ¬claim supplies a three-projection pure-state −1/6 witness; it does not quantify arbitrary effects or establish the sharp recurrence and both extrema at every length.",
+    "reusable": "Transfer the existing coordinate convention if useful, and supply the projection theorem/attainment plus the finite spectral-threshold multilinearity bridge. A written corollary being known is expected and is not an exact existing Lean declaration of this closed target.",
+    "limit": "No absence assertion for uninspected modules or Mathlib; the comparison claim is limited to the complete named module."
+  },
+  "reading_review": {
+    "en": "Supported: explicitly includes all positive lengths, density states, arbitrary Hermitian effects and both exact attained endpoints. The motivation about intermediate eigenvalues and the decomposition/multilinearity proof contribution match the complete source.",
+    "zh": "支持：中文逐项保留任意正长度、有限维混态、任意 Hermitian 正收缩与上下端点均达到；“包含零投影的谱阈值凸分解”和多线性准确描述证明，署名与英文及原文一致。"
+  },
+  "priority_and_prerequisites": "Implement after the projection bound and endpoint witnesses of #274. Reuse finite-dimensional spectral decomposition, threshold projections and finite convex combinations. The exact scalar asymptotic, Gaussian pointer integral and fixed counterexample are not prerequisites for #275.",
+  "validation_status": {
+    "actual_lean_elaboration": "unperformed",
+    "kernel_proof_verification": "unperformed",
+    "admission": "not admitted",
+    "required_next_gates": [
+      "Elaborate the exact Target.lean and run the closed-Prop guard in the pinned Linux Lean v4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 profile.",
+      "Require pinned CI and protected maintainer semantic review/admission; this independent source audit issues no proof receipt or credit."
+    ]
+  }
+}

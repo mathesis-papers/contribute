@@ -1,0 +1,285 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 848,
+  "source_digest": "9686209d9730d7919f8a0507295ec52adcc8ed1e5d1adcf15d563241d1daa422",
+  "proposal_digest": "4baf9f897259e17da7094955219ac84c391cb2d036c167946a9ce9a0db7f6c3a",
+  "reviewer_operation": "agent:/root/target_source_audit_quantum",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "error-definitions",
+      "verdict": "matches",
+      "quantifiers": "For every odd d>=3 and every ansatz v, a and b range independently over all residues; only a!=0 rows contribute. The draft E is defined everywhere harmlessly, while P and Q use an if a=0 then0 branch, exactly representing the requested restricted sums.",
+      "definitions": "I derive the source setting first: G=Z/dZ, d>=2, <u,w>=sum_r conj(u_r)w_r, (Xv)_r=v_(r-1), (Zv)_r=omega^r v_r, omega=exp(2pi i/d). Put s=sqrt(d+1)>0, C=s+1>0, L=sC=d+1+s>0. The ansatz fixes v0=i sqrt(s+2), every nonzero coordinate has modulus one, and v_-r=-conj(v_r) for every residue. Its squared norm is (s+2)+(d-1)=L. The draft reproduces these definitions, using a finite sum with phase(b*r). The least-residue exponential is the same cyclic character since changing a representative changes the angle by an integer multiple of 2pi. Normalized is coordinatewise v/sqrt(L); sum norm squares=1 is equivalent to the comparator Hermitian normalization. No source convention is inferred from a URL or a draft review assertion. F is overlap d v a b; A_k=F_(-2k)(0). E_a(b)=norm(F_a(b))^2-C^2. P=sum_(a!=0) E_a(0). Q=(1/d)sum_(a!=0,b)cos(2pi a b/d)E_a(b). The draft cosine uses a.val*b.val, differing from a product representative by a multiple of2pi, so it is well-defined and identical to the source. squaredError excludes k=0 through its indicator.",
+      "hypotheses": "Only the cyclic ansatz and odd d>=3 are assumed. There is no SIC premise, no separate overlap-modulus condition, no phase equation among the hypotheses, and no assumption that P or Q is nonnegative. The nonpositivity tests occur in an iff conclusion. Oddness supplies invertibility of2 and hence a permutation of all nonzero shifts.",
+      "conclusion": "All scalar definitions, including the1/d factor in Q, use the unnormalized vector v, not psi. Norm squared is the real absolute square. The finite sum definitions do not insert a1/(d-1) average into the exact identity.",
+      "boundary_cases": "d>=3 makes d and d-1 positive; although no d-1 division occurs in this target, the nonzero domain is nonempty. Odd composite dimensions and nonunit a,b are included. The zero row is omitted from P,Q while all b, including0, are kept. k=0 is omitted from the error exactly as in the source.",
+      "nonvacuity": "The full ansatz is inhabited in every odd d>=3, for example by v0=i sqrt(s+2) and all other entries i, with no SIC imposed. The exact d=3 SIC v=i(2,-1,-1) gives E_a(b)=0 for every a!=0,b, hence P=Q=0 and all phase equations hold. Thus the iff has realizable zero conditions. It is an iff within the ansatz, not a claim that these scalar conditions imply SIC.",
+      "dependencies": "For every ansatz vector, without SIC, take the real part of the same a=t=j Fourier identity. Its j=0 term is sum_r |v_r|^4=(s+2)^2+d-1=2C^2. For j!=0, the constant C^2 cancels against the nontrivial character and the remaining real coefficient sums to Q. Thus Re(T)=2C^2+Q. The same midpoint/reflection contraction, whose validity did not use SIC or oddness, gives S=sum_(k!=0) Re(conj(v_k)^2 A_k)=C(d-1)-Q. In odd d, k -> -2k permutes the nonzero residues, so sum_(k!=0)|A_k|^2=(d-1)C^2+P. Expanding each square with |v_k|=1 yields sum_(k!=0)|A_k-Cv_k^2|^2=[(d-1)C^2+P]+(d-1)C^2-2CS=P+2CQ. All sums are finite: there is no limiting passage, interchange of infinite sums or external unpublished proof dependency.",
+      "scope_and_credit": "The identity and its complete converse are written results of Ma and Zhang Proposition3 and its following converse paragraph, using BG Fourier/ansatz inputs rather than being claims already present in the posing paper. Bengtsson and Grassl are the original posers of the general almost-flat SIC implication in arXiv:2512.13201v1, not authors of the later proof. Haobo Ma (Chrono AI, Singapore) and Wenlin Zhang (NUS and Chrono AI, Singapore) authored the complete immutable proof note. Appleby, Dang and Fuchs supplied the quartic Fourier criterion; the existing Lean theorem and its authors retain their own credit. No new mathematical discovery, library admission, proof verification or original-author credit follows from this audit. The request does not claim an iff with SIC or a general theorem outside the ansatz. Strict weakness relative to SIC is background in the note supported by BG non-SIC examples, not an additional quantified conclusion of this canonical target."
+    },
+    {
+      "clause": "exact-error-identity",
+      "verdict": "matches",
+      "quantifiers": "The equality is universal for the same odd d>=3 and ansatz v, independent of every SIC constraint. There is one complete sum over nonzero k, and the definitions retain all nonzero a and every b.",
+      "definitions": "I derive the source setting first: G=Z/dZ, d>=2, <u,w>=sum_r conj(u_r)w_r, (Xv)_r=v_(r-1), (Zv)_r=omega^r v_r, omega=exp(2pi i/d). Put s=sqrt(d+1)>0, C=s+1>0, L=sC=d+1+s>0. The ansatz fixes v0=i sqrt(s+2), every nonzero coordinate has modulus one, and v_-r=-conj(v_r) for every residue. Its squared norm is (s+2)+(d-1)=L. The draft reproduces these definitions, using a finite sum with phase(b*r). The least-residue exponential is the same cyclic character since changing a representative changes the angle by an integer multiple of 2pi. Normalized is coordinatewise v/sqrt(L); sum norm squares=1 is equivalent to the comparator Hermitian normalization. No source convention is inferred from a URL or a draft review assertion. squaredError is the finite sum of norm(A_k-C*v_k^2)^2 for k!=0, with P and Q exactly as just derived.",
+      "hypotheses": "Only the cyclic ansatz and odd d>=3 are assumed. There is no SIC premise, no separate overlap-modulus condition, no phase equation among the hypotheses, and no assumption that P or Q is nonnegative. The nonpositivity tests occur in an iff conclusion. Oddness supplies invertibility of2 and hence a permutation of all nonzero shifts.",
+      "conclusion": "The exact real equality is squaredError=P+2*C*Q, with positive coefficient2C and no absolute values applied to P or Q. The independently derived square expansion yields this sign and coefficient. It is not merely an inequality, a bound on one shift, or an exact-SIC specialization.",
+      "boundary_cases": "The identity includes all zeros, cancellations and equality cases; it remains valid when P or Q has either sign individually. It only forces the combination P+2CQ>=0. All sums are finite, including d=3, and there is no limiting passage or exceptional index beyond the explicitly excluded0.",
+      "nonvacuity": "The full ansatz is inhabited in every odd d>=3, for example by v0=i sqrt(s+2) and all other entries i, with no SIC imposed. The exact d=3 SIC v=i(2,-1,-1) gives E_a(b)=0 for every a!=0,b, hence P=Q=0 and all phase equations hold. Thus the iff has realizable zero conditions. It is an iff within the ansatz, not a claim that these scalar conditions imply SIC.",
+      "dependencies": "For every ansatz vector, without SIC, take the real part of the same a=t=j Fourier identity. Its j=0 term is sum_r |v_r|^4=(s+2)^2+d-1=2C^2. For j!=0, the constant C^2 cancels against the nontrivial character and the remaining real coefficient sums to Q. Thus Re(T)=2C^2+Q. The same midpoint/reflection contraction, whose validity did not use SIC or oddness, gives S=sum_(k!=0) Re(conj(v_k)^2 A_k)=C(d-1)-Q. In odd d, k -> -2k permutes the nonzero residues, so sum_(k!=0)|A_k|^2=(d-1)C^2+P. Expanding each square with |v_k|=1 yields sum_(k!=0)|A_k-Cv_k^2|^2=[(d-1)C^2+P]+(d-1)C^2-2CS=P+2CQ. All sums are finite: there is no limiting passage, interchange of infinite sums or external unpublished proof dependency.",
+      "scope_and_credit": "The identity and its complete converse are written results of Ma and Zhang Proposition3 and its following converse paragraph, using BG Fourier/ansatz inputs rather than being claims already present in the posing paper. Bengtsson and Grassl are the original posers of the general almost-flat SIC implication in arXiv:2512.13201v1, not authors of the later proof. Haobo Ma (Chrono AI, Singapore) and Wenlin Zhang (NUS and Chrono AI, Singapore) authored the complete immutable proof note. Appleby, Dang and Fuchs supplied the quartic Fourier criterion; the existing Lean theorem and its authors retain their own credit. No new mathematical discovery, library admission, proof verification or original-author credit follows from this audit. The request does not claim an iff with SIC or a general theorem outside the ansatz. Strict weakness relative to SIC is background in the note supported by BG non-SIC examples, not an additional quantified conclusion of this canonical target."
+    },
+    {
+      "clause": "aggregate-equivalence",
+      "verdict": "matches",
+      "quantifiers": "The draft concludes (P<=0 and Q<=0) iff every nonzero k satisfies A_k=C*v_k^2. Both directions quantify the entire nonzero set under the already established ansatz and odd-d hypotheses. It does not strengthen the right side to SIC.",
+      "definitions": "I derive the source setting first: G=Z/dZ, d>=2, <u,w>=sum_r conj(u_r)w_r, (Xv)_r=v_(r-1), (Zv)_r=omega^r v_r, omega=exp(2pi i/d). Put s=sqrt(d+1)>0, C=s+1>0, L=sC=d+1+s>0. The ansatz fixes v0=i sqrt(s+2), every nonzero coordinate has modulus one, and v_-r=-conj(v_r) for every residue. Its squared norm is (s+2)+(d-1)=L. The draft reproduces these definitions, using a finite sum with phase(b*r). The least-residue exponential is the same cyclic character since changing a representative changes the angle by an integer multiple of 2pi. Normalized is coordinatewise v/sqrt(L); sum norm squares=1 is equivalent to the comparator Hermitian normalization. No source convention is inferred from a URL or a draft review assertion. The two sides use the same unnormalized A, C and coordinate squares as the exact-error identity. Every summand in squaredError is a nonnegative real number.",
+      "hypotheses": "Only the cyclic ansatz and odd d>=3 are assumed. There is no SIC premise, no separate overlap-modulus condition, no phase equation among the hypotheses, and no assumption that P or Q is nonnegative. The nonpositivity tests occur in an iff conclusion. Oddness supplies invertibility of2 and hence a permutation of all nonzero shifts.",
+      "conclusion": "Forward: P<=0,Q<=0,C>0 give P+2CQ<=0; the exact identity and nonnegative error force error0, hence each nonzero-index norm square0 and A_k=Cv_k^2. Reverse: these equations and norm(v_k)=1 give |A_k|^2=C^2; the bijection k->-2k yields P=0. Error0 and the identity then give2CQ=0, so Q=0. This proves the requested iff and the stronger necessary zero values.",
+      "boundary_cases": "The implication is valid on equality boundaries P=0 or Q=0. If either test is strict while both are nonpositive, the hypotheses contradict the nonnegative identity, as they should. This does not license an iff outside the ansatz or for even d. d=3 has nonempty nonzero labels and realizes both zero tests.",
+      "nonvacuity": "The full ansatz is inhabited in every odd d>=3, for example by v0=i sqrt(s+2) and all other entries i, with no SIC imposed. The exact d=3 SIC v=i(2,-1,-1) gives E_a(b)=0 for every a!=0,b, hence P=Q=0 and all phase equations hold. Thus the iff has realizable zero conditions. It is an iff within the ansatz, not a claim that these scalar conditions imply SIC.",
+      "dependencies": "For every ansatz vector, without SIC, take the real part of the same a=t=j Fourier identity. Its j=0 term is sum_r |v_r|^4=(s+2)^2+d-1=2C^2. For j!=0, the constant C^2 cancels against the nontrivial character and the remaining real coefficient sums to Q. Thus Re(T)=2C^2+Q. The same midpoint/reflection contraction, whose validity did not use SIC or oddness, gives S=sum_(k!=0) Re(conj(v_k)^2 A_k)=C(d-1)-Q. In odd d, k -> -2k permutes the nonzero residues, so sum_(k!=0)|A_k|^2=(d-1)C^2+P. Expanding each square with |v_k|=1 yields sum_(k!=0)|A_k-Cv_k^2|^2=[(d-1)C^2+P]+(d-1)C^2-2CS=P+2CQ. All sums are finite: there is no limiting passage, interchange of infinite sums or external unpublished proof dependency. For the converse one additionally uses C>0 to cancel2C; no sign inference from a bare sum of arbitrary signed quantities is made.",
+      "scope_and_credit": "The identity and its complete converse are written results of Ma and Zhang Proposition3 and its following converse paragraph, using BG Fourier/ansatz inputs rather than being claims already present in the posing paper. Bengtsson and Grassl are the original posers of the general almost-flat SIC implication in arXiv:2512.13201v1, not authors of the later proof. Haobo Ma (Chrono AI, Singapore) and Wenlin Zhang (NUS and Chrono AI, Singapore) authored the complete immutable proof note. Appleby, Dang and Fuchs supplied the quartic Fourier criterion; the existing Lean theorem and its authors retain their own credit. No new mathematical discovery, library admission, proof verification or original-author credit follows from this audit. The request does not claim an iff with SIC or a general theorem outside the ansatz. Strict weakness relative to SIC is background in the note supported by BG non-SIC examples, not an additional quantified conclusion of this canonical target."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I began from all of Section3 together with the Section1 definitions and complete Fourier/reflection proof. The canonical848 statement requests every E/P/Q definition, the exact error equality, and both directions of the scalar-nonpositivity/phase-equation equivalence, with no SIC premise. All are present in the draft at odd d>=3. I checked the exact1/d in Q, the all-b sum, the exclusion of a=0 and k=0, the unnormalized squared errors, positive2C coefficient, and the converse necessity P=Q=0 using the nonzero-shift permutation. The source Proposition3 also contains the distinct stability bound, which is canonical849 and is not an omitted848 conclusion; likewise its statement that the tests are strictly weaker than SIC is source background, not part of the exact requested statement. The long quoted excerpt does not expand the canonical scope. No omitted requested conclusion, missing boundary or hidden SIC premise was found. This finite checker-compatibility re-audit compared the complete preserved original and current propositions and all helper definitions: spelling the same qualified names explicitly and moving noncomputable to each helper preserves every source clause and the whole closed statement. Review-field consolidation preserves all original quantifier, boundary, nonvacuity and dependency prose. Canonical/source/credit bytes remain bound as before; the revision history records the exact mapping and new identities.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit_quantum",
+    "method": "Independent complete immutable written-source reading and mathematical derivation, then comparison with the unchanged author proposal and exact Lean source. Candidate correspondence, target.review and author process assertions were not evidence of correctness. Subsequently, this finite checker-compatibility re-audit independently compared the complete preserved original/current Lean and proposal bytes, verified all helper/reference and review-field mappings, and rebound this same audit only. Author compatibility records and rehashed identities were not semantic approval.",
+    "reviewed_at": "2026-11-29T18:42:27.715129+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null,
+    "reviewed_contracts": [
+      {
+        "path": "/Users/lexa/Desktop/lexa/omega/mathesis-papers-catalog-repo/docs/REQUEST_CURATION.md",
+        "sha256": "9a0efa877ce18ef85889c3154e9ae2dc85a9d3372f8e92392851edfdb9e3e945"
+      },
+      {
+        "path": "/Users/lexa/Desktop/lexa/omega/wishpool/sdk/proof-harness/src/preparation.rs",
+        "sha256": "8cb33fc8209029d4949252460bc0c569ec2131018c4bb5b91e81eef6c3114a99"
+      }
+    ]
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "9686209d9730d7919f8a0507295ec52adcc8ed1e5d1adcf15d563241d1daa422",
+    "independent_github_title_body_matches": true,
+    "proposal_file_sha256": "49042a5ea61fef48b038b29dbf78761790c68697f716642b686dfa09e469f717",
+    "proposal_digest_format": "SHA256 of UTF-8 sorted-key pretty JSON, two-space indent, final newline, matching Rust packed Value convention.",
+    "target_lean_sha256": "5554f518dda866c1c45010cc06e278e75de2b061974fb37f26970dace32caa5a",
+    "sources": [
+      {
+        "file": "note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/bengtsson-grassl-2025-almost-flat-sic-conjecture/a685751e0c0e1e748e313a8ddfee784adfa42573/manuscript/note.tex",
+        "revision": "a685751e0c0e1e748e313a8ddfee784adfa42573",
+        "sha256": "cdd87b34c27091c49f6ed30d41f97444b5b4a10f672912c196ac51bb6ac00c1d",
+        "bytes": 10478,
+        "independently_fetched": true
+      }
+    ],
+    "supplementary_source_evidence": [
+      {
+        "file": "note.tex",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/note.tex",
+        "sha256": "cdd87b34c27091c49f6ed30d41f97444b5b4a10f672912c196ac51bb6ac00c1d",
+        "bytes": 10478,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/mathesis-papers/bengtsson-grassl-2025-almost-flat-sic-conjecture/a685751e0c0e1e748e313a8ddfee784adfa42573/manuscript/note.tex"
+      },
+      {
+        "file": "comparison.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/comparison.lean",
+        "sha256": "655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08",
+        "bytes": 16532,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Magic/BengtssonGrasslAlmostFlatSIC.lean"
+      },
+      {
+        "file": "posing.html",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/posing.html",
+        "sha256": "03f5db9d0967f7c2d9dbf14a3c9bb8e9b0c081cf844c254278a180f022cc0c0c",
+        "bytes": 265343,
+        "independently_fetched": true,
+        "url": "https://arxiv.org/html/2512.13201v1"
+      },
+      {
+        "file": "sic-definition.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/sic-definition.lean",
+        "sha256": "34c2258d3f066564e9de554b45072114acbee38e6834223192fb0635c25c3e2b",
+        "bytes": 16581,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Magic/ErewGoldsteinSICStabilizerRefutation.lean"
+      },
+      {
+        "file": "weyl-definition.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/weyl-definition.lean",
+        "sha256": "7d1fde410ad39dcc6a08b6d582b00a58a0f42b1ba545b91a2b6bdd0883218c6c",
+        "bytes": 11478,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Algebra/WeylDisplacement.lean"
+      },
+      {
+        "file": "window-definition.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/window-definition.lean",
+        "sha256": "0db10c09b6bf9ce505ca1ce5289679014bdd3e609f785ebf81d2067caf1ec486",
+        "bytes": 7498,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Observer/WindowRegister.lean"
+      }
+    ],
+    "canonical_request_file_sha256": "b8f4098a9f3436a61bef9d3f9cbdd5ff1fe6c078d86693ab9c5ac17cbd0fdbfb",
+    "current_packet_directory": "/Users/lexa/Desktop/lexa/omega/mathesis-contribute/preparation/request-848"
+  },
+  "independent_source_reading": {
+    "complete_source_scope": "The complete 10,478-byte immutable note was independently retrieved from raw GitHub, hash checked against the proposal, and read from documentclass through end{document}, including all three sections, every proof, scope/coverage paragraph and all six bibliography entries. There are no external TeX input/include files or omitted mathematical appendices. I distinguish its actual requested conclusions from other theorems in the same note.",
+    "definitions": "I derive the source setting first: G=Z/dZ, d>=2, <u,w>=sum_r conj(u_r)w_r, (Xv)_r=v_(r-1), (Zv)_r=omega^r v_r, omega=exp(2pi i/d). Put s=sqrt(d+1)>0, C=s+1>0, L=sC=d+1+s>0. The ansatz fixes v0=i sqrt(s+2), every nonzero coordinate has modulus one, and v_-r=-conj(v_r) for every residue. Its squared norm is (s+2)+(d-1)=L. The draft reproduces these definitions, using a finite sum with phase(b*r). The least-residue exponential is the same cyclic character since changing a representative changes the angle by an integer multiple of 2pi. Normalized is coordinatewise v/sqrt(L); sum norm squares=1 is equivalent to the comparator Hermitian normalization. No source convention is inferred from a URL or a draft review assertion.",
+    "argument_before_candidate_mapping": "Independently expanding F_a(b)=sum_r conj(v_(r+a))v_r omega^(br) gives (1/d)sum_b omega^(bt)|F_a(b)|^2=sum_r f_a(r)conj(f_a(r+t)): orthogonality forces u=r+t. At a=t=j this is the diagonal quartic. Under SIC, unnormalized squared overlaps equal C^2 away from (0,0), and L^2=(d+1)C^2 at (0,0). Summing diagonals gives T=2C^2. Midpoint k=r+j and reflection give T=-sum_k conj(v_k)^2 A_k, with A_k=sum_r conj(v_r)v_(r+2k). Since conj(v0)^2=-(s+2) and A0=L, the nonzero aggregate is C(d-1), by (s+2)L-2C^2=C(d-1). Oddness is needed only to make -2k nonzero for k!=0; SIC then gives |A_k|=C. Each real part of conj(v_k)^2 A_k is <=C, so equality of the finite sum forces every term=C and A_k=Cv_k^2. This is the complete mechanism in the written note, not a model-consensus or compilation inference.",
+    "posing_source_convention_check": "I independently fetched arXiv:2512.13201v1 HTML (SHA256 03f5db9d0967f7c2d9dbf14a3c9bb8e9b0c081cf844c254278a180f022cc0c0c). Sections 1-2 confirm X|r>=|r+1>, Z|r>=omega^r|r>, ZX=omega XZ; eqs.(4)-(5) give the ansatz and normalization; eq.(6) gives positive clock overlap; eqs.(7)-(8) give the exact normalized and unnormalized negative-even-shift equations; Proposition1 and eqs.(10)-(12) give the displacement equivalence; eqs.(14)-(15) give the Fourier/quartic inputs. In odd d, tau=-exp(pi i/d)=omega^((d+1)/2), so tau^(ab)=omega^(ab/2) using the inverse of 2 modulo d. Sections 3.3 and 4 exhibit why the phase equation is not a characterization of SIC; the dimension67 example is explicitly called non-SIC. The posing paper is distinct from the complete later note. No requested proof depends on fetching inaccessible posing text: that text was accessible here.",
+    "non_sic_argument": "For every ansatz vector, without SIC, take the real part of the same a=t=j Fourier identity. Its j=0 term is sum_r |v_r|^4=(s+2)^2+d-1=2C^2. For j!=0, the constant C^2 cancels against the nontrivial character and the remaining real coefficient sums to Q. Thus Re(T)=2C^2+Q. The same midpoint/reflection contraction, whose validity did not use SIC or oddness, gives S=sum_(k!=0) Re(conj(v_k)^2 A_k)=C(d-1)-Q. In odd d, k -> -2k permutes the nonzero residues, so sum_(k!=0)|A_k|^2=(d-1)C^2+P. Expanding each square with |v_k|=1 yields sum_(k!=0)|A_k-Cv_k^2|^2=[(d-1)C^2+P]+(d-1)C^2-2CS=P+2CQ. All sums are finite: there is no limiting passage, interchange of infinite sums or external unpublished proof dependency."
+  },
+  "comparison": {
+    "coverage": "I independently fetched and read all 379 lines of BengtssonGrasslAlmostFlatSIC.lean at d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1 (SHA256 655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08), including definitions, proofs and theorem result. result proves A_j=C v_j^2 for every positive odd cyclic dimension under matching IsAlmostFlat and IsSICFiducial premises. It does not state any of the six exact proposed closed propositions. squared_norm, coordinate_norm_sq, displacement_overlap_sum, overlap_sum, spectral_autocorrelation, diagonal_quartic, conjugate_reflection, midpoint_contraction and phase_saturation are relevant existing suppliers. I also independently opened the pinned IsSICFiducial, displacement and clock/shift definitions. The draft-to-library bridge must identify its explicit exponential with stdAddChar, norm-sum normalization with Hermitian normalization, and its full reflection ansatz with the comparator ansatz (the zero case is automatic). This is source inspection and mathematical coverage analysis; no fresh kernel or CI verification was performed and no ecosystem-wide absence claim is made.",
+    "remaining_formal_bridge": "Existing spectral_autocorrelation and midpoint_contraction are general and directly reusable. The inspected module contains no definitions E,P,Q or non-SIC exact-error/iff declaration; result cannot discharge it because it assumes SIC. Prove the real-part Fourier identity, nonzero-shift permutation, square expansion and iff using the existing helpers."
+  },
+  "bilingual_reading": {
+    "en": "English retains odd d>=3, the ansatz, absence of SIC, exact error=P+2CQ and the iff for every nonzero k. It names the scalar summaries rather than reprinting their formulas; their exact definitions, including1/d, are supplied in the target and immutable source and must accompany the public mathematical display. The contribution correctly includes both directions.",
+    "zh": "中文保留奇数 d>=3、ansatz、无 SIC 假设、准确恒等式和所有非零 k 的充要条件，未把充要条件变成仅充分条件。E、P、Q 的准确公式及 Q 中1/d 已在目标和完整源文中给出，公开显示应同时呈现这些定义。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "Highest foundational value among these six: the non-SIC exact identity and necessity/sufficiency mechanism support849 and future quantitative validation. It formalizes the later note extension rather than reproving the already formalized SIC implication.",
+    "prerequisites": [
+      "Finite Fourier autocorrelation, including real cosine projection",
+      "Conjugate reflection and midpoint contraction",
+      "Permutation k->-2k on all nonzero residues for odd d",
+      "Finite sum of nonnegative squares and exact square expansion"
+    ],
+    "reuse_limit": "The existing module exposes the Fourier/midpoint infrastructure, but its SIC theorem does not cover this strictly broader no-SIC target."
+  },
+  "validation_limits": {
+    "lean_elaboration": "UNELABORATED. Neither this finite compatibility review nor the earlier source audits ran Lean, lake, Cargo, any build/install, the closed-Prop guard or proof verification. Actual protected pinned CI and owner admission remain pending.",
+    "required_next_steps": [
+      "Actual pinned CI elaboration of the exact final proposition with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and the closed-Prop guard.",
+      "Protected owner review of the source bytes, separate audit and statement correspondence before any admission."
+    ],
+    "authority": "This is a source audit only. It is not admission, a proof receipt, provider-operation evidence, completion or proof credit."
+  },
+  "formal_coverage": {
+    "all_results_are_previously_written_mathematics": true,
+    "complete_current_fixed_target_verified_lean_proof_identified": false,
+    "assessment_scope": "The exact379-line pinned comparator was independently retrieved and its entire source read. Imported definitions were independently checked. This records no verified proof of the current closed draft proposition; it is a bounded source coverage audit, not an ecosystem-wide absence claim. No CI/kernel receipt was retrieved or rerun for the current target.",
+    "classification": "related_formal_suppliers_exist_explicit_formal_bridge_required",
+    "precise_existing_scope": "General Fourier/reflection helpers apply without SIC; result and sic_overlap_squares are specialized to SIC and cannot prove the broader no-SIC claim alone. No E/P/Q error identity or iff declaration appears in this source.",
+    "existing_declarations": [
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "spectral_autocorrelation",
+        "exact_source_signature": "theorem spectral_autocorrelation (f : ZMod d → ℂ) (j : ZMod d) :\n    (∑ b : ZMod d, ZMod.stdAddChar (-(b * j)) *\n      (conj (∑ r, ZMod.stdAddChar (b * r) * f r) *\n        (∑ r, ZMod.stdAddChar (b * r) * f r))) =\n      (d : ℂ) * ∑ r, conj (f r) * f (r + j)"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "midpoint_contraction",
+        "exact_source_signature": "theorem midpoint_contraction (hv : IsAlmostFlat d v) :\n    (∑ j : ZMod d, ∑ r, conj (v (r + j)) ^ 2 * v r * v (r + 2 * j)) =\n      -∑ k : ZMod d, conj (v k) ^ 2 * (∑ r, conj (v r) * v (r + 2 * k))"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "conjugate_reflection",
+        "exact_source_signature": "theorem conjugate_reflection (hv : IsAlmostFlat d v) (r : ZMod d) :\n    conj (v r) = -v (-r)"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "squared_norm",
+        "exact_source_signature": "theorem squared_norm (hv : IsAlmostFlat d v) :\n    star v ⬝ᵥ v = (almostFlatNorm d : ℂ)"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "displacement_overlap_sum",
+        "exact_source_signature": "theorem displacement_overlap_sum (v : ZMod d → ℂ) (a b : ZMod d) :\n    star v ⬝ᵥ (displacement d a b *ᵥ v) =\n      ∑ r, conj (v (r + a)) * v r * ZMod.stdAddChar (b * r)"
+      }
+    ],
+    "unfinished_formal_bridges": [
+      "Prove the exact phase/character and ansatz correspondences.",
+      "Define unnormalized E,P,Q,A consistently and prove the cosine projection of the general Fourier identity.",
+      "Prove the nonzero-shift permutation and full square expansion.",
+      "Prove both directions of the aggregate iff, including P=Q=0 in the reverse direction, and elaborate the final Prop."
+    ],
+    "admission_consequence": "A meaningful formal bridge task remains for this exact current statement. It cannot be labelled formally covered merely because the written mathematics or an informal consequence is known. If a complete previously verified declaration/proof of this exact target is later identified, exclude it from open proof work and retain the original formal credit. Pinned CI must check the final bridge and protected owner review must admit it.",
+    "current_dev_source_check": {
+      "branch_at_read": "dev",
+      "commit": "490279844b52ce84222f9770f4aa5672bbff06fb",
+      "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/490279844b52ce84222f9770f4aa5672bbff06fb/D5/S3/Quantum/Magic/BengtssonGrasslAlmostFlatSIC.lean",
+      "sha256": "655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08",
+      "bytes": 16532,
+      "lines": 379,
+      "identical_to_note_linked_comparator": true,
+      "evidence_bytes_preserved_as": "/tmp/mathesis-good-targets-20261130/audits/request-843/comparison.lean",
+      "line_count_note": "The instruction referred to403 lines; the independently retrieved immutable source and the independently resolved current dev source both contain379 lines at16532 bytes with the same SHA256. Coverage is bound to these exact bytes, not to the informal line count."
+    }
+  },
+  "revision_history": [
+    {
+      "kind": "finite_checker_compatibility_reaudit",
+      "reviewer_operation": "agent:/root/target_source_audit_quantum",
+      "rechecked_at": "2026-11-29T18:42:27.715129+00:00",
+      "previous_disposition": "supported",
+      "current_disposition": "supported",
+      "preserved_original_directory": "/Users/lexa/Desktop/lexa/omega/mathesis-contribute/preparation/request-848/history/checker-compatibility-original",
+      "previous_audit_file_sha256": "3dd86f9d16a3ba7c4e6bcb64536b55760306b779e301e24fb65ebab5b5416125",
+      "previous_proposal_digest": "8805a1a908a152f9d74a647346b6b98e9369f783c32300f11eb3abbce9a86b4d",
+      "previous_proposal_file_sha256": "541dd8be1f5d1670279bb388ba039e7f9c55905074fff5e730879b53a851dd06",
+      "previous_target_lean_sha256": "39dacdce51b38e1a6ecc01671ca364465605a90957fad2e7abaa0f0faf18346e",
+      "current_proposal_digest": "4baf9f897259e17da7094955219ac84c391cb2d036c167946a9ce9a0db7f6c3a",
+      "current_proposal_file_sha256": "49042a5ea61fef48b038b29dbf78761790c68697f716642b686dfa09e469f717",
+      "current_target_lean_sha256": "5554f518dda866c1c45010cc06e278e75de2b061974fb37f26970dace32caa5a",
+      "author_revision_record_sha256": "5098a5e43e19d2ae7c19cbcb63251b583e9a2007fd30d44fbbd4f0ca6a504ea5",
+      "original_identity_evidence": "The complete preserved original Target/proposal/audit exactly match this auditor previously reviewed immutable /tmp packet and audit bytes. Current original audits were deliberately stale. Current hashes were calculated after substantive source comparison; the adapter claims were not accepted as semantic evidence.",
+      "actual_proposal_diff_paths": [
+        "/clauses/0/lean_fragment",
+        "/clauses/1/lean_fragment",
+        "/clauses/2/lean_fragment",
+        "/preparation_status/elaboration",
+        "/preparation_status/independent_source_audit",
+        "/target/lean",
+        "/target/review/boundary_cases",
+        "/target/review/correspondence",
+        "/target/review/definitions",
+        "/target/review/dependencies",
+        "/target/review/hypotheses",
+        "/target/review/nonvacuity",
+        "/target/review/quantifiers",
+        "/target/review/reviewer",
+        "/target/review/scope",
+        "/target/target_digest"
+      ],
+      "actual_lean_mapping": {
+        "existing_qualified_declaration_names": [
+          "AlmostFlatDraft.s",
+          "AlmostFlatDraft.C",
+          "AlmostFlatDraft.L",
+          "AlmostFlatDraft.phase",
+          "AlmostFlatDraft.ansatz",
+          "AlmostFlatDraft.normalized",
+          "AlmostFlatDraft.overlap",
+          "AlmostFlatDraft.sic",
+          "AlmostFlatDraft.displacementOverlap",
+          "AlmostFlatDraft.A",
+          "AlmostFlatDraft.E",
+          "AlmostFlatDraft.P",
+          "AlmostFlatDraft.Q",
+          "AlmostFlatDraft.squaredError"
+        ],
+        "declaration_scope": "The original14 helpers already had these resolved qualified names inside namespace AlmostFlatDraft; the current declarations spell exactly those names at top level. The namespace/end/open controls and anonymous noncomputable section are removed. Each helper receives its own noncomputable modifier; no other command, binder, type, body, numeric literal or operator is added or removed. open scoped BigOperators and import Mathlib remain.",
+        "reference_resolution": "Every original reference to a helper in each helper body and in the final target now spells the same AlmostFlatDraft-qualified name. The original d,NeZero d,vector,residue and real-epsilon binders are explicit locally and unchanged; no section variable or instance is lost, introduced or externalized. The root wishpool_target_prop name and Prop type remain.",
+        "complete_term_comparison": "After independently reading the full sources and checking every declaration/reference, I removed only the reviewed original scope controls, current helper noncomputable markers and current AlmostFlatDraft qualifiers for a completeness comparison. All remaining source tokens, including all14 helper signatures/bodies and the whole final Prop, are identical. This lexical comparison checks the finite delta; it is not a substitute for mathematical source review or Lean elaboration.",
+        "final_closed_proposition_semantics": "The entire final Prop retains every odd d>=3 with NeZero d and every ansatz vector, with no SIC premise. It preserves the conjunction of the exact unnormalized squaredError=P+2*C*Q identity and the full iff between(P<=0 and Q<=0)and all nonzero-k equations A_k=C*v_k^2. The unchanged helpers preserve the1/d cosine sum, all-b labels, omitted a=0/k=0 terms and permutation boundary. Neither direction of the iff nor a scalar coefficient is removed."
+      },
+      "review_metadata_mapping": {
+        "reviewer": "Current target.review.reviewer is exactly the actual unchanged producer_operation component string codex-source-decomposition-theory-20261130-request-848. It identifies the original author preparation, not this independent auditor or an approval.",
+        "prose_preservation": "The original definitions/hypotheses/correspondence/scope text remains verbatim at the start of those strict fields. The original quantifiers paragraph is retained in definitions, boundary_cases and nonvacuity paragraphs in hypotheses, and dependencies in correspondence. source_statement and conclusion are unchanged. The added scope text explicitly distinguishes author identity from independent approval; no extra mathematical premise results.",
+        "preparation_status": "The only preparation prose changes explicitly mark the old audit stale for revised bytes and repeat that actual pinned CI and the closed-Prop guard remain required. State stays preparing and maintainer admission remains absent. This independent audit now binds the reviewed revised bytes; no preparation metadata was edited by this reviewer."
+      },
+      "source_credit_and_anchor_preservation": "All exact canonical title/body bytes and digests, source descriptors and actual immutable note/comparator bytes, environment/lock bindings, bilingual readings, clause IDs and source excerpts are unchanged. Every revised Lean clause fragment is exactly the original fragment with the reviewed original helper qualified names written explicitly, and is anchored in the full current target. The original complete clause reasoning, boundaries, nonvacuity, literature credit and bounded existing-formal-coverage findings continue to apply.",
+      "remaining_gaps": "No new source-semantic or credit gap was found in this compatibility delta. The existing formal bridges remain unwritten/unverified as previously recorded; no actual compiler/closed-Prop/CI result or protected owner admission is claimed."
+    }
+  ]
+}

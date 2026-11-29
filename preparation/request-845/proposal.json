@@ -1,0 +1,99 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 845,
+  "source_digest": "a281d8c9be704ffc6d19acf180c3220ca8ff67f621e996b020d16013b5a0c9f7",
+  "producer_operation": "codex-source-decomposition-theory-20261130-request-845",
+  "target_id": "request-845",
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  },
+  "canonical_input": {
+    "title": "[Formalization] For odd d, a≠0 and a normalized almost-flat SIC vector ψ, with D_(a,b)=ω^(ab/2)X^aZ^b, the sum over b≠0 of ⟨ψ,D_(a,b)ψ⟩ equals −√(d+1)⟨ψ,X^aψ⟩. | No DOI | §2, Proposition 1 and equations (10)–(12)",
+    "body": "## Exact mathematical statement\n\nFor odd d, a≠0 and a normalized almost-flat SIC vector ψ, with D_(a,b)=ω^(ab/2)X^aZ^b, the sum over b≠0 of ⟨ψ,D_(a,b)ψ⟩ equals −√(d+1)⟨ψ,X^aψ⟩.\n\n## Source and exact location\n\n- No DOI\n- arXiv: https://arxiv.org/abs/2512.13201v1\n- Public source: https://arxiv.org/abs/2512.13201v1\n- Source location: §2, Proposition 1 and equations (10)–(12)\n- Note location: Section 2, displayed displacement sum\n\n## Why formalize it\n\nCaptures the exact normalized symmetric Weyl phase convention.\n\n<!-- outreach-formalization:89230e3f611869d16aa6bcbffa2619e76a89bc1bd44ce5efe4fc1ea830ffcb3a -->",
+    "updated_at": "2026-11-29T02:38:06Z",
+    "public_api_revision": 135,
+    "digest_convention": "SHA256(UTF8(canonical GitHub title + newline + canonical body)); public display removes Formalization prefix"
+  },
+  "target": {
+    "request": 845,
+    "title": "The signed normalized symmetric-Weyl displacement sum",
+    "source_url": "https://github.com/mathesis-papers/bengtsson-grassl-2025-almost-flat-sic-conjecture/blob/a685751e0c0e1e748e313a8ddfee784adfa42573/manuscript/note.tex",
+    "request_source_digest": "a281d8c9be704ffc6d19acf180c3220ca8ff67f621e996b020d16013b5a0c9f7",
+    "state": "preparing",
+    "target_digest": "f6462713cfc37afa41394941015eed79272406eb5ae4f52bf7d57de53fd968aa",
+    "lean": "import Mathlib\n\n/- Author-side closed statement draft; NOT elaborated, audited, admitted, or ready.\n   Full note.tex at a685751e0c0e1e748e313a8ddfee784adfa42573.\n   Cyclic coordinates and conjugate-linear-first inner product are explicit. -/\nopen scoped BigOperators\n\nnoncomputable def AlmostFlatDraft.s (d : ℕ) : ℝ := Real.sqrt ((d : ℝ) + 1)\nnoncomputable def AlmostFlatDraft.C (d : ℕ) : ℝ := AlmostFlatDraft.s d + 1\nnoncomputable def AlmostFlatDraft.L (d : ℕ) : ℝ := AlmostFlatDraft.s d * AlmostFlatDraft.C d\n\nnoncomputable def AlmostFlatDraft.phase (d : ℕ) [NeZero d] (r : ZMod d) : ℂ :=\n  Complex.exp (((2 * Real.pi * (r.val : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)\n\nnoncomputable def AlmostFlatDraft.ansatz (d : ℕ) [NeZero d] (v : ZMod d → ℂ) : Prop :=\n  v 0 = Complex.I * (Real.sqrt (AlmostFlatDraft.s d + 2) : ℂ) ∧\n  (∀ r, r ≠ 0 → ‖v r‖ = 1) ∧\n  (∀ r, v (-r) = -star (v r))\n\nnoncomputable def AlmostFlatDraft.normalized (d : ℕ) [NeZero d] (v : ZMod d → ℂ) : ZMod d → ℂ :=\n  fun r => v r / (Real.sqrt (AlmostFlatDraft.L d) : ℂ)\n\n/-- Equals ⟨v, X^a Z^b v⟩ for (Xv)_r=v_(r-1), (Zv)_r=ω^r v_r. -/\nnoncomputable def AlmostFlatDraft.overlap (d : ℕ) [NeZero d] (v : ZMod d → ℂ) (a b : ZMod d) : ℂ :=\n  ∑ r, star (v (r + a)) * v r * AlmostFlatDraft.phase d (b * r)\n\nnoncomputable def AlmostFlatDraft.sic (d : ℕ) [NeZero d] (ψ : ZMod d → ℂ) : Prop :=\n  (∑ r, ‖ψ r‖ ^ 2) = 1 ∧\n  ∀ a b : ZMod d, (a ≠ 0 ∨ b ≠ 0) → ‖AlmostFlatDraft.overlap d ψ a b‖ = 1 / AlmostFlatDraft.s d\n\n/-- The positive symmetric Weyl phase; division by 2 takes place in ZMod d. -/\nnoncomputable def AlmostFlatDraft.displacementOverlap (d : ℕ) [NeZero d] (ψ : ZMod d → ℂ)\n    (a b : ZMod d) : ℂ :=\n  AlmostFlatDraft.phase d (a * b * (2 : ZMod d)⁻¹) * AlmostFlatDraft.overlap d ψ a b\n\nnoncomputable def AlmostFlatDraft.A (d : ℕ) [NeZero d] (v : ZMod d → ℂ) (k : ZMod d) : ℂ :=\n  AlmostFlatDraft.overlap d v (-(2 * k)) 0\n\nnoncomputable def AlmostFlatDraft.E (d : ℕ) [NeZero d] (v : ZMod d → ℂ) (a b : ZMod d) : ℝ :=\n  ‖AlmostFlatDraft.overlap d v a b‖ ^ 2 - AlmostFlatDraft.C d ^ 2\n\nnoncomputable def AlmostFlatDraft.P (d : ℕ) [NeZero d] (v : ZMod d → ℂ) : ℝ :=\n  ∑ a : ZMod d, if a = 0 then 0 else AlmostFlatDraft.E d v a 0\n\nnoncomputable def AlmostFlatDraft.Q (d : ℕ) [NeZero d] (v : ZMod d → ℂ) : ℝ :=\n  (1 / (d : ℝ)) * ∑ a : ZMod d, ∑ b : ZMod d,\n    if a = 0 then 0 else\n      Real.cos (2 * Real.pi * (a.val : ℝ) * (b.val : ℝ) / (d : ℝ)) * AlmostFlatDraft.E d v a b\n\nnoncomputable def AlmostFlatDraft.squaredError (d : ℕ) [NeZero d] (v : ZMod d → ℂ) : ℝ :=\n  ∑ k : ZMod d, if k = 0 then 0 else ‖AlmostFlatDraft.A d v k - (AlmostFlatDraft.C d : ℂ) * v k ^ 2‖ ^ 2\n\n\n/-- The signed sum over all nonzero clock labels, in the positive symmetric Weyl phase. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [NeZero d], 2 ≤ d → Odd d →\n    ∀ v : ZMod d → ℂ, AlmostFlatDraft.ansatz d v → AlmostFlatDraft.sic d (AlmostFlatDraft.normalized d v) →\n      ∀ a : ZMod d, a ≠ 0 →\n        (∑ b : ZMod d, if b = 0 then 0 else\n          AlmostFlatDraft.displacementOverlap d (AlmostFlatDraft.normalized d v) a b) =\n        -(AlmostFlatDraft.s d : ℂ) * AlmostFlatDraft.overlap d (AlmostFlatDraft.normalized d v) a 0\n",
+    "review": {
+      "source_statement": "In odd cyclic dimension, for every normalized almost-flat SIC vector and every nonzero a, with Dₐᵦ=ω^(ab/2)XᵃZᵇ and division by two in Z/dZ, the sum over b≠0 of ⟨ψ,Dₐᵦψ⟩ is −√(d+1)⟨ψ,Xᵃψ⟩.",
+      "definitions": "The finite cyclic group is ZMod d. s=√(d+1), C=s+1 and L=sC are positive. The ansatz fixes v₀=i√(s+2), every nonzero coordinate has modulus one, and v₋ᵣ=−conj(vᵣ). normalized=v/√L. overlap=Σᵣ conj(vᵣ₊ₐ)vᵣ exp(2πibr/d), so it is exactly ⟨v,XᵃZᵇv⟩ for the source shifts. The SIC predicate requires unit norm and modulus 1/s for all nonidentity cyclic Weyl overlaps. Scalar Weyl phases preserve those magnitudes. All coordinate functions are internally bound; no unproved relation is supplied as a hypothesis.\n\nOriginal author quantifier reading: All d, the nonzero-modulus instance, all complex vectors v and all displayed residues/real parameters are bound inside the closed Prop. d≥2 and odd, full ansatz and normalized SIC; a is any nonzero residue. The positive symmetric Weyl scalar phase is defined explicitly rather than inherited from an ambiguous operator name.",
+      "hypotheses": "d≥2 and odd, full ansatz and normalized SIC; a is any nonzero residue. The positive symmetric Weyl scalar phase is defined explicitly rather than inherited from an ambiguous operator name.\n\nOriginal author boundary reading: 2 is invertible in every odd ZMod d, including composite d. The source excludes a=0: its clock sum differs. The b=0 summand is omitted exactly once, not included in a full-sum identity. No prime assumption or real-coordinate restriction is introduced.\n\nOriginal author nonvacuity reading: The ansatz is realizable for every d≥2: set v₀=i√(s+2) and all other coordinates to i. For the conditional SIC statements, existence is not asserted in every odd dimension. In d=3 the vector (2i,−i,−i), normalized by √6, meets the ansatz and has all eight nonidentity overlap moduli 1/2: using 1+ω+ω²=0, its unnormalized overlaps have modulus 3. This is a transparent preparer deduction, not an attached Lean proof or a claim of general SIC existence.",
+      "conclusion": "In odd cyclic dimension, for every normalized almost-flat SIC vector and every nonzero a, with Dₐᵦ=ω^(ab/2)XᵃZᵇ and division by two in Z/dZ, the sum over b≠0 of ⟨ψ,Dₐᵦψ⟩ is −√(d+1)⟨ψ,Xᵃψ⟩.",
+      "correspondence": "The full immutable version-2 note gives all definitions, the selected clause and its complete proof. The posing arXiv reference is preserved as original attribution, not mistaken for proof of the later derived result. The original posing article was not independently fetched in this authoring pass; its correspondence and citation priority must be checked by the separate source auditor. No excerpt or Lean link alone is represented as complete audit evidence.\n\nOriginal author dependency reading: Character orthogonality, modular invertibility of two, reflection, and the unnormalized/normalized overlap theorem. The full note gives the complete derivation in Section 2; no external result is needed for this consequence.",
+      "scope": "After the exact normalization supplier #843. Its short proof isolates the phase convention required by applications; it is more specific than another magnitude-only SIC target.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending.",
+      "reviewer": "codex-source-decomposition-theory-20261130-request-845"
+    }
+  },
+  "sources": {
+    "note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/bengtsson-grassl-2025-almost-flat-sic-conjecture/a685751e0c0e1e748e313a8ddfee784adfa42573/manuscript/note.tex",
+      "sha256": "cdd87b34c27091c49f6ed30d41f97444b5b4a10f672912c196ac51bb6ac00c1d",
+      "revision": "a685751e0c0e1e748e313a8ddfee784adfa42573",
+      "locator": "Complete self-contained note; Section 1 definitions and Fourier proof, Section 2 consequences, Section 3 Proposition 3 and converse, bibliography",
+      "read_scope": "Full TeX document read; no external TeX input/include dependencies",
+      "posing_source": "Bengtsson–Grassl arXiv:2512.13201v1; this source is the later complete proof note, not that posing paper"
+    }
+  },
+  "clauses": [
+    {
+      "id": "signed-weyl-sum",
+      "source": "note.tex",
+      "excerpt": "To recover the displacement sum in \\cite[Proposition~1]{BG} for odd $d$,\nlet $D_{a,b}=\\omega^{ab/2}X^aZ^b$, where division by $2$ is in $G$.\nSumming over $b$ selects $r=-a/2$, hence\n$\\sum_b\\ov{\\psi}{D_{a,b}}{\\psi}=d\\overline{\\psi_{a/2}}\\psi_{-a/2}$.\nFor $a\\ne0$ this is $-d v_{-a/2}^2/L$ by reflection.\nSubtracting the $b=0$ term and using \\eqref{eq:main} gives\n\\[\n \\sum_{b\\ne0}\\ov{\\psi}{D_{a,b}}{\\psi}=-s\\ov{\\psi}{X^a}{\\psi}.\n\\]\n",
+      "lean_fragment": "-(AlmostFlatDraft.s d : ℂ) * AlmostFlatDraft.overlap d (AlmostFlatDraft.normalized d v) a 0"
+    }
+  ],
+  "reading": {
+    "en": {
+      "statement": "In odd cyclic dimension, for every normalized almost-flat SIC vector and every nonzero a, with Dₐᵦ=ω^(ab/2)XᵃZᵇ and division by two in Z/dZ, the sum over b≠0 of ⟨ψ,Dₐᵦψ⟩ is −√(d+1)⟨ψ,Xᵃψ⟩.",
+      "motivation": "Summing phase-sensitive Weyl overlaps is a stronger convention check than comparing SIC magnitudes. The sign and modular half are necessary for subsequent identities.",
+      "contribution": "Use character orthogonality to select r=−a/2, apply reflection and the exact normalized shift equation, and subtract the b=0 term. Cover composite odd d where division by two remains valid.",
+      "credit": "Bengtsson and Grassl posed the almost-flat SIC overlap conjecture in arXiv:2512.13201v1. The complete written proof and extensions used here are by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI), in their published version-2 note. Appleby–Dang–Fuchs supplied the quartic Fourier criterion; all existing Lean authors retain credit. These are formalization tasks for written results."
+    },
+    "zh": {
+      "statement": "在奇数循环维数下，对归一化的几乎平坦 SIC 向量和每个非零 a，取 Dₐᵦ=ω^(ab/2)XᵃZᵇ，其中除以 2 在 Z/dZ 内进行，则对所有 b≠0 的重叠求和等于 −√(d+1)⟨ψ,Xᵃψ⟩。",
+      "motivation": "对含相位的 Weyl 重叠求和，比只验证 SIC 模长更严格；负号和模意义下的二分之一都是后续恒等式必需的约定。",
+      "contribution": "利用特征正交性选出 r=−a/2，应用反射关系与准确的归一化移位方程，再减去 b=0 项。必须包括所有奇合数维数。",
+      "credit": "原始几乎平坦 SIC 重叠猜想由 Bengtsson 与 Grassl 在 arXiv:2512.13201v1 提出。这里采用 Haobo Ma（Chrono AI）与 Wenlin Zhang（NUS 与 Chrono AI）第二版论文中的完整书面证明及推广，并保留 Appleby–Dang–Fuchs 的四次 Fourier 判据和已有 Lean 作者署名。这些任务不宣称新的数学发现。"
+    }
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "comparison": {
+    "scope": "Read the complete BengtssonGrasslAlmostFlatSIC.lean at the immutable note-linked revision, including all definitions, helper theorem signatures and proof of result. No ecosystem-wide coverage search is claimed.",
+    "url": "https://github.com/the-omega-institute/trureturing/blob/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Magic/BengtssonGrasslAlmostFlatSIC.lean",
+    "sha256": "655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08",
+    "declaration": "result : ∀ (d : ℕ) [NeZero d], Odd d → ∀ v, IsAlmostFlat d v → IsSICFiducial d ((√almostFlatNorm d : ℂ)⁻¹ • v) → ∀ j ≠ 0, star v ⬝ᵥ (shiftMatrix d ^ (-(2*j)).val *ᵥ v) = (√(d+1)+1 : ℂ) * v j ^ 2",
+    "inspected_suppliers": [
+      "squared_norm: exact norm denominator d+1+√(d+1)",
+      "displacement_overlap_sum: exact unphased X^aZ^b coordinate overlap",
+      "overlap_sum: negative even shift equals Σ conj(vr)v(r+2j)",
+      "conjugate_reflection: reflection holds also at zero",
+      "spectral_autocorrelation and midpoint_contraction: shared Fourier/reindexing mechanism"
+    ],
+    "exact_limit": "The retained result is the unnormalized odd-dimensional conditional equation. It does not state the normalized quotient, positive clock overlaps, signed displacement sum, even nonexistence, non-SIC error identity or stability estimate. The normalized quotient is a direct reusable consequence after denominator and convention checks; that consequence is not a new theorem claim. Explicit exponential phases must be connected to stdAddChar in the pinned elaborated proof."
+  },
+  "remaining": [
+    "Separate source auditor must read complete immutable sources, review every definition and clause, and emit own audit; this proposal is not that audit.",
+    "Actual Lean elaboration plus closed-Prop guard in the existing pinned Linux environment; no compiler was run here.",
+    "Protected maintainer admission and source-binding review; no registry, proof, credit or environment has been changed.",
+    "Separate reviewer must verify the original posing-source citation/conventions against arXiv:2512.13201v1; the complete proof note itself is host-read and hashed."
+  ]
+}

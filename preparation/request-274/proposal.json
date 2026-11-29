@@ -1,0 +1,126 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 274,
+  "source_digest": "9ac25bc6f10b2e3f919a56fc061b74f84ff0d914228a1ac972bad31ed7537929",
+  "producer_operation": "codex-source-decomposition-theory-20261130-request-274",
+  "target_id": "request-274",
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  },
+  "canonical_input": {
+    "title": "[Formalization] Sharp finite-length bounds | DOI:10.5281/zenodo.24212412 | Theorem 1",
+    "body": "<!-- tbook:mathesis-papers/abbott-2019-sequential-weak-pointer-bound:abbott-2019-sequential-weak-pointer-bound:sharp-bounds -->\nDOI:10.5281/zenodo.24212412 | Theorem 1\n\n- Book and chapter: [bounds](https://github.com/mathesis-papers/abbott-2019-sequential-weak-pointer-bound/blob/main/books/abbott-2019-sequential-weak-pointer-bound/en/bounds.md#sharp-bounds), environment `sharp-bounds`.\n- Use: The sharp lower endpoint drives the comparison with the ordered value and supplies the one-step estimate for the Gaussian corollary.\n- Exact statement to formalize: Work on $\\mathbb C^d$ with $d\\ge1$ and $\\rho\\succeq0$, $\\operatorname{Tr}\\rho=1$. For $n\\ge1$ set $X_n=A_n$, $X_j=(A_jX_{j+1}+X_{j+1}A_j)/2$, and $\\mu_n=\\operatorname{Tr}(\\rho X_1)$. Put $c_1=0$ and $c_{r+1}=(1+c_r)^2/[8(1-c_r)]$. For every length, dimension, density matrix and family of orthogonal projections $A_j=P_j=P_j^*=P_j^2$, $-c_n\\le\\mu_n\\le1$. Both endpoints are attained in unrestricted finite dimension. The lower endpoint is attained in dimension $n$ by real codimension-one projections and a pure state, with $P_1=0$ at $n=1$. The upper endpoint is attained with identity projections. The constants satisfy $0\\le c_n<1/3$, $c_n\\uparrow 1/3$, $c_2=1/8$, $c_3=81/448$, $c_4=279841/1315328$, and $1/3-c_n\\sim16/(27n)$. Thus $-1/3$ is the infimum over lengths and dimensions and is unattained at every finite length.\n- Lean search: At pin `8a24ea4e79de962725aab9d9b49cc605fcc211d8`, searched the complete frozen-state path index for sequential weak pointers, Abbott, Strang, Sun–Luo–Ye, nested anticommutators, Jordan products and bounds, positive contractions, commuting projections and Gaussian measurements. Inspected [the frozen refutation source](https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Quantum/Measurement/Weak/SequentialWeakPointerRefutation.lean) and related algebra statements. The nearest frozen result refutes the universal -1/8 inequality at length three by a pure-state example. The sharp recurrence, all-state bounds, attainment and asymptotic are absent from that declaration.\n\n### Source registered through Mathesis\n\n- Paper: Extending Sun–Luo–Ye bounds to refute Abbott et al.'s pointer-product conjecture, by Haobo Ma and Wenlin Zhang.\n- Exact source: https://doi.org/10.5281/zenodo.24212412, Theorem 1.\n- Mathesis record: https://mathesis-omega-research.apps.chrono-ai.fun/papers/abbott-2019-sequential-weak-pointer-bound?version=2\n- Paper repository: https://github.com/mathesis-papers/abbott-2019-sequential-weak-pointer-bound\n- Use: The sharp lower endpoint drives the comparison with the ordered value and supplies the one-step estimate for the Gaussian corollary.\n\nAbbott, Silva, Wechs, Brunner and Branciard posed the original question in §4 after (26), https://doi.org/10.22331/q-2019-10-14-194. The spectral recursion and asymptotic rate are due to Sun, Luo and Ye, https://doi.org/10.1287/moor.2019.0990 (arXiv:1503.06387v3, equations (78), (80), (118)), with the Jordan-product estimate attributed to Strang, https://doi.org/10.2307/2312733.\n",
+    "updated_at": "2026-11-19T09:44:51Z",
+    "public_api_revision": 135,
+    "digest_convention": "SHA256(UTF8(canonical GitHub title + newline + canonical body)); public display removes Formalization prefix"
+  },
+  "target": {
+    "request": 274,
+    "title": "Complete sharp finite-length bounds for sequential projection pointers",
+    "source_url": "https://github.com/mathesis-papers/abbott-2019-sequential-weak-pointer-bound/blob/27ffa42e81db48a2904e1560f6b1c6dd4a105566/manuscript/note.tex",
+    "request_source_digest": "9ac25bc6f10b2e3f919a56fc061b74f84ff0d914228a1ac972bad31ed7537929",
+    "state": "preparing",
+    "target_digest": "44eefe75ac8a5daa2b08aedd5d3f51b7810df316fb93d470683fed1f2e8ab012",
+    "lean": "import Mathlib\n\n/- Author-side closed statement draft; NOT elaborated, audited, admitted, or ready.\n   Complete note.tex at 27ffa42e81db48a2904e1560f6b1c6dd4a105566.\n   Index r represents the positive measurement length n=r+1. -/\nopen scoped BigOperators\nopen Matrix\n\nnoncomputable def PointerDraft.psd {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  Aᴴ = A ∧ ∀ z : Fin d → ℂ,\n    0 ≤ (∑ i, ∑ j, star (z i) * A i j * z j).re\n\nnoncomputable def PointerDraft.density {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  PointerDraft.psd ρ ∧ Matrix.trace ρ = 1\n\nnoncomputable def PointerDraft.projection {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  Aᴴ = A ∧ A * A = A\n\nnoncomputable def PointerDraft.effect {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  PointerDraft.psd A ∧ PointerDraft.psd (1 - A)\n\nnoncomputable def PointerDraft.c : ℕ → ℝ\n  | 0 => 0\n  | r + 1 => (1 + PointerDraft.c r) ^ 2 / (8 * (1 - PointerDraft.c r))\n\nnoncomputable def PointerDraft.nested {d : ℕ} :\n    (r : ℕ) → (Fin (r + 1) → Matrix (Fin d) (Fin d) ℂ) →\n      Matrix (Fin d) (Fin d) ℂ\n  | 0, A => A 0\n  | r + 1, A => (1 / 2 : ℂ) •\n      (A 0 * PointerDraft.nested r (fun i => A i.succ) + PointerDraft.nested r (fun i => A i.succ) * A 0)\n\nnoncomputable def PointerDraft.mean {d r : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (A : Fin (r + 1) → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (Matrix.trace (ρ * PointerDraft.nested r A)).re\n\nnoncomputable def PointerDraft.realOuter {d : ℕ} (v : Fin d → ℝ) : Matrix (Fin d) (Fin d) ℂ :=\n  fun i j => (v i : ℂ) * (v j : ℂ)\n\nnoncomputable def PointerDraft.projectionValues : Set ℝ :=\n  {x | ∃ (r d : ℕ), 0 < d ∧\n    ∃ (ρ : Matrix (Fin d) (Fin d) ℂ)\n      (A : Fin (r + 1) → Matrix (Fin d) (Fin d) ℂ),\n      PointerDraft.density ρ ∧ (∀ i, PointerDraft.projection (A i)) ∧ PointerDraft.mean ρ A = x}\n\n\n/-- All bounds, exact finite-length attainment, scalar facts, asymptotic and uniform infimum. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (r d : ℕ), 0 < d →\n    ∀ (ρ : Matrix (Fin d) (Fin d) ℂ)\n      (A : Fin (r + 1) → Matrix (Fin d) (Fin d) ℂ),\n      PointerDraft.density ρ → (∀ i, PointerDraft.projection (A i)) →\n        (Matrix.trace (ρ * PointerDraft.nested r A)).im = 0 ∧\n        -PointerDraft.c r ≤ PointerDraft.mean ρ A ∧ PointerDraft.mean ρ A ≤ 1) ∧\n  (∀ r : ℕ,\n    ∃ (q : Fin (r + 1) → Fin (r + 1) → ℝ) (v : Fin (r + 1) → ℝ),\n      (∀ i, ∑ j, (q i j) ^ 2 = 1) ∧ (∑ j, (v j) ^ 2) = 1 ∧\n      PointerDraft.mean (PointerDraft.realOuter v) (fun i => 1 - PointerDraft.realOuter (q i)) = -PointerDraft.c r) ∧\n  (∀ r : ℕ, ∃ ρ : Matrix (Fin 1) (Fin 1) ℂ,\n    PointerDraft.density ρ ∧ PointerDraft.mean ρ (fun _ : Fin (r + 1) => 1) = 1) ∧\n  (StrictMono PointerDraft.c ∧ (∀ r, 0 ≤ PointerDraft.c r ∧ PointerDraft.c r < 1 / 3) ∧\n    Filter.Tendsto PointerDraft.c Filter.atTop (nhds (1 / 3 : ℝ))) ∧\n  (PointerDraft.c 1 = 1 / 8 ∧ PointerDraft.c 2 = 81 / 448 ∧ PointerDraft.c 3 = 279841 / 1315328) ∧\n  Filter.Tendsto (fun r : ℕ => ((r : ℝ) + 1) * (1 / 3 - PointerDraft.c r))\n    Filter.atTop (nhds (16 / 27 : ℝ)) ∧\n  (sInf PointerDraft.projectionValues = -(1 / 3 : ℝ) ∧ -(1 / 3 : ℝ) ∉ PointerDraft.projectionValues)\n",
+    "review": {
+      "source_statement": "For every positive length n, every finite positive dimension and every density state, the right-nested Jordan expectation of n orthogonal projections lies in [−cₙ,1]. Both endpoints are attained; the minimum is attained in dimension n by real codimension-one projections and a pure state. The constants increase strictly to 1/3, have the three listed rational values and gap asymptotic 16/(27n). The uniform infimum is −1/3 and is never attained at finite length.",
+      "definitions": "Matrices are explicit finite complex coordinate matrices. PSD means Hermitian with nonnegative quadratic form, density means PSD and complex trace one, and projection means Hermitian idempotent. The normalized right-nested Jordan recursion starts at its last observable, with one factor 1/2 at each preceding step. mean is the real part of trace(ρX); the target also asserts its imaginary part is zero. Target index r is exactly source length n=r+1; c(0)=c₁=0 and c(r+1)=F(c(r)). All domains and all real/matrix parameters are internally bound.\n\nOriginal author quantifier reading: All finite d>0, all r≥0 (length r+1), every PSD trace-one density matrix and all Hermitian idempotents. No rank-one, commutation, pure-state-only or dimension≥length hypothesis is imposed on the universal bounds.",
+      "hypotheses": "All finite d>0, all r≥0 (length r+1), every PSD trace-one density matrix and all Hermitian idempotents. No rank-one, commutation, pure-state-only or dimension≥length hypothesis is imposed on the universal bounds.\n\nOriginal author boundary reading: r=0 is length n=1, c₁=0; the attaining dimension-one codimension-one projection is zero. All-rank and zero/identity projections are included. Only the lower-witness construction uses dimension n; arbitrary d is retained for the bounds. cₙ<1/3 ensures each recurrence denominator is positive. The infimum is approached, not attained, and no prescribed d<n optimum is claimed.\n\nOriginal author nonvacuity reading: For every length, d=1 with ρ=1 and all projections identity gives success one. Taking a zero projection gives expectation zero. The source explicitly constructs the lower witness by real unit qᵢ and v; Target encodes Pᵢ=I−qᵢqᵢᵀ and ρ=vvᵀ, so unit-norm conditions imply exactly the required projections and pure density state.",
+      "conclusion": "For every positive length n, every finite positive dimension and every density state, the right-nested Jordan expectation of n orthogonal projections lies in [−cₙ,1]. Both endpoints are attained; the minimum is attained in dimension n by real codimension-one projections and a pure state. The constants increase strictly to 1/3, have the three listed rational values and gap asymptotic 16/(27n). The uniform infimum is −1/3 and is never attained at finite length.",
+      "correspondence": "Read the complete pinned manuscript, including the explicit construction, scalar proof, limiting argument and three corollaries; the source fully reproduces the necessary spectral proof rather than relying on a named prior theorem. Canonical source length n is Target index r+1, so the stored c(0) is source c₁ and all listed values/limits are shifted consistently. The trace imaginary-part equality prevents silently replacing a complex claim by a real-part inequality.\n\nOriginal author dependency reading: Complete source proof: bounded Hermitian X=aI+bH, Cauchy–Schwarz, minimization at y=(1+c)/(2(1−c)), spectral order iteration and density expectation, explicit reducing two-dimensional attainment construction, scalar identities F(c)−c and 1/3−F(c), monotone bounded convergence, reciprocal increments and Cesàro averaging. The last step gives n(1/3−cₙ)→16/27, equivalent to the stated asymptotic since the comparison is positive.",
+      "scope": "This is the foundational but larger pointer target. It must precede the short #275 transfer and supplies #276’s sharp constants. Its full finite-length construction and limiting passage are retained; it should not be presented as a simple fixed-witness calculation.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending.",
+      "reviewer": "codex-source-decomposition-theory-20261130-request-274"
+    }
+  },
+  "sources": {
+    "note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/abbott-2019-sequential-weak-pointer-bound/27ffa42e81db48a2904e1560f6b1c6dd4a105566/manuscript/note.tex",
+      "sha256": "be88abca77659a879bca77ea54205614f48708a4c754b7811c9a092fa5045c31",
+      "revision": "27ffa42e81db48a2904e1560f6b1c6dd4a105566",
+      "locator": "Complete Section 1 definitions and Section 2 Theorem 1/proof; Corollary 2 and spectral-threshold proof",
+      "read_scope": "Full standalone TeX manuscript including definitions, proofs, coverage and bibliography; no TeX input/include dependencies"
+    }
+  },
+  "clauses": [
+    {
+      "id": "all-density-sharp-interval",
+      "source": "note.tex",
+      "excerpt": "\\begin{theorem}\\label{thm:main}\nPut $c_1=0$ and $c_{r+1}=F(c_r)$, where\n\\[\n F(c)=\\frac{(1+c)^2}{8(1-c)}.\n\\]\nFor all $n\\geq1$, all finite $d$, all orthogonal projections\n$P_1,\\ldots,P_n$ and all density matrices $\\rho$,\n\\[\n -c_n\\leq\\mu_n\\leq1.\n\\]\nThe lower bound is attained in dimension $n$ by real codimension-one\nprojections and a pure state; for $n=1$ the zero projection suffices.\nFurthermore $0\\leq c_n<1/3$, $c_n\\uparrow1/3$, and\n\\[\n c_2=\\frac18,\\qquad c_3=\\frac{81}{448},\\qquad\n c_4=\\frac{279841}{1315328},\\qquad\n \\frac13-c_n\\sim\\frac{16}{27n}.\n\\]\nConsequently the uniform infimum is $-1/3$, not attained at any finite\nlength. The upper bound $1$ is attained.\n\\end{theorem}\n\n",
+      "lean_fragment": "-PointerDraft.c r ≤ PointerDraft.mean ρ A ∧ PointerDraft.mean ρ A ≤ 1"
+    },
+    {
+      "id": "real-codimension-one-attainment",
+      "source": "note.tex",
+      "excerpt": "The lower bound is attained in dimension $n$ by real codimension-one\nprojections and a pure state; for $n=1$ the zero projection suffices.",
+      "lean_fragment": "PointerDraft.mean (PointerDraft.realOuter v) (fun i => 1 - PointerDraft.realOuter (q i)) = -PointerDraft.c r"
+    },
+    {
+      "id": "upper-attainment",
+      "source": "note.tex",
+      "excerpt": "The upper bound $1$ is attained.",
+      "lean_fragment": "PointerDraft.density ρ ∧ PointerDraft.mean ρ (fun _ : Fin (r + 1) => 1) = 1"
+    },
+    {
+      "id": "scalar-range-and-limit",
+      "source": "note.tex",
+      "excerpt": "Furthermore $0\\leq c_n<1/3$, $c_n\\uparrow1/3$, and",
+      "lean_fragment": "Filter.Tendsto PointerDraft.c Filter.atTop (nhds (1 / 3 : ℝ))"
+    },
+    {
+      "id": "listed-exact-values",
+      "source": "note.tex",
+      "excerpt": "c_2=\\frac18,\\qquad c_3=\\frac{81}{448},\\qquad\n c_4=\\frac{279841}{1315328},\\qquad",
+      "lean_fragment": "PointerDraft.c 1 = 1 / 8 ∧ PointerDraft.c 2 = 81 / 448 ∧ PointerDraft.c 3 = 279841 / 1315328"
+    },
+    {
+      "id": "asymptotic",
+      "source": "note.tex",
+      "excerpt": "\\frac13-c_n\\sim\\frac{16}{27n}.",
+      "lean_fragment": "Filter.atTop (nhds (16 / 27 : ℝ))"
+    },
+    {
+      "id": "uniform-unattained-infimum",
+      "source": "note.tex",
+      "excerpt": "Consequently the uniform infimum is $-1/3$, not attained at any finite\nlength.",
+      "lean_fragment": "sInf PointerDraft.projectionValues = -(1 / 3 : ℝ) ∧ -(1 / 3 : ℝ) ∉ PointerDraft.projectionValues"
+    }
+  ],
+  "reading": {
+    "en": {
+      "statement": "For every positive length n, every finite positive dimension and every density state, the right-nested Jordan expectation of n orthogonal projections lies in [−cₙ,1]. Both endpoints are attained; the minimum is attained in dimension n by real codimension-one projections and a pure state. The constants increase strictly to 1/3, have the three listed rational values and gap asymptotic 16/(27n). The uniform infimum is −1/3 and is never attained at finite length.",
+      "motivation": "This replaces the refuted all-length −1/8 conjecture with its exact finite-length answer, and explains why symmetrized pointer products remain separated from ordered weak values approaching −1.",
+      "contribution": "Prove the one-step spectral quadratic bound, iterate it for mixed states, build the real codimension-one extremizer at every length, and justify both the increasing-limit and reciprocal-increment asymptotic passages.",
+      "credit": "Abbott, Silva, Wechs, Brunner and Branciard posed the pointer-product conjecture. The spectral recursion, invariant interval and asymptotic rate are credited in the note to Sun–Luo–Ye, with the Jordan-product estimate attributed to Strang. Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI) give this complete pointer adaptation, finite-length construction and corollaries. Existing fixed-witness Lean credit is preserved."
+    },
+    "zh": {
+      "statement": "对每个正长度 n、有限正维数及密度矩阵，n 个正交投影的右嵌套 Jordan 期望落在 [−cₙ,1]。上下端点都可达到，且下端点由 n 维实余维一投影及纯态达到。常数严格增加至 1/3，具有所列三个有理数值，且差为 16/(27n) 的渐近等价；全局下确界 −1/3 在有限长度从不达到。",
+      "motivation": "该结果把已被反驳的全长度 −1/8 猜想替换为每个有限长度的准确答案，并说明对称化指针乘积为何与能够逼近 −1 的有序弱值相隔。",
+      "contribution": "需要证明单步谱二次式界并推广到混态，构造每个长度的实余维一达到例，再完整证明单调极限及倒数增量的渐近推导。",
+      "credit": "指针乘积猜想由 Abbott、Silva、Wechs、Brunner 与 Branciard 提出。论文把谱递推、不变区间和渐近速率归于 Sun–Luo–Ye，并把 Jordan 乘积估计归于 Strang。Haobo Ma（Chrono AI）与 Wenlin Zhang（NUS 与 Chrono AI）给出完整的指针问题改写、各有限长度的达到构造及推论；已有固定反例 Lean 代码的署名保留。"
+    }
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "comparison": {
+    "scope": "Read the complete immutable SequentialWeakPointerRefutation module, including nestedAnti, pointerMean, claim, rational projection witnesses and result. No all-library search is claimed.",
+    "url": "https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Quantum/Measurement/Weak/SequentialWeakPointerRefutation.lean",
+    "sha256": "84dfd2f24bcf9ac3d6d7feab9de3be82c0747345d9f8884be5995e15fce8012c",
+    "declaration": "result : ¬ claim; claim quantifies projections and pure states with universal lower bound −1/8; result evaluates three explicit C³ projections to −1/6.",
+    "exact_limit": "nestedAnti uses n to mean n+1 observables and pointerMean multiplies by 2^−n, matching the right-nested normalized recursion. This is a useful exact convention and fixed witness. It does not assert all-state sharp recurrence bounds, all-length endpoint constructions, scalar asymptotic or the positive-contraction extension."
+  },
+  "remaining": [
+    "Separate source auditor must read complete immutable sources, review every definition and clause, and emit own audit; this proposal is not that audit.",
+    "Actual Lean elaboration plus closed-Prop guard in the existing pinned Linux environment; no compiler was run here.",
+    "Protected maintainer admission and source-binding review; no registry, proof, credit or environment has been changed."
+  ]
+}

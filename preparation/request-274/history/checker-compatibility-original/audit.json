@@ -1,0 +1,126 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 274,
+  "source_digest": "9ac25bc6f10b2e3f919a56fc061b74f84ff0d914228a1ac972bad31ed7537929",
+  "reviewer_operation": "agent:/root/target_source_audit_theory2",
+  "proposal_digest": "fbf4269204a1c19963c4a55f3aad7b411e78222120cddbe5c0b7b0bba5c80d7d",
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently fetched and read the complete 364-line immutable manuscript, including the setup at lines 50–59, all of Theorem 1 at lines 99–119 and its proof at lines 121–199, the extensions, scope/verification and bibliography. The canonical exact target decomposes into seven conclusions, and all seven occur in the closed Lean proposition: the all-density interval; dimension-n real codimension-one pure-state lower attainment; identity-projection upper attainment; strict scalar increase/range/limit; all three exact rational constants; the gap asymptotic; and the uniform unattained infimum. Lean r indexes manuscript n=r+1 throughout, including the constants and the asymptotic factor r+1. The normalized real outer products in the attainment clause mathematically imply precisely the density/projection/rank statements even though those predicates are not repeated there. The added imaginary-part equality makes the source real-valued expectation explicit. No Gaussian-strength, prescribed-small-dimension or all-rank-one result is requested by #274, and none is substituted for a requested clause.",
+  "clauses": [
+    {
+      "clause": "all-density-sharp-interval",
+      "verdict": "matches",
+      "quantifiers": "Every r≥0 and d>0, every complex d×d density matrix and every Fin(r+1)-indexed family of orthogonal projections are universally quantified. Thus all positive lengths n=r+1, arbitrary ranks and mixed states in the source are retained.",
+      "definitions": "PointerDraft.psd is Hermitianity plus nonnegative quadratic forms; density adds complex trace=1. projection is A†=A and A²=A. nested successively applies (AX+XA)/2 from the right, so its r=0 base is A₁, exactly source (1), lines 50–59. c r is c_(r+1) with c 0=0.",
+      "hypotheses": "The predicates impose exactly d≥1, positive unit-trace ρ and orthogonal projections. There is no commutativity, rank-one, real-matrix, pure-state or dimension-versus-length restriction in the bound.",
+      "conclusion": "The first conjunct asserts zero imaginary trace and −c r≤Re Tr(ρ nested r A)≤1. Hermitian recursion and cyclicity of trace justify the real-valued source μ, so this is the complete interval in lines 104–108.",
+      "boundary_cases": "At r=0 the interval is [0,1], including zero and identity projections. Rank-zero and full-rank projections are permitted. d=0 is excluded exactly as in the setup; no density matrix of trace one exists there.",
+      "nonvacuity": "For every d>0, ρ=I/d and all Aᵢ=I realize the hypotheses and mean 1. A zero final projection realizes mean 0. The lower extremizers in the next clause give negative values at lengths≥2.",
+      "dependencies": "The proof at lines 122–148 proves the one-step spectral bound by Cauchy–Schwarz and minimizing as²−bs, uses 0≤c r<1/3 to keep denominators positive, iterates from the last projection, and takes a positive unit-trace expectation. All these steps remain proof obligations for the Lean draft.",
+      "scope_and_credit": "The written recurrence and rate are explicitly prior Sun–Luo–Ye results; Strang is credited for the Jordan-product estimate. Ma (Chrono AI) and Zhang (NUS and Chrono AI) supply the pointer adaptation and explicit construction. This audit gives no new mathematical authorship or proof credit."
+    },
+    {
+      "clause": "real-codimension-one-attainment",
+      "verdict": "matches",
+      "quantifiers": "For every r≥0, the existential vectors qᵢ and v have coordinates Fin(r+1), so both the number of observables and ambient real dimension are exactly n=r+1; the witness is not allowed to escape into a larger dimension.",
+      "definitions": "realOuter w has entries (wᵢ:ℂ)(wⱼ:ℂ). For real unit w this is ww†: a rank-one orthogonal projection and pure density matrix. Thus I−realOuter(qᵢ) is a real orthogonal projection of rank n−1, and realOuter v is a pure density state.",
+      "hypotheses": "The target explicitly requires every qᵢ and v to have squared-coordinate sum 1. Those normalization equations imply all required density/projection identities, nonzero excluded directions and codimension exactly one; no extra spectral assumption is hidden.",
+      "conclusion": "The displayed mean equality is −c r, precisely the source lower extremum. The coordinate form is a concrete equivalent description of real codimension-one projections with a pure state, stronger than merely saying a finite-dimensional minimum exists.",
+      "boundary_cases": "At r=0, q and v are unit real vectors in dimension 1. Hence q qᵀ=I and P₁=I−q qᵀ=0, while c 0=0. This retains the explicitly requested n=1 zero-projection case.",
+      "nonvacuity": "The source construction lines 150–189 is realizable: start Pₙ=I−e₀e₀ᵀ, v₁=e₀; for r<n choose qᵣ=βᵣeᵣ+αᵣvᵣ and vᵣ₊₁=αᵣeᵣ+βᵣvᵣ. Orthogonality and α²+β²=1 give all unit-vector hypotheses.",
+      "dependencies": "The induction keeps eigenvalues 1 on unused coordinates and −cᵣ on vᵣ. Its reducing two-plane gives the equality from lines 150–163; the updated complement I−qᵣqᵣᵀ acts there as the stated rank-one p pᵀ. It requires the scalar range to define real α,β.",
+      "scope_and_credit": "The written recurrence and rate are explicitly prior Sun–Luo–Ye results; Strang is credited for the Jordan-product estimate. Ma (Chrono AI) and Zhang (NUS and Chrono AI) supply the pointer adaptation and explicit construction. This audit gives no new mathematical authorship or proof credit."
+    },
+    {
+      "clause": "upper-attainment",
+      "verdict": "matches",
+      "quantifiers": "For every r≥0, the target chooses a dimension-1 density matrix and all r+1 projections equal to I. An unrestricted finite-dimensional endpoint statement permits this fixed positive dimension.",
+      "definitions": "The same density, mean and normalized nested recursion are used; the family (fun _ => 1) consists of identity matrices and nested products remain I.",
+      "hypotheses": "Only existence of a trace-one PSD 1×1 matrix is required. Taking ρ=[1] satisfies it; the identity matrices are automatically orthogonal projections.",
+      "conclusion": "The target asserts mean=1 for each positive length, matching the source last sentence of Theorem 1 and the identity choice in proof line 148.",
+      "boundary_cases": "The argument includes length n=1 and dimension d=1. It does not depend on the negative endpoint construction or on a nonzero c r.",
+      "nonvacuity": "ρ=[1] and Aᵢ=[1] give mean=Tr([1])=1 directly for every r, so this existential statement is concrete and compatible with all bound hypotheses.",
+      "dependencies": "The proof is induction on nested with identity multiplication and the trace normalization. It is already an immediate consequence of the definitions, requiring no additional theorem or external optimizer.",
+      "scope_and_credit": "The written recurrence and rate are explicitly prior Sun–Luo–Ye results; Strang is credited for the Jordan-product estimate. Ma (Chrono AI) and Zhang (NUS and Chrono AI) supply the pointer adaptation and explicit construction. This audit gives no new mathematical authorship or proof credit."
+    },
+    {
+      "clause": "scalar-range-and-limit",
+      "verdict": "matches",
+      "quantifiers": "StrictMono c and the pointwise range are over all natural r. Tendsto is along natural atTop; shifting the manuscript sequence by one index does not change its limit.",
+      "definitions": "c 0=0 and c(r+1)=(1+c r)²/(8(1−c r)) encode c₁=0 and c_(n+1)=F(cₙ). The limit value is the real number 1/3.",
+      "hypotheses": "There are no assumed monotonicity or convergence hypotheses: the scalar facts are demanded as conclusions of the recurrence. c r<1/3 ensures 1−c r>0 throughout.",
+      "conclusion": "StrictMono gives strict increase, every c r lies in [0,1/3), and Tendsto gives the actual limit 1/3. This retains and makes explicit source cₙ↑1/3, including its strictness proved at line 143.",
+      "boundary_cases": "At r=0 the value is 0 and the next is 1/8>0. The limit 1/3 is never a finite sequence value; no equality or fixed-point endpoint is silently permitted.",
+      "nonvacuity": "The recurrence produces actual real values from its initial zero; the invariant interval makes every recursive denominator positive. For instance 0,1/8,81/448 are consistent values.",
+      "dependencies": "Source identities lines 138–148 give F(c)−c=(1−3c)²/[8(1−c)]>0 below 1/3 and 1/3−F(c)>0. Monotone bounded convergence plus continuity and the fixed-point identity force the limit; this limiting passage must be proved in Lean.",
+      "scope_and_credit": "The written recurrence and rate are explicitly prior Sun–Luo–Ye results; Strang is credited for the Jordan-product estimate. Ma (Chrono AI) and Zhang (NUS and Chrono AI) supply the pointer adaptation and explicit construction. This audit gives no new mathematical authorship or proof credit."
+    },
+    {
+      "clause": "listed-exact-values",
+      "verdict": "matches",
+      "quantifiers": "The three equalities are ground real statements about c 1,c 2,c 3, corresponding to manuscript c₂,c₃,c₄ because the Lean base index is zero.",
+      "definitions": "Lean numerals are inferred in ℝ by c, so 1/8,81/448 and 279841/1315328 are exact rational real numbers, not natural division or decimal approximations.",
+      "hypotheses": "These are conclusions of the recursive definition with no numerical assumption or imported computation certificate. The required divisors are nonzero.",
+      "conclusion": "The target retains all three source numerators and denominators exactly: c 1=1/8, c 2=81/448, c 3=279841/1315328; none is replaced by an inequality or approximate value.",
+      "boundary_cases": "The initial c 0=0 is in the definition, and the first reported value is c 1 rather than c 0. The indexing check prevents an off-by-one claim.",
+      "nonvacuity": "Substitution gives F(0)=1/8 and F(1/8)=81/448; substituting 81/448 yields 279841/1315328, compatible with the scalar interval.",
+      "dependencies": "Finite rational arithmetic after unfolding c proves these equations. Their inclusion is separate from proving the recurrence invariant interval and asymptotic, so checking this finite prefix cannot certify those infinite claims.",
+      "scope_and_credit": "The written recurrence and rate are explicitly prior Sun–Luo–Ye results; Strang is credited for the Jordan-product estimate. Ma (Chrono AI) and Zhang (NUS and Chrono AI) supply the pointer adaptation and explicit construction. This audit gives no new mathematical authorship or proof credit."
+    },
+    {
+      "clause": "asymptotic",
+      "verdict": "matches",
+      "quantifiers": "The limit universally ranges over natural r→∞ and scales the positive scalar gap by (r:ℝ)+1, the exact manuscript length n.",
+      "definitions": "Tendsto ((r+1)(1/3−c r))→16/27 is equivalent to (1/3−cₙ)∼16/(27n) since the comparison constant 16/27 is nonzero and n=r+1>0.",
+      "hypotheses": "No asymptotic assertion is assumed. The preceding strict interval gives positive δₙ and permits reciprocation; this dependence is essential.",
+      "conclusion": "The exact limiting coefficient 16/27 is retained. The statement is full asymptotic equivalence through the scaled-gap limit, rather than merely gap→0 or an O(1/n) estimate.",
+      "boundary_cases": "All finite gaps are positive; only the limit is zero. The shift r+1 preserves the asymptotic and avoids dividing by a zero initial length.",
+      "nonvacuity": "The actual recurrence has δ₁=1/3>0 and δ₂=5/24>0. Its scalar evolution, rather than any empty family of matrix hypotheses, determines this limit.",
+      "dependencies": "Lines 191–198 derive δₙ₊₁=δₙ(16−3δₙ)/(16+24δₙ) and reciprocal increments 27/(16−3δₙ)→27/16. Telescoping/Cesàro averaging, then inversion of a positive nonzero limit, gives nδₙ→16/27. The limiting and inversion dependencies must be supplied to Lean.",
+      "scope_and_credit": "The written recurrence and rate are explicitly prior Sun–Luo–Ye results; Strang is credited for the Jordan-product estimate. Ma (Chrono AI) and Zhang (NUS and Chrono AI) supply the pointer adaptation and explicit construction. This audit gives no new mathematical authorship or proof credit."
+    },
+    {
+      "clause": "uniform-unattained-infimum",
+      "verdict": "matches",
+      "quantifiers": "projectionValues ranges over every r≥0,d>0, every density matrix and every projection family. The set includes all finite positive lengths and all unrestricted finite dimensions used in the source infimum.",
+      "definitions": "A member x is exactly mean ρ A under the already checked physical predicates. sInf is the real infimum; the explicit nonmembership clause concerns the same entire set.",
+      "hypotheses": "No fixed length, dimension, rank or pure-state hypothesis restricts the set. The set is nonempty and bounded below by −1/3, so Lean real sInf denotes the intended mathematical infimum rather than an empty/unbounded default.",
+      "conclusion": "The final conjunct states both sInf projectionValues=−1/3 and −1/3∉projectionValues. It retains exactness and unattainment, not simply a uniform lower bound.",
+      "boundary_cases": "For every finite r, −c r>−1/3, so even the sharp finite minimum stays strictly above the infimum. The limit of lower witnesses approaches −1/3 but is not a finite-dimensional witness at any finite length.",
+      "nonvacuity": "The identity family gives a member 1. The dimension-n lower witnesses give members −c r at every r, approaching −1/3; thus the set is nonempty and the infimum is approached by actual realizable instances.",
+      "dependencies": "Combine the all-density interval, scalar strict range/limit and real lower attainment: lower boundedness gives inf≥−1/3, the attaining sequence gives the reverse inequality, and strict finite bounds prove nonmembership. The source theorem consequence follows from these complete dependencies.",
+      "scope_and_credit": "The written recurrence and rate are explicitly prior Sun–Luo–Ye results; Strang is credited for the Jordan-product estimate. Ma (Chrono AI) and Zhang (NUS and Chrono AI) supply the pointer adaptation and explicit construction. This audit gives no new mathematical authorship or proof credit."
+    }
+  ],
+  "evidence_identity": {
+    "canonical_live_digest_matches": true,
+    "target_file_matches_embedded_lean": true,
+    "target_digest": "68766d7f2a9af3ca2cf3caac1cac4fa326549bf44e81af852d30bb3ef758d918",
+    "complete_source_sha256": "be88abca77659a879bca77ea54205614f48708a4c754b7811c9a092fa5045c31",
+    "source_bytes": "note.tex",
+    "opened_evidence_manifest": "evidence.json"
+  },
+  "existing_lean_review": {
+    "classification": "bridge-needed",
+    "pin": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+    "scope": "Independently fetched and read the complete SequentialWeakPointerRefutation module (comparison.lean).",
+    "evidence": "nestedAnti and pointerMean use r+1 observables with factor 2^(-r), matching nested r after distributing each 1/2. claim is the universal −1/8 lower bound for pure states/projections; result proves ¬claim using three explicit C³ projections and mean −1/6. There is no seven-part sharp finite-length theorem in this inspected module.",
+    "reusable": "Coordinate normalization and the fixed witness can be bridged, but the spectral induction, mixed-state order bounds, all-length real attaining construction and scalar limits still need formal derivations. The written theorem is already mathematically known; that does not mean this complete Lean target is covered.",
+    "limit": "No all-library or global noncoverage claim; only the named complete immutable comparison module was checked."
+  },
+  "reading_review": {
+    "en": "Supported: the statement names the full interval, both endpoints, real dimension-n attainment, strict limit, three exact constants, asymptotic and unattainment. Motivation correctly identifies replacing the −1/8 conjecture, while contribution and credit distinguish prior spectral results from this adaptation.",
+    "zh": "支持：中文保留所有长度、混态、n维实余维一达到、严格极限、三个准确有理常数、渐近等价以及有限长度不达到；动机、证明贡献与英文一致，且保留 Sun–Luo–Ye、Strang、原问题作者及已有 Lean 见证署名。"
+  },
+  "priority_and_prerequisites": "Prepare #274 before #275: its all-density bound and actual projection endpoint witnesses are precisely the inputs to the positive-contraction transfer. Useful independent prerequisites are finite-dimensional PSD order/trace, the spectral bound, the real construction and scalar sequence limits. No Gaussian formalization is needed.",
+  "validation_status": {
+    "actual_lean_elaboration": "unperformed",
+    "kernel_proof_verification": "unperformed",
+    "admission": "not admitted",
+    "required_next_gates": [
+      "Elaborate these exact bytes and run the closed-Prop guard in the existing pinned Linux profile (Lean v4.35.0; Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679).",
+      "Require pinned CI and protected maintainer source review/admission; this audit is neither a proof receipt nor credit."
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 552,
+  "source_digest": "6353b199ad813cee9e13945899cdffe81688bdec61bda1671147615ee74c392a",
+  "producer_operation": "codex-source-decomposition-theory-20261130-request-552",
+  "target_id": "request-552",
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  },
+  "canonical_input": {
+    "title": "[Formalization] Equal Gram matrices preserve all labelled measurement probabilities | DOI:10.5281/zenodo.24405810 | Lemma 1 (lem:gram)",
+    "body": "This is a formalization request for a written result, not an open mathematical conjecture.\n\n### Exact target\n\nThe target is finite labelled ensembles of normalized complex pure states, including non-spanning and linearly dependent families in possibly different finite-dimensional ambient spaces. Use the same finite outcome labels on both sides.\n\nTwo labelled pure-state ensembles with identical Gram matrices have\nthe same attainable measurement probabilities, including the same optimal\nminimum-error success for any fixed priors.\n\n### Source registered through Mathesis\n\n- Paper: Flat averages refute Zhan–Gupta–Hillery, Section 5, Conjecture 2 (2024, p. 10:11): an extension of Skotiniotis et al. (2018), by Haobo Ma and Wenlin Zhang.\n- Exact source: https://doi.org/10.5281/zenodo.24405810, Lemma 1 (lem:gram); [pinned TeX source](https://github.com/mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging/blob/548dd69218d6d2ce2ff80c06e5891eb4435c62d6/manuscript/note.tex).\n- Mathesis record: https://mathesis-omega-research.apps.chrono-ai.fun/papers/zhan-gupta-hillery-detector-sensor-flat-averaging?version=3\n- Paper repository: https://github.com/mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging\n- Use: Transfer the flat Gram family and the direct-sum construction back to sensor probes.\n- Historical context: Zhan–Gupta–Hillery, 2024 (DOI:10.1145/3655028); Skotiniotis–Hotz–Calsamiglia–Muñoz-Tapia, arXiv:1808.02729v1 (2018), and the expanded 2024 article (DOI:10.1103/PhysRevResearch.6.033329). See the manuscript for statement-specific attribution and earlier relevant work.\n\n<!-- tbook:mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging:zhan-gupta-hillery-detector-sensor-flat-averaging:gram-transfer -->\nDOI:10.5281/zenodo.24405810 | Lemma 1 (lem:gram)\n\n- Book and chapter: https://papers.trureturing.org/zhan-gupta-hillery-detector-sensor-flat-averaging/en/01-flat.html#gram-transfer (source handoff; page may not yet be published), environment `gram-transfer`.\n- Use: Transfer the flat Gram family and the direct-sum construction back to sensor probes.\n- Exact statement to formalize: the complete target above, not the frozen comparison.\n- Lean search: `8a24ea4e79de962725aab9d9b49cc605fcc211d8`; inspected Quantum paths and declaration evidence for equal Gram/isometry, Dicke optimisation, strict averaging, measurement, unambiguous discrimination and auxiliary reductions. Closest public declaration: `D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq`. The frozen matrix theorem gives only a unitary on the same codomain. The requested statement directly compares all POVM statistics, in both directions, also for ensembles in different ambient spaces, and gives equal optima for fixed priors.\n",
+    "updated_at": "2026-11-23T21:00:16Z",
+    "public_api_revision": 135,
+    "public_api_observed_at": "2026-11-29T17:00:40.878879757Z",
+    "digest_convention": "SHA256(UTF8(canonical GitHub title + newline + canonical body)); public display removes Formalization prefix"
+  },
+  "target": {
+    "request": 552,
+    "title": "Equal Gram matrices preserve labelled POVM statistics and fixed-prior optima",
+    "source_url": "https://github.com/mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging/blob/548dd69218d6d2ce2ff80c06e5891eb4435c62d6/manuscript/note.tex",
+    "request_source_digest": "6353b199ad813cee9e13945899cdffe81688bdec61bda1671147615ee74c392a",
+    "state": "preparing",
+    "target_digest": "34e8dd2fa1a366fab3754db2ced77ef4b1d330151dde608624cc286e42c4e33f",
+    "lean": "import Mathlib\n\n/- Author-side statement draft; NOT elaborated, audited, admitted, or ready.\n   Lemma 1, note.tex at 548dd69218d6d2ce2ff80c06e5891eb4435c62d6.\n   No spanning or linear-independence assumption is imposed. -/\nopen scoped BigOperators\nopen Matrix\n\nnoncomputable def Request552.gram {d n : ℕ} (v : Fin n → Fin d → ℂ) (i j : Fin n) : ℂ :=\n  ∑ r, star (v i r) * v j r\n\nnoncomputable def Request552.psd {d : ℕ} (A : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  Aᴴ = A ∧ ∀ z : Fin d → ℂ,\n    0 ≤ (∑ r, ∑ s, star (z r) * A r s * z s).re\n\nnoncomputable def Request552.povm {d k : ℕ} (M : Fin k → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, Request552.psd (M a)) ∧ ∑ a, M a = 1\n\nnoncomputable def Request552.probability {d : ℕ} (v : Fin d → ℂ)\n    (A : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (∑ r, ∑ s, star (v r) * A r s * v s).re\n\nnoncomputable def Request552.statistics {d n k : ℕ} (v : Fin n → Fin d → ℂ) :\n    Set (Fin n → Fin k → ℝ) :=\n  {p | ∃ M : Fin k → Matrix (Fin d) (Fin d) ℂ,\n    Request552.povm M ∧ ∀ i a, p i a = Request552.probability (v i) (M a)}\n\nnoncomputable def Request552.successValues {d n : ℕ} (v : Fin n → Fin d → ℂ) (π : Fin n → ℝ) : Set ℝ :=\n  {s | ∃ M : Fin n → Matrix (Fin d) (Fin d) ℂ,\n    Request552.povm M ∧ s = ∑ i, π i * Request552.probability (v i) (M i)}\n\n\n/-- Equal Gram matrices preserve every finite labelled POVM probability table\nand the fixed-prior minimum-error optimum, also between different dimensions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d e n : ℕ) (v : Fin n → Fin d → ℂ) (w : Fin n → Fin e → ℂ),\n    (∀ i, Request552.gram v i i = 1) →\n    (∀ i, Request552.gram w i i = 1) →\n    (∀ i j, Request552.gram v i j = Request552.gram w i j) →\n    (∀ k : ℕ, 0 < k →\n      Request552.statistics (k := k) v = Request552.statistics (k := k) w) ∧\n    (∀ π : Fin n → ℝ, (∀ i, 0 ≤ π i) → (∑ i, π i) = 1 →\n      sSup (Request552.successValues v π) = sSup (Request552.successValues w π))\n",
+    "review": {
+      "source_statement": "The complete finite ensemble/POVM statement in canonical issue #552 and Lemma 1; normalized pure states may be dependent and non-spanning, and ambient dimensions may differ.",
+      "definitions": "Vectors are explicit complex coordinate functions. gram is conjugate-linear in its first vector. psd means Hermitian and nonnegative quadratic form, exactly finite complex positive semidefiniteness. A POVM is a finite family of PSD matrices summing to identity. statistics contains every complete state/outcome probability table. successValues is the set of diagonal fixed-prior scores.\n\nOriginal author quantifier reading: d,e,n are arbitrary finite natural dimensions/label counts. Every normalized ensemble pair with identical Gram matrix is covered. Outcome count k is any positive integer. Priors are nonnegative real weights summing to one; zero prior weights are allowed.",
+      "hypotheses": "No rank, independence, spanning, strictly-positive prior, or equal-dimension assumption is introduced. Matrices/vectors/priors are all bound internally; there is no external proposition parameter.\n\nOriginal author boundary reading: k≥1 encodes a measurement with at least one outcome; zero outcomes is not a physical POVM and is excluded explicitly. n=0 gives the single empty table for k≥1; no normalized prior on empty labels exists. Zero ambient dimension is allowed: a nonempty normalized ensemble there is impossible, while empty ensembles still behave correctly. One state, one outcome, dependent families, zero priors and unused orthogonal complements are included.\n\nOriginal author nonvacuity reading: Take d=e=1 and any positive n, all states the unit vector. The Gram matrix is all ones, and every finite classical probability distribution defines a POVM. Different ambient dimensions are realized by embedding this state into dimension two.",
+      "conclusion": "Equality of the two sets of full labelled probability tables and equality of sSup of attainable success values. For admissible priors the label set is nonempty, POVMs exist and scores are bounded in [0,1]; the finite-dimensional compactness in the source identifies this supremum with the attained optimum.",
+      "correspondence": "Every requested probability and fixed-prior clause is represented. sSup is used only after the source guarantees a genuine nonempty bounded feasible score set. The source proof is self-contained for this lemma. This is preparer reasoning, not a separate semantic audit.\n\nOriginal author dependency reading: Finite-dimensional span isometry from equal Gram matrices, compression and orthogonal complement extension of positive operators, finite sums and compactness of the finite POVM set for attainment. No sensor-model optimizer or global symmetry theorem is assumed.",
+      "scope": "Priority: foundational supplier for canonical requests #553, #555, #556, #558, #559 and #561, all of which use Gram transfer. The short complete source and explicit full-statistics statement make this an actionable early preparation. No new mathematical novelty or ecosystem-wide absence is asserted.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending.",
+      "reviewer": "codex-source-decomposition-theory-20261130-request-552"
+    }
+  },
+  "sources": {
+    "note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/zhan-gupta-hillery-detector-sensor-flat-averaging/548dd69218d6d2ce2ff80c06e5891eb4435c62d6/manuscript/note.tex",
+      "sha256": "f44bd05790f9089fc326c6f039641cb9cf314664cc69abac177a063d344172a2",
+      "revision": "548dd69218d6d2ce2ff80c06e5891eb4435c62d6",
+      "locator": "Section 1, Lemma 1 (lem:gram) and complete span-isometry/POVM extension proof",
+      "read_scope": "Complete standalone TeX manuscript including definitions, all proofs, scope and bibliography; no TeX input/include dependencies"
+    }
+  },
+  "clauses": [
+    {
+      "id": "all-labelled-probabilities",
+      "source": "note.tex",
+      "excerpt": "Two labelled pure-state ensembles with identical Gram matrices have\nthe same attainable measurement probabilities, including the same optimal\nminimum-error success for any fixed priors.",
+      "lean_fragment": "Request552.statistics (k := k) v = Request552.statistics (k := k) w"
+    },
+    {
+      "id": "fixed-prior-optimum",
+      "source": "note.tex",
+      "excerpt": "minimum-error success for any fixed priors.",
+      "lean_fragment": "sSup (Request552.successValues v π) = sSup (Request552.successValues w π)"
+    }
+  ],
+  "reading": {
+    "en": {
+      "statement": "Every finite labelled ensemble of normalized complex vectors has exactly the same attainable labelled POVM probability tables as any ensemble with the same Gram matrix, even in another ambient dimension. Consequently every fixed probability distribution on the labels has the same optimal minimum-error success.",
+      "motivation": "A discrimination experiment depends only on the ensemble Gram matrix. This lets a direct-sum or flat-family construction transfer back to a physical sensor probe, while preserving every outcome probability rather than just one score.",
+      "contribution": "Construct the isometry between ensemble spans, compress each POVM, transport it and extend over the orthogonal complement; prove both directions. The fixed-prior optimum is then a consequence of equality of attainable statistics.",
+      "credit": "The written Lemma 1 is by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). The manuscript identifies earlier detector-sensor and square-root measurement work separately. Sirui Lu and the QICLean/TNLean contributors retain credit for the inspected same-codomain unitary theorem."
+    },
+    "zh": {
+      "statement": "对有限个有标签的归一化复向量，只要两个系综的 Gram 矩阵相同，即使环境维数不同，其全部有限标签 POVM 概率表也完全相同。因此，任意固定先验分布下的最小错误判别最优成功率相同。",
+      "motivation": "这个结果使判别实验只依赖 Gram 矩阵，从而把直和构造或平坦族的测量结果传回真实传感器探针。保留每个标签的概率也能用于无歧义判别。",
+      "contribution": "需要在两个向量张成空间之间构造等距映射，压缩并传递 POVM，再把测量延拓到正交补；两个方向都必须证明。最优成功率相同应从全部可达概率表相同推出。",
+      "credit": "书面引理由 Haobo Ma（Chrono AI）和 Wenlin Zhang（NUS 与 Chrono AI）给出。保留原文对探测器传感器模型及平方根测量的既有工作署名，也保留 Sirui Lu、QICLean 和 TNLean 对同环境维数酉延拓定理的贡献。"
+    }
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "comparison": {
+    "scope": "Complete 123-line GramUnitaryExtension.lean read at the requested pin; only one candidate supplier inspected, not a full Mathlib or trureturing inventory.",
+    "url": "https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Quantum/Algebra/GramUnitaryExtension.lean",
+    "sha256": "79de88839fd53930646a510fa50278ac2fc25c19f641aec63a5fa634e7b3966a",
+    "declaration": "exists_unitary_mul_eq_of_conjTranspose_mul_eq {m n} ... (B A : Matrix m n ℂ) (hGram : Bᴴ * B = Aᴴ * A) : ∃ U : Matrix.unitaryGroup m ℂ, B = U * A",
+    "exact_limit": "Same codomain m is shared; does not state transport of POVMs, different ambient dimensions, or equality of all labelled probabilities and optima. Padding may allow reuse, but that derivation has not been formalized."
+  },
+  "remaining": [
+    "Separate source auditor must read complete immutable sources, review every definition and clause, and emit own audit; this proposal is not that audit.",
+    "Actual Lean elaboration plus closed-Prop guard in the existing pinned Linux environment; no compiler was run here.",
+    "Protected maintainer admission and source-binding review; no registry, proof, credit or environment has been changed."
+  ]
+}

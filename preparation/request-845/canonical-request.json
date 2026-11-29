@@ -1,0 +1,9 @@
+{
+  "number": 845,
+  "title": "[Formalization] For odd d, a≠0 and a normalized almost-flat SIC vector ψ, with D_(a,b)=ω^(ab/2)X^aZ^b, the sum over b≠0 of ⟨ψ,D_(a,b)ψ⟩ equals −√(d+1)⟨ψ,X^aψ⟩. | No DOI | §2, Proposition 1 and equations (10)–(12)",
+  "body": "## Exact mathematical statement\n\nFor odd d, a≠0 and a normalized almost-flat SIC vector ψ, with D_(a,b)=ω^(ab/2)X^aZ^b, the sum over b≠0 of ⟨ψ,D_(a,b)ψ⟩ equals −√(d+1)⟨ψ,X^aψ⟩.\n\n## Source and exact location\n\n- No DOI\n- arXiv: https://arxiv.org/abs/2512.13201v1\n- Public source: https://arxiv.org/abs/2512.13201v1\n- Source location: §2, Proposition 1 and equations (10)–(12)\n- Note location: Section 2, displayed displacement sum\n\n## Why formalize it\n\nCaptures the exact normalized symmetric Weyl phase convention.\n\n<!-- outreach-formalization:89230e3f611869d16aa6bcbffa2619e76a89bc1bd44ce5efe4fc1ea830ffcb3a -->",
+  "state": "open",
+  "updated_at": "2026-11-29T02:38:06Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/845",
+  "source_digest": "a281d8c9be704ffc6d19acf180c3220ca8ff67f621e996b020d16013b5a0c9f7"
+}

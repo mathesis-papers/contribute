@@ -1,0 +1,126 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 841,
+  "source_digest": "97b01cec59397cd1c1cef28a4e8c96c4f71518aaef3d726dc1cae0a9c35a21a0",
+  "producer_operation": "codex-local-source-decomposition-20261130-discrete-request-841",
+  "target_id": "request-841",
+  "target": {
+    "request": 841,
+    "request_source_digest": "97b01cec59397cd1c1cef28a4e8c96c4f71518aaef3d726dc1cae0a9c35a21a0",
+    "title": "Let P be a finite poset and M its maximal elements. A family of ideals of P is Boolean exactly when their complements are nonem… | No DOI | §6, Question 6.1, second sentence and Question 6.2, second sentence, PDF p. 22; see also Li, DOI 10.",
+    "source_url": "https://github.com/mathesis-papers/garber-et-al-2026-tamari-boolean-antichains/blob/cde57d4853b8a0bf3580333ac205fd0d687815e1/versions/v2/manuscript/note.tex",
+    "state": "preparing",
+    "target_digest": "7d70e8343362275dada2e4cbc79431ae8bb053d72df8585ee0c3beab3c73eefd",
+    "lean": "import Mathlib\n\nnamespace Prepared\n\nvariable {P : Type} [PartialOrder P]\n\ndef lower (I : Set P) : Prop := ∀ x ∈ I, ∀ y, y ≤ x → y ∈ I\n\ndef upper (U : Set P) : Prop := ∀ x ∈ U, ∀ y, x ≤ y → y ∈ U\n\ndef idealFamily (C : Set (Set P)) : Prop := ∀ I ∈ C, lower I\n\ndef booleanFamily (C : Set (Set P)) : Prop :=\n  Set.univ ∉ C ∧\n  (∀ I ∈ C, ∀ J ∈ C, I ≠ J → ¬ I ⊆ J) ∧\n  ∀ S T : Set (Set P), S ⊆ C → T ⊆ C →\n    (⋂₀ S) ∪ (⋂₀ T) = ⋂₀ (S ∩ T)\n\ndef maximal (m : P) : Prop := ∀ a : P, m ≤ a → a ≤ m\n\ndef region (m : P) : Set P :=\n  {x | ∀ a : P, maximal a → (x ≤ a ↔ a = m)}\n\ndef maximumFamily (C : Set (Set P)) : Prop :=\n  idealFamily C ∧ booleanFamily C ∧ C.ncard = Nat.card {m : P // maximal m}\n\ndef generatedIdeal (C : Set (Set P)) : Set (Set P) :=\n  {I | lower I ∧ ∃ J ∈ C, I ⊆ J}\n\ndef validTuple (a : P → Set P) : Prop :=\n  (∀ m : P, ¬ maximal m → a m = ∅) ∧\n  ∀ m : P, maximal m →\n    (∀ x ∈ a m, x ∈ region m ∧ x ≠ m) ∧\n    ∀ x ∈ a m, ∀ y : P, y ∈ region m → y ≠ m → y ≤ x → y ∈ a m\n\nend Prepared\n\n/-- Author-side draft only; the inverse maps encode an order isomorphism. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (P : Type) [Finite P] [PartialOrder P],\n    (∀ C : Set (Set P), Prepared.idealFamily C →\n      (Prepared.booleanFamily C ↔\n        (∀ I ∈ C, (Iᶜ).Nonempty ∧ Prepared.upper Iᶜ) ∧\n        ∀ I ∈ C, ∀ J ∈ C, I ≠ J → Disjoint Iᶜ Jᶜ)) ∧\n    IsGreatest {k : ℕ | ∃ C : Set (Set P), Prepared.idealFamily C ∧\n      Prepared.booleanFamily C ∧ C.ncard = k}\n      (Nat.card {m : P // Prepared.maximal m}) ∧\n    (∃ f : Set (Set P) → (P → Set P), ∃ g : (P → Set P) → Set (Set P),\n      (∀ C, Prepared.maximumFamily C → Prepared.validTuple (f C) ∧ g (f C) = C) ∧\n      (∀ a, Prepared.validTuple a → Prepared.maximumFamily (g a) ∧ f (g a) = a) ∧\n      ∀ C D, Prepared.maximumFamily C → Prepared.maximumFamily D →\n        (Prepared.generatedIdeal C ⊆ Prepared.generatedIdeal D ↔\n          ∀ m : P, Prepared.maximal m → f C m ⊆ f D m)) ∧\n    (IsEmpty P → ∃! C : Set (Set P), Prepared.maximumFamily C)\n",
+    "review": {
+      "reviewer": "Author-side preparation: target_decompose_discrete; no independent semantic approval.",
+      "source_statement": "For any finite poset P with maximal elements M, a family of lower sets is Boolean precisely when its complements are nonempty pairwise disjoint upper sets. The maximum family size is |M|. Ordered by inclusion of generated ideals, the maximum families form the product of lower-set lattices J(P_m minus {m}), where P_m consists of points below exactly the maximal element m; the empty-poset product is a singleton.",
+      "definitions": "Ideals are lower sets including empty; Boolean means an antichain excluding the top ideal P and satisfying the full meet/join identity for all subfamilies, including empty meets. region m is exactly the points with unique maximal element m above them. A tuple is a lower set in region(m) minus {m} for each maximal m; off-maximal coordinates are fixed empty so they add no spurious freedom. Inverse functions plus the inclusion equivalence encode the complete product order, not a cardinality-only bijection.",
+      "hypotheses": "The poset P may be empty. Then the unique maximum family is the empty family and the product over no maximal elements has one element. Single maximal elements and incomparable posets remain included. Arbitrary nondistributive lattice claims are excluded; J(P) is a distributive lower-set lattice.",
+      "conclusion": "For any finite poset P with maximal elements M, a family of lower sets is Boolean precisely when its complements are nonempty pairwise disjoint upper sets. The maximum family size is |M|. Ordered by inclusion of generated ideals, the maximum families form the product of lower-set lattices J(P_m minus {m}), where P_m consists of points below exactly the maximal element m; the empty-poset product is a singleton.",
+      "correspondence": "For any nonempty finite P, take the complementary upper sets {m} at every maximal m; their ideal complements form a Boolean family of size |M|. For a chain there is one maximal coordinate; for an antichain all component posets are empty and there is a unique maximum family. Empty P is handled explicitly.",
+      "scope": "Proposition 4 and its order argument are written by Haobo Ma and Wenlin Zhang. Garber, Goltermann, Horiatakis, König and Gottesman posed the questions; A. C. Li’s Theorem 5.1 already gives the disjoint-upper-set description. The product order must not be advertised as a new proof of the earlier characterization."
+    }
+  },
+  "sources": {
+    "garber-note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/garber-et-al-2026-tamari-boolean-antichains/cde57d4853b8a0bf3580333ac205fd0d687815e1/versions/v2/manuscript/note.tex",
+      "revision": "cde57d4853b8a0bf3580333ac205fd0d687815e1",
+      "sha256": "5c426be10d45135e42353cdff583fae0e7de75b7b21ae546d49bc89d09ea467f",
+      "locator": "v2, Section 5, Proposition 4 and complete proof; Section 1 equation (1) and generated-ideal convention"
+    }
+  },
+  "clauses": [
+    {
+      "id": "boolean-characterization",
+      "source": "garber-note.tex",
+      "excerpt": "A family in $\\Ideals(P)$ is Boolean precisely when the complements of its members are nonempty pairwise disjoint upper sets of $P$. The maximum size is $|M|$",
+      "lean_fragment": "(Prepared.booleanFamily C ↔",
+      "author_correspondence": {
+        "domains_quantifiers": "Ideals are lower sets including empty; Boolean means an antichain excluding the top ideal P and satisfying the full meet/join identity for all subfamilies, including empty meets. region m is exactly the points with unique maximal element m above them. A tuple is a lower set in region(m) minus {m} for each maximal m; off-maximal coordinates are fixed empty so they add no spurious freedom. Inverse functions plus the inclusion equivalence encode the complete product order, not a cardinality-only bijection.",
+        "boundary_cases": "The poset P may be empty. Then the unique maximum family is the empty family and the product over no maximal elements has one element. Single maximal elements and incomparable posets remain included. Arbitrary nondistributive lattice claims are excluded; J(P) is a distributive lower-set lattice.",
+        "nonvacuity": "For any nonempty finite P, take the complementary upper sets {m} at every maximal m; their ideal complements form a Boolean family of size |M|. For a chain there is one maximal coordinate; for an antichain all component posets are empty and there is a unique maximum family. Empty P is handled explicitly.",
+        "coverage": "Author-side complete-statement mapping only; separate reviewer must check every source clause and the relational encoding."
+      }
+    },
+    {
+      "id": "maximum-size",
+      "source": "garber-note.tex",
+      "excerpt": "The maximum size is $|M|$, and the size-$|M|$ families ordered by inclusion of their generated ideals form the product $\\prod_{m\\in M}\\Ideals(P_m\\setminus\\{m\\})$. For $P$ empty the product is a singleton, corresponding to the empty family.\n\\end{proposition}",
+      "lean_fragment": "IsGreatest {k : ℕ | ∃ C : Set (Set P), Prepared.idealFamily C ∧",
+      "author_correspondence": {
+        "domains_quantifiers": "Ideals are lower sets including empty; Boolean means an antichain excluding the top ideal P and satisfying the full meet/join identity for all subfamilies, including empty meets. region m is exactly the points with unique maximal element m above them. A tuple is a lower set in region(m) minus {m} for each maximal m; off-maximal coordinates are fixed empty so they add no spurious freedom. Inverse functions plus the inclusion equivalence encode the complete product order, not a cardinality-only bijection.",
+        "boundary_cases": "The poset P may be empty. Then the unique maximum family is the empty family and the product over no maximal elements has one element. Single maximal elements and incomparable posets remain included. Arbitrary nondistributive lattice claims are excluded; J(P) is a distributive lower-set lattice.",
+        "nonvacuity": "For any nonempty finite P, take the complementary upper sets {m} at every maximal m; their ideal complements form a Boolean family of size |M|. For a chain there is one maximal coordinate; for an antichain all component posets are empty and there is a unique maximum family. Empty P is handled explicitly.",
+        "coverage": "Author-side complete-statement mapping only; separate reviewer must check every source clause and the relational encoding."
+      }
+    },
+    {
+      "id": "product-order",
+      "source": "garber-note.tex",
+      "excerpt": "To compare two maximum families, each lower set $P\\setminus U_m$ in the first must be contained in one of the lower sets $P\\setminus U'_a$ in the second. This forces $U'_a\\subseteq U_m$, hence $a=m$. After taking complements in $P_m$, this is exactly componentwise inclusion.\n\\end{proof}",
+      "lean_fragment": "(Prepared.generatedIdeal C ⊆ Prepared.generatedIdeal D ↔",
+      "author_correspondence": {
+        "domains_quantifiers": "Ideals are lower sets including empty; Boolean means an antichain excluding the top ideal P and satisfying the full meet/join identity for all subfamilies, including empty meets. region m is exactly the points with unique maximal element m above them. A tuple is a lower set in region(m) minus {m} for each maximal m; off-maximal coordinates are fixed empty so they add no spurious freedom. Inverse functions plus the inclusion equivalence encode the complete product order, not a cardinality-only bijection.",
+        "boundary_cases": "The poset P may be empty. Then the unique maximum family is the empty family and the product over no maximal elements has one element. Single maximal elements and incomparable posets remain included. Arbitrary nondistributive lattice claims are excluded; J(P) is a distributive lower-set lattice.",
+        "nonvacuity": "For any nonempty finite P, take the complementary upper sets {m} at every maximal m; their ideal complements form a Boolean family of size |M|. For a chain there is one maximal coordinate; for an antichain all component posets are empty and there is a unique maximum family. Empty P is handled explicitly.",
+        "coverage": "Author-side complete-statement mapping only; separate reviewer must check every source clause and the relational encoding."
+      }
+    },
+    {
+      "id": "empty-poset",
+      "source": "garber-note.tex",
+      "excerpt": "For $P$ empty the product is a singleton, corresponding to the empty family.",
+      "lean_fragment": "(IsEmpty P → ∃! C : Set (Set P), Prepared.maximumFamily C)",
+      "author_correspondence": {
+        "domains_quantifiers": "Ideals are lower sets including empty; Boolean means an antichain excluding the top ideal P and satisfying the full meet/join identity for all subfamilies, including empty meets. region m is exactly the points with unique maximal element m above them. A tuple is a lower set in region(m) minus {m} for each maximal m; off-maximal coordinates are fixed empty so they add no spurious freedom. Inverse functions plus the inclusion equivalence encode the complete product order, not a cardinality-only bijection.",
+        "boundary_cases": "The poset P may be empty. Then the unique maximum family is the empty family and the product over no maximal elements has one element. Single maximal elements and incomparable posets remain included. Arbitrary nondistributive lattice claims are excluded; J(P) is a distributive lower-set lattice.",
+        "nonvacuity": "For any nonempty finite P, take the complementary upper sets {m} at every maximal m; their ideal complements form a Boolean family of size |M|. For a chain there is one maximal coordinate; for an antichain all component posets are empty and there is a unique maximum family. Empty P is handled explicitly.",
+        "coverage": "Author-side complete-statement mapping only; separate reviewer must check every source clause and the relational encoding."
+      }
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+  },
+  "reading": {
+    "en": {
+      "statement": "For any finite poset P with maximal elements M, a family of lower sets is Boolean precisely when its complements are nonempty pairwise disjoint upper sets. The maximum family size is |M|. Ordered by inclusion of generated ideals, the maximum families form the product of lower-set lattices J(P_m minus {m}), where P_m consists of points below exactly the maximal element m; the empty-poset product is a singleton.",
+      "motivation": "The result reduces a global family-order question to independent coordinates in smaller posets. It exposes the information missing from a maximum-size bound or an unstructured Catalan count, and applies to every finite distributive lattice through its lower-set representation.",
+      "contribution": "Prove the Boolean characterization, attain the sharp maximum and build mutually inverse maps with an explicit order correspondence. Retain empty-poset and empty-component cases. The proposed Lean uses relational inverse maps so no unproved lattice instances are hidden in the target.",
+      "credit": "Proposition 4 and its order argument are written by Haobo Ma and Wenlin Zhang. Garber, Goltermann, Horiatakis, König and Gottesman posed the questions; A. C. Li’s Theorem 5.1 already gives the disjoint-upper-set description. The product order must not be advertised as a new proof of the earlier characterization."
+    },
+    "zh": {
+      "statement": "任意有限偏序集 P 的极大元集记为 M。下集族为布尔反链，当且仅当各成员的补集为非空、两两不交的上集。最大成员数为 |M|；按所生成理想的包含关系排序，所有最大族构成各 J(P_m 去掉 {m}) 的乘积，其中 P_m 是仅在极大元 m 下方的点集。空偏序集对应空乘积的唯一元素。",
+      "motivation": "该结构定理将全局族之间的序关系拆成较小偏序集中的独立坐标，提供了单独的基数上界或集合双射无法表达的信息，并可经下集表示推广到任意有限分配格。",
+      "contribution": "贡献者应证明布尔判据、达到最大值的构造，以及互逆映射和完整的包含关系对应；必须保留空偏序集与空分量。草稿使用关系式互逆映射，避免在目标中隐藏尚未证明的格结构实例。",
+      "credit": "书面命题 4 及其序关系论证由 Haobo Ma 与 Wenlin Zhang 给出。问题由 Garber、Goltermann、Horiatakis、König、Gottesman 提出；A. C. Li 的定理 5.1 已给出不交上集刻画，不能将其重复宣传为新的刻画结果。"
+    }
+  },
+  "priority": {
+    "tier": 1,
+    "reason": "Gives a structural order decomposition for every finite distributive lattice, not just an enumeration in Tamari. It turns maximum Boolean families into independent lower-set coordinates, supplying reusable classification and comparison operations.",
+    "entry_prerequisites": "Finite posets, lower/upper sets, distributive set operations and order-preserving bijections. No Tamari machinery or analytic prerequisites.",
+    "domain": "order theory / distributive lattices"
+  },
+  "evidence": [
+    {
+      "path": "evidence/GarberQuestion62.lean",
+      "sha256": "4daee704065ccc3ea1e1eb57be863481c77a7e6dc4fa8709bddbeb877edf9a74",
+      "read_scope": "Complete named module, at immutable source-linked revision; no compiler run or global/transitive coverage certificate.",
+      "limit": "GarberQuestion62.result establishes the maximum Tamari stratum and its comparison orders. The complete inspected module contains neither the distributive-lattice product theorem nor the Boolean complement characterization; imports were not globally searched for every possible related theorem."
+    }
+  ],
+  "remaining": [
+    "Separate whole-source semantic audit and full source-to-Lean correspondence review",
+    "Actual pinned elaboration and closed-Prop guard in existing CI; target is unelaborated",
+    "Bounded existing-code comparison must be extended before asserting full current-library noncoverage",
+    "Protected maintainer admission; no ready status, proof receipt or credit is issued"
+  ]
+}

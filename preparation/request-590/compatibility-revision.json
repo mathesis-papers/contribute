@@ -1,0 +1,51 @@
+{
+  "request": 590,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "bb85be8b673d6c13faf75ca0f03103d63d280fe92a6157bc7d97f034055c16b7",
+    "proposal_digest": "f3c6274fa6aeb88d65adfb2c689db1259e054f2979d8518aa19e1dfa61f6c4a8",
+    "target_sha256": "1046013c8db8ce8134dbbccf8112623ac7102d2fa9a310ba73ecafe576a73b6a",
+    "audit_file_sha256": "9a500b2c39ef77e6ebcf58a077f98485c674469cc90e468dfdf5628d68e21357",
+    "reviewer_prose": "Author-side preparation: target_decompose_discrete; no independent semantic approval."
+  },
+  "revised": {
+    "proposal_file_sha256": "c4691d5600674867f319e70c6ee69cf5baf890164c7e56a702edff6405a501b3",
+    "proposal_digest": "e8cf325b31447d52ef668cf7b76286d340574f301b37b8a183150a0297476b29",
+    "target_sha256": "d491afb2f0cf6edbb9a454bf42de1298680d1385540bf74fc4e83aa4139f5504",
+    "reviewer_component": "codex-local-source-decomposition-20261130-discrete-request-590"
+  },
+  "canonical_source_digest": "865bcc70619cbafb2eba6c6cbc81a85eb30fe1e48045f250c5701c73fbaf32b5",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "rowCoefficient": "Prepared.rowCoefficient",
+      "C": "Prepared.C",
+      "row": "Prepared.row",
+      "writtenCoefficient": "Prepared.writtenCoefficient"
+    },
+    "removed_scope_commands": [
+      "namespace Prepared",
+      "end Prepared"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": false,
+    "explicit_helper_parameters": null,
+    "author_review_field_relocation": {},
+    "changed_clause_fragments": [
+      {
+        "id": "coefficient-bridge-proof",
+        "before": "def rowCoefficient (n : ℤ) (t : ℕ) : ℤ :=",
+        "after": "def Prepared.rowCoefficient (n : ℤ) (t : ℕ) : ℤ :="
+      }
+    ]
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

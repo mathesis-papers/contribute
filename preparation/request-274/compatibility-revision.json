@@ -1,0 +1,88 @@
+{
+  "request": 274,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "402d3c4ca5ee6d264595c86d42f6655522c0893d1c1f87920bb68ac7de30e503",
+    "proposal_digest": "fbf4269204a1c19963c4a55f3aad7b411e78222120cddbe5c0b7b0bba5c80d7d",
+    "target_sha256": "68766d7f2a9af3ca2cf3caac1cac4fa326549bf44e81af852d30bb3ef758d918",
+    "audit_file_sha256": "6a74b8f812ef14a374316f3a87ec9d1ce302b484a09245f98b3162d7b25f2cef",
+    "reviewer_prose": "author-side source decomposition; independent audit pending"
+  },
+  "revised": {
+    "proposal_file_sha256": "49bf207a03c05bfcce064adb3d0b3d1ac94410c2a50d6a0c9489bc80c634ecb0",
+    "proposal_digest": "1fea4b544b365c13153042b03cd3b61e028a31464b13fd9f2430d1848811506e",
+    "target_sha256": "44eefe75ac8a5daa2b08aedd5d3f51b7810df316fb93d470683fed1f2e8ab012",
+    "reviewer_component": "codex-source-decomposition-theory-20261130-request-274"
+  },
+  "canonical_source_digest": "9ac25bc6f10b2e3f919a56fc061b74f84ff0d914228a1ac972bad31ed7537929",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "psd": "PointerDraft.psd",
+      "density": "PointerDraft.density",
+      "projection": "PointerDraft.projection",
+      "effect": "PointerDraft.effect",
+      "c": "PointerDraft.c",
+      "nested": "PointerDraft.nested",
+      "mean": "PointerDraft.mean",
+      "realOuter": "PointerDraft.realOuter",
+      "projectionValues": "PointerDraft.projectionValues"
+    },
+    "removed_scope_commands": [
+      "noncomputable section",
+      "namespace PointerDraft",
+      "end PointerDraft",
+      "open PointerDraft"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": true,
+    "explicit_helper_parameters": null,
+    "author_review_field_relocation": {
+      "quantifiers": "definitions",
+      "boundary_cases": "hypotheses",
+      "nonvacuity": "hypotheses",
+      "dependencies": "correspondence"
+    },
+    "changed_clause_fragments": [
+      {
+        "id": "all-density-sharp-interval",
+        "before": "-c r ≤ mean ρ A ∧ mean ρ A ≤ 1",
+        "after": "-PointerDraft.c r ≤ PointerDraft.mean ρ A ∧ PointerDraft.mean ρ A ≤ 1"
+      },
+      {
+        "id": "real-codimension-one-attainment",
+        "before": "mean (realOuter v) (fun i => 1 - realOuter (q i)) = -c r",
+        "after": "PointerDraft.mean (PointerDraft.realOuter v) (fun i => 1 - PointerDraft.realOuter (q i)) = -PointerDraft.c r"
+      },
+      {
+        "id": "upper-attainment",
+        "before": "density ρ ∧ mean ρ (fun _ : Fin (r + 1) => 1) = 1",
+        "after": "PointerDraft.density ρ ∧ PointerDraft.mean ρ (fun _ : Fin (r + 1) => 1) = 1"
+      },
+      {
+        "id": "scalar-range-and-limit",
+        "before": "Filter.Tendsto c Filter.atTop (nhds (1 / 3 : ℝ))",
+        "after": "Filter.Tendsto PointerDraft.c Filter.atTop (nhds (1 / 3 : ℝ))"
+      },
+      {
+        "id": "listed-exact-values",
+        "before": "c 1 = 1 / 8 ∧ c 2 = 81 / 448 ∧ c 3 = 279841 / 1315328",
+        "after": "PointerDraft.c 1 = 1 / 8 ∧ PointerDraft.c 2 = 81 / 448 ∧ PointerDraft.c 3 = 279841 / 1315328"
+      },
+      {
+        "id": "uniform-unattained-infimum",
+        "before": "sInf projectionValues = -(1 / 3 : ℝ) ∧ -(1 / 3 : ℝ) ∉ projectionValues",
+        "after": "sInf PointerDraft.projectionValues = -(1 / 3 : ℝ) ∧ -(1 / 3 : ℝ) ∉ PointerDraft.projectionValues"
+      }
+    ]
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 846,
+  "source_digest": "2c4352868e1188613bee7579b6aa703933befeb393c39656ef8ce22165c003ad",
+  "proposal_digest": "29bf9c8ce52c14f81fb86383e3d8499ba985c2f82cdf52ddcfb6a75ab4465275",
+  "reviewer_operation": "agent:/root/target_source_audit_quantum",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "even-cyclic-nonexistence",
+      "verdict": "matches",
+      "quantifiers": "The source Corollary2 and canonical846 quantify every even cyclic dimension d>=2 and every ansatz vector, denying that its normalized vector is a standard Weyl-Heisenberg SIC. The draft has every natural d with NeZero, 2<=d, Even d, then every v with ansatz -> not sic. It excludes no even dimension and makes no general statement about other representations.",
+      "definitions": "I derive the source setting first: G=Z/dZ, d>=2, <u,w>=sum_r conj(u_r)w_r, (Xv)_r=v_(r-1), (Zv)_r=omega^r v_r, omega=exp(2pi i/d). Put s=sqrt(d+1)>0, C=s+1>0, L=sC=d+1+s>0. The ansatz fixes v0=i sqrt(s+2), every nonzero coordinate has modulus one, and v_-r=-conj(v_r) for every residue. Its squared norm is (s+2)+(d-1)=L. The draft reproduces these definitions, using a finite sum with phase(b*r). The least-residue exponential is the same cyclic character since changing a representative changes the angle by an integer multiple of 2pi. Normalized is coordinatewise v/sqrt(L); sum norm squares=1 is equivalent to the comparator Hermitian normalization. No source convention is inferred from a URL or a draft review assertion. The unused displacementOverlap definition contains inverse(2), but it is not referenced by this target or by sic; no modular-half operator is needed in even dimension. The SIC predicate uses the unphased X^aZ^b magnitudes, which is valid independently of Weyl scalar phase.",
+      "hypotheses": "The ansatz itself is consistent in even dimensions: at the unique nonzero half-period h=d/2, reflection forces v_h purely imaginary, compatible with unit modulus. It is the additional SIC condition that the theorem refutes. The target does not assume the odd-dimensional shift identity and does not infer a contradiction by adding Odd d.",
+      "conclusion": "The full mathematical conclusion matches the written corollary. Under the hypothetical SIC, the aggregate C(d-1) established before oddness remains valid. At h=d/2, h=-h!=0, conj(v_h)^2=-1 and A_h=L. All other d-2 nonzero residues have 2k!=0 and |A_k|=C. Their aggregate real part is at most -L+(d-2)C, whereas the identity requires C(d-1); the positive gap is L+C. Therefore SIC is impossible.",
+      "boundary_cases": "The first case d=2 is covered: there are zero other nonzero terms, and -L<C is already a strict contradiction. In every even cyclic group the only roots of2k=0 are0 and h, so the count d-2 is exact; it does not assume d prime or a power of two. No tensor-product ansatz or general even-dimensional SIC nonexistence is asserted.",
+      "nonvacuity": "In every even d>=2, v0=i sqrt(s+2) and every nonzero v_r=i satisfies all ansatz clauses, including at h. The source refutes SIC on a nonempty family. This differs from making the implication vacuous through an inconsistent definition. No actual SIC witness is expected or required in this refuted family.",
+      "dependencies": "The direct written Fourier aggregate proof is self-contained and independent of any outside nonexistence theorem. The exact existing module supplies spectral_autocorrelation, diagonal_quartic, midpoint_contraction, sic_overlap_squares and squared_norm before its Odd d theorem. Alternatively -iv is conjugate-reflected and its unitary discrete Fourier transform is real; Fourier conjugation permutes standard Weyl displacements up to phase, preserving SIC. Thus the prior real-fiducial theorem applies.",
+      "scope_and_credit": "The revised bilingual credit correctly attributes the earlier even-dimensional real-fiducial obstruction to Fabián Caro Pérez, Victor Gonzalez Avella and Dardo Goyeneche, Mutually unbiased frames, Quantum6(2022)851, Proposition7, DOI10.22331/q-2022-11-03-851. The exact earlier theorem excludes real fiducials covariant under the standard Weyl-Heisenberg group in even dimension. The present cyclic ansatz yields a conjugate-reflected u=-iv; its unitary DFT is real, and Fourier conjugation permutes all nonidentity cyclic Weyl labels up to scalar phases, preserving SIC magnitudes. Thus this cyclic obstruction is a consequence of that known theorem. Ma (Chrono AI, Singapore) and Zhang (NUS and Chrono AI, Singapore) also supply the distinct direct aggregate proof in the immutable note. BG posed the separate odd-dimensional overlap conjecture; ADF supplied the quartic criterion. Original and existing Lean authors retain credit; this is a formalization task and does not claim new mathematical priority."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "The earlier complete independent source reading establishes every mathematical clause of canonical846: every even d>=2, the specific cyclic reflection ansatz and normalization, and nonexistence of a standard cyclic Weyl-Heisenberg SIC in that family. The exact target, canonical input, note and comparator bytes are unchanged by this revision, including the d=2 empty-remainder boundary and realizable ansatz. The complete note separately identifies the earlier Caro Pérez–Gonzalez Avella–Goyeneche Proposition7 route and distinguishes the different tensor-product constructions at d=4p. The only previous revision requirement was original-source credit in the public bilingual readings. The current six-field metadata patch now preserves those prior authors, exact real-fiducial scope and Fourier bridge, and distinguishes the note direct proof and BG odd conjecture in both languages and supporting references. I checked the narrow patch against independently held old hashes and primary source bytes. There are no omitted mathematical conclusions or remaining credit clauses for this canonical request. All earlier mathematical source correspondence remains supported; actual Lean elaboration and protected admission remain outstanding. This finite checker-compatibility re-audit compared the complete preserved original and current propositions and all helper definitions: spelling the same qualified names explicitly and moving noncomputable to each helper preserves every source clause and the whole closed statement. Review-field consolidation preserves all original quantifier, boundary, nonvacuity and dependency prose. Canonical/source/credit bytes remain bound as before; the revision history records the exact mapping and new identities.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit_quantum",
+    "method": "Original independent complete immutable written-source reading and mathematical derivation, followed by this finite original-source-credit recheck of the current proposal and exact recorded patch. Candidate correspondence and target.review assertions remain untrusted proposal data; journal and complete Proposition7 primary bytes were reread independently. Unchanged mathematical arguments were not repeated. Subsequently, this finite checker-compatibility re-audit independently compared the complete preserved original/current Lean and proposal bytes, verified all helper/reference and review-field mappings, and rebound this same audit only. Author compatibility records and rehashed identities were not semantic approval.",
+    "reviewed_at": "2026-11-29T18:42:27.715129+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null,
+    "reviewed_contracts": [
+      {
+        "path": "/Users/lexa/Desktop/lexa/omega/mathesis-papers-catalog-repo/docs/REQUEST_CURATION.md",
+        "sha256": "9a0efa877ce18ef85889c3154e9ae2dc85a9d3372f8e92392851edfdb9e3e945"
+      },
+      {
+        "path": "/Users/lexa/Desktop/lexa/omega/wishpool/sdk/proof-harness/src/preparation.rs",
+        "sha256": "8cb33fc8209029d4949252460bc0c569ec2131018c4bb5b91e81eef6c3114a99"
+      }
+    ],
+    "initial_reviewed_at": "2026-11-29T17:36:25.115513+00:00"
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "2c4352868e1188613bee7579b6aa703933befeb393c39656ef8ce22165c003ad",
+    "independent_github_title_body_matches": true,
+    "proposal_file_sha256": "186bd30b495f66ea498f8134df55d154c4312d3a4276e7f278d8662b8ad09c6e",
+    "proposal_digest_format": "SHA256 of UTF-8 sorted-key pretty JSON, two-space indent, final newline, matching Rust packed Value convention.",
+    "target_lean_sha256": "2a6d5b65187e50a37a235d28a268d8fbcc1cef08cf732b257debd3d60c64202f",
+    "sources": [
+      {
+        "file": "note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/bengtsson-grassl-2025-almost-flat-sic-conjecture/a685751e0c0e1e748e313a8ddfee784adfa42573/manuscript/note.tex",
+        "revision": "a685751e0c0e1e748e313a8ddfee784adfa42573",
+        "sha256": "cdd87b34c27091c49f6ed30d41f97444b5b4a10f672912c196ac51bb6ac00c1d",
+        "bytes": 10478,
+        "independently_fetched": true
+      }
+    ],
+    "supplementary_source_evidence": [
+      {
+        "file": "note.tex",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/note.tex",
+        "sha256": "cdd87b34c27091c49f6ed30d41f97444b5b4a10f672912c196ac51bb6ac00c1d",
+        "bytes": 10478,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/mathesis-papers/bengtsson-grassl-2025-almost-flat-sic-conjecture/a685751e0c0e1e748e313a8ddfee784adfa42573/manuscript/note.tex"
+      },
+      {
+        "file": "comparison.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/comparison.lean",
+        "sha256": "655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08",
+        "bytes": 16532,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Magic/BengtssonGrasslAlmostFlatSIC.lean"
+      },
+      {
+        "file": "posing.html",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/posing.html",
+        "sha256": "03f5db9d0967f7c2d9dbf14a3c9bb8e9b0c081cf844c254278a180f022cc0c0c",
+        "bytes": 265343,
+        "independently_fetched": true,
+        "url": "https://arxiv.org/html/2512.13201v1"
+      },
+      {
+        "file": "sic-definition.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/sic-definition.lean",
+        "sha256": "34c2258d3f066564e9de554b45072114acbee38e6834223192fb0635c25c3e2b",
+        "bytes": 16581,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Magic/ErewGoldsteinSICStabilizerRefutation.lean"
+      },
+      {
+        "file": "weyl-definition.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/weyl-definition.lean",
+        "sha256": "7d1fde410ad39dcc6a08b6d582b00a58a0f42b1ba545b91a2b6bdd0883218c6c",
+        "bytes": 11478,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Algebra/WeylDisplacement.lean"
+      },
+      {
+        "file": "window-definition.lean",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-843/window-definition.lean",
+        "sha256": "0db10c09b6bf9ce505ca1ce5289679014bdd3e609f785ebf81d2067caf1ec486",
+        "bytes": 7498,
+        "independently_fetched": true,
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Observer/WindowRegister.lean"
+      },
+      {
+        "file": "quantum-primary.html",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-846/quantum-primary.html",
+        "sha256": "8bbd9c1f91ba2b7cd3e30bb76a0edac9dce45d9eb359e70f5f44fc083f3e7580",
+        "bytes": 114186,
+        "independently_fetched": true,
+        "url": "https://quantum-journal.org/papers/q-2022-11-03-851/"
+      },
+      {
+        "file": "even-source.html",
+        "evidence_path": "/tmp/mathesis-good-targets-20261130/audits/request-846/even-source.html",
+        "sha256": "e6ccc8b46a3a0df212352c9f301404c9f0ea68d6097e95ea1f28f3b3cbb96a8e",
+        "bytes": 401936,
+        "independently_fetched": true,
+        "url": "https://arxiv.org/html/2110.08293v2"
+      }
+    ],
+    "canonical_request_file_sha256": "4fedaeb93c75218d39abd5c03c4c2b674c9f104f2079302a9d5d0c3c453a1718",
+    "current_packet_directory": "/Users/lexa/Desktop/lexa/omega/mathesis-contribute/preparation/request-846"
+  },
+  "independent_source_reading": {
+    "complete_source_scope": "The complete 10,478-byte immutable note was independently retrieved from raw GitHub, hash checked against the proposal, and read from documentclass through end{document}, including all three sections, every proof, scope/coverage paragraph and all six bibliography entries. There are no external TeX input/include files or omitted mathematical appendices. I distinguish its actual requested conclusions from other theorems in the same note.",
+    "definitions": "I derive the source setting first: G=Z/dZ, d>=2, <u,w>=sum_r conj(u_r)w_r, (Xv)_r=v_(r-1), (Zv)_r=omega^r v_r, omega=exp(2pi i/d). Put s=sqrt(d+1)>0, C=s+1>0, L=sC=d+1+s>0. The ansatz fixes v0=i sqrt(s+2), every nonzero coordinate has modulus one, and v_-r=-conj(v_r) for every residue. Its squared norm is (s+2)+(d-1)=L. The draft reproduces these definitions, using a finite sum with phase(b*r). The least-residue exponential is the same cyclic character since changing a representative changes the angle by an integer multiple of 2pi. Normalized is coordinatewise v/sqrt(L); sum norm squares=1 is equivalent to the comparator Hermitian normalization. No source convention is inferred from a URL or a draft review assertion.",
+    "argument_before_candidate_mapping": "Independently expanding F_a(b)=sum_r conj(v_(r+a))v_r omega^(br) gives (1/d)sum_b omega^(bt)|F_a(b)|^2=sum_r f_a(r)conj(f_a(r+t)): orthogonality forces u=r+t. At a=t=j this is the diagonal quartic. Under SIC, unnormalized squared overlaps equal C^2 away from (0,0), and L^2=(d+1)C^2 at (0,0). Summing diagonals gives T=2C^2. Midpoint k=r+j and reflection give T=-sum_k conj(v_k)^2 A_k, with A_k=sum_r conj(v_r)v_(r+2k). Since conj(v0)^2=-(s+2) and A0=L, the nonzero aggregate is C(d-1), by (s+2)L-2C^2=C(d-1). Oddness is needed only to make -2k nonzero for k!=0; SIC then gives |A_k|=C. Each real part of conj(v_k)^2 A_k is <=C, so equality of the finite sum forces every term=C and A_k=Cv_k^2. This is the complete mechanism in the written note, not a model-consensus or compilation inference.",
+    "posing_source_convention_check": "I independently fetched arXiv:2512.13201v1 HTML (SHA256 03f5db9d0967f7c2d9dbf14a3c9bb8e9b0c081cf844c254278a180f022cc0c0c). Sections 1-2 confirm X|r>=|r+1>, Z|r>=omega^r|r>, ZX=omega XZ; eqs.(4)-(5) give the ansatz and normalization; eq.(6) gives positive clock overlap; eqs.(7)-(8) give the exact normalized and unnormalized negative-even-shift equations; Proposition1 and eqs.(10)-(12) give the displacement equivalence; eqs.(14)-(15) give the Fourier/quartic inputs. In odd d, tau=-exp(pi i/d)=omega^((d+1)/2), so tau^(ab)=omega^(ab/2) using the inverse of 2 modulo d. Sections 3.3 and 4 exhibit why the phase equation is not a characterization of SIC; the dimension67 example is explicitly called non-SIC. The posing paper is distinct from the complete later note. No requested proof depends on fetching inaccessible posing text: that text was accessible here."
+  },
+  "comparison": {
+    "coverage": "I independently fetched and read all 379 lines of BengtssonGrasslAlmostFlatSIC.lean at d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1 (SHA256 655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08), including definitions, proofs and theorem result. result proves A_j=C v_j^2 for every positive odd cyclic dimension under matching IsAlmostFlat and IsSICFiducial premises. It does not state any of the six exact proposed closed propositions. squared_norm, coordinate_norm_sq, displacement_overlap_sum, overlap_sum, spectral_autocorrelation, diagonal_quartic, conjugate_reflection, midpoint_contraction and phase_saturation are relevant existing suppliers. I also independently opened the pinned IsSICFiducial, displacement and clock/shift definitions. The draft-to-library bridge must identify its explicit exponential with stdAddChar, norm-sum normalization with Hermitian normalization, and its full reflection ansatz with the comparator ansatz (the zero case is automatic). This is source inspection and mathematical coverage analysis; no fresh kernel or CI verification was performed and no ecosystem-wide absence claim is made.",
+    "remaining_formal_bridge": "No even-dimensional nonexistence declaration occurs in the inspected379-line module. Reuse the dimension-free pre-oddness aggregate lemmas; prove the unique half-period and strict bound. Mathematically this is already a consequence of the earlier Caro Pérez et al. real-fiducial theorem, so no new mathematics should be claimed."
+  },
+  "bilingual_reading": {
+    "en": "The statement, motivation and contribution remain unchanged and faithful to every even cyclic d>=2, the specific ansatz and the direct aggregate proof. The revised credit now names all three earlier authors, correct journal/year/article/Proposition7/DOI, and the exact standard-Weyl real-fiducial scope; it explains the -iv/real unitary DFT/SIC-preservation implication and preserves the distinct Ma/Zhang proof and BG odd-conjecture attribution. The original credit finding is resolved.",
+    "zh": "命题、动机与贡献未变，仍准确保留每个偶数循环维数d>=2、特定ansatz和直接聚合证明。修订署名已列出三位既有作者、正确的期刊年份文章号/命题7/DOI和标准Weyl群实fiducial的准确范围；写明-iv、实酉DFT与SIC保持的推论链，并区分Ma/Zhang的直接证明和BG的奇数维猜想。原归功缺口已修复。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "Useful parity boundary and protection against misapplying the cyclic theorem to the different tensor-product ansatz; its mathematical obstruction is known from the2022 real-fiducial theorem.",
+    "prerequisites": [
+      "Dimension-free Fourier aggregate identity under SIC",
+      "Unique nonzero half-period in even ZMod d",
+      "Unit-modulus purely imaginary square equals-1",
+      "Termwise real-part upper bound and L+C>0"
+    ],
+    "reuse_limit": "The comparator theorem result assumes oddness and cannot itself prove this even theorem; its earlier unrestricted lemmas can be reused. The result is not general even-dimensional SIC nonexistence."
+  },
+  "validation_limits": {
+    "lean_elaboration": "UNELABORATED. Neither this finite compatibility review nor the earlier source audits ran Lean, lake, Cargo, any build/install, the closed-Prop guard or proof verification. Actual protected pinned CI and owner admission remain pending.",
+    "required_next_steps": [
+      "Actual pinned CI elaboration of the exact final proposition with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and the closed-Prop guard.",
+      "Protected owner review of the source bytes, separate audit and statement correspondence before any admission."
+    ],
+    "authority": "This is a source audit only. It is not admission, a proof receipt, provider-operation evidence, completion or proof credit."
+  },
+  "required_revisions": [],
+  "prior_source_review": {
+    "source": "Caro Pérez, Gonzalez Avella and Goyeneche, Mutually unbiased frames, arXiv:2110.08293v2, published Quantum6 (2022)851. Journal landing page independently identifies this arXiv version and DOI.",
+    "exact_statement": "Proposition7: Real fiducial states, covariant under the standard Weyl-Heisenberg group, do not exist in any even dimension.",
+    "read_scope": "Opened the journal landing page and the versioned arXiv HTML; read the entire Proposition7 statement/proof and surrounding Fourier/Clifford context. This is a targeted prior-result scope review, not a claim of reading all of that long paper.",
+    "independent_check": "For a real computational-basis state u in even dimension, (X^(d/2)Z)^T=ZX^(d/2)=-X^(d/2)Z. Thus u^T X^(d/2)Z u=0, contradicting the SIC nonidentity magnitude1/s. For the ansatz, u=-iv has u_-r=conj(u_r), so its discrete Fourier transform is real; Fourier is a Clifford symmetry and preserves SIC magnitudes. This independently confirms the prior theorem applies, notwithstanding typographical amplitude-versus-square notation in the displayed published proof.",
+    "limitation": "The later Van Loo–Oggier d=3 mod4 strengthening and the different tensor-product construction were not independently fetched; neither is a dependency of this exact even-dimensional conclusion.",
+    "finite_credit_recheck": "Reread the previously independently fetched journal bibliographic record and complete Proposition7 statement/proof from preserved hash-checked bytes. Names and publication details match the revised credit. For the positive unitary Fourier convention F_rk=omega^(rk)/sqrt(d), reflection u_-r=conj(u_r) makes Fu real by conjugation and reindexing; F X F*=Z and F Z F*=X^-1, so normalization and every nonidentity Weyl overlap magnitude are preserved. This confirms the exact prior theorem applies to the normalized cyclic ansatz. No new remote fetch or formal verification is claimed."
+  },
+  "formal_coverage": {
+    "all_results_are_previously_written_mathematics": true,
+    "complete_current_fixed_target_verified_lean_proof_identified": false,
+    "assessment_scope": "The exact379-line pinned comparator was independently retrieved and its entire source read. Imported definitions were independently checked. This records no verified proof of the current closed draft proposition; it is a bounded source coverage audit, not an ecosystem-wide absence claim. No CI/kernel receipt was retrieved or rerun for the current target.",
+    "classification": "related_formal_suppliers_exist_explicit_formal_bridge_required",
+    "precise_existing_scope": "The existing pre-result suppliers have no Odd d requirement and support the aggregate argument; result itself assumes Odd d and cannot be applied in even dimension. No even cyclic nonexistence declaration appears in this source.",
+    "existing_declarations": [
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "spectral_autocorrelation",
+        "exact_source_signature": "theorem spectral_autocorrelation (f : ZMod d → ℂ) (j : ZMod d) :\n    (∑ b : ZMod d, ZMod.stdAddChar (-(b * j)) *\n      (conj (∑ r, ZMod.stdAddChar (b * r) * f r) *\n        (∑ r, ZMod.stdAddChar (b * r) * f r))) =\n      (d : ℂ) * ∑ r, conj (f r) * f (r + j)"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "midpoint_contraction",
+        "exact_source_signature": "theorem midpoint_contraction (hv : IsAlmostFlat d v) :\n    (∑ j : ZMod d, ∑ r, conj (v (r + j)) ^ 2 * v r * v (r + 2 * j)) =\n      -∑ k : ZMod d, conj (v k) ^ 2 * (∑ r, conj (v r) * v (r + 2 * k))"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "sic_overlap_squares",
+        "exact_source_signature": "theorem sic_overlap_squares (hv : IsAlmostFlat d v)\n    (hsic : IsSICFiducial d (((Real.sqrt (almostFlatNorm d) : ℝ) : ℂ)⁻¹ • v)) :\n    ∀ a b : ZMod d,\n      ‖star v ⬝ᵥ (displacement d a b *ᵥ v)‖ ^ 2 =\n        (Real.sqrt (d + 1) + 1) ^ 2 *\n          (1 + if a = 0 ∧ b = 0 then (d : ℝ) else 0)"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "squared_norm",
+        "exact_source_signature": "theorem squared_norm (hv : IsAlmostFlat d v) :\n    star v ⬝ᵥ v = (almostFlatNorm d : ℂ)"
+      },
+      {
+        "namespace": "D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC",
+        "declaration": "conjugate_reflection",
+        "exact_source_signature": "theorem conjugate_reflection (hv : IsAlmostFlat d v) (r : ZMod d) :\n    conj (v r) = -v (-r)"
+      }
+    ],
+    "unfinished_formal_bridges": [
+      "Connect exact draft definitions and SIC normalization to the dimension-free suppliers.",
+      "Derive the aggregate before introducing parity.",
+      "Prove the unique nonzero half-period contribution and count d-2 remaining residues, including d=2.",
+      "Derive the strict real-part contradiction and elaborate the exact negated-SIC target."
+    ],
+    "admission_consequence": "A meaningful formal bridge task remains for this exact current statement. It cannot be labelled formally covered merely because the written mathematics or an informal consequence is known. If a complete previously verified declaration/proof of this exact target is later identified, exclude it from open proof work and retain the original formal credit. Pinned CI must check the final bridge and protected owner review must admit it.",
+    "current_dev_source_check": {
+      "branch_at_read": "dev",
+      "commit": "490279844b52ce84222f9770f4aa5672bbff06fb",
+      "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/490279844b52ce84222f9770f4aa5672bbff06fb/D5/S3/Quantum/Magic/BengtssonGrasslAlmostFlatSIC.lean",
+      "sha256": "655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08",
+      "bytes": 16532,
+      "lines": 379,
+      "identical_to_note_linked_comparator": true,
+      "evidence_bytes_preserved_as": "/tmp/mathesis-good-targets-20261130/audits/request-843/comparison.lean",
+      "line_count_note": "The instruction referred to403 lines; the independently retrieved immutable source and the independently resolved current dev source both contain379 lines at16532 bytes with the same SHA256. Coverage is bound to these exact bytes, not to the informal line count."
+    }
+  },
+  "revision_history": [
+    {
+      "kind": "finite_original_source_credit_recheck",
+      "reviewer_operation": "agent:/root/target_source_audit_quantum",
+      "initial_reviewed_at": "2026-11-29T17:36:25.115513+00:00",
+      "rechecked_at": "2026-11-29T17:46:49.727240+00:00",
+      "previous_disposition": "revise",
+      "current_disposition": "supported",
+      "previous_audit_file_sha256": "84a27831fce326c27c89c438a86239cb5cb8a7836a54e0b3b621dfcddfeaa20e",
+      "previous_proposal_digest": "0dfce9ec59bd1542342457bfe9337ca3a14b714d1a7c50e7ea2a8becedf69b24",
+      "current_proposal_digest": "f35f4333204734af824441f4831d54e4f690b00ea1dd69d62665d9db0983f4b6",
+      "previous_proposal_file_sha256": "d0b3005a72a23523b821b0d923a07c6b275663445e790f083e926b820f75d3fc",
+      "current_proposal_file_sha256": "bf9cbcfb76722ef8c20a8848a38094ed59e019c966f6adb0df7331af1e466810",
+      "recorded_author_patch_locator": "theory/manifest.json metadata_revisions[0].proposal_json_patch",
+      "changed_paths": [
+        "/reading/en/credit",
+        "/reading/zh/credit",
+        "/target/review/dependencies",
+        "/target/review/correspondence",
+        "/target/review/scope",
+        "/sources/note.tex/posing_source"
+      ],
+      "patch_verification": "Independently reversed the six metadata replacements using their recorded test values, recovered the exact previous raw proposal SHA256 and Rust-packed proposal digest already bound by this auditor, then applied every test/replace in order and reproduced the current JSON exactly. These checks establish the narrow diff, not its semantic correctness; the revised text was separately checked against preserved primary bytes.",
+      "previous_unresolved_credit_clause": {
+        "clause": "even-cyclic-nonexistence",
+        "verdict": "gap",
+        "scope_and_credit": "REVISION REQUIRED IN CREDIT: the mathematics and target quantifiers match, but both proposal reading.en.credit and reading.zh.credit use generic BG/Ma/Zhang/ADF credit and omit Caro Pérez, Gonzalez Avella and Goyeneche. The complete note explicitly attributes the even obstruction as a consequence of their earlier Mutually unbiased frames, Quantum6 (2022)851, Proposition7, DOI10.22331/q-2022-11-03-851. BG is the poser of the odd-overlap conjecture, not the original source of this even real-fiducial obstruction. Preserve that earlier attribution in both public readings while distinguishing the note direct aggregate proof. Bengtsson and Grassl are the original posers of the general almost-flat SIC implication in arXiv:2512.13201v1, not authors of the later proof. Haobo Ma (Chrono AI, Singapore) and Wenlin Zhang (NUS and Chrono AI, Singapore) authored the complete immutable proof note. Appleby, Dang and Fuchs supplied the quartic Fourier criterion; the existing Lean theorem and its authors retain their own credit. No new mathematical discovery, library admission, proof verification or original-author credit follows from this audit."
+      },
+      "previous_required_revisions": [
+        {
+          "location": "reading.en.credit and reading.zh.credit",
+          "kind": "original-source-credit",
+          "change": "Explicitly credit Caro Pérez, Gonzalez Avella and Goyeneche, Mutually unbiased frames, Quantum6 (2022)851, Proposition7, for real-fiducial nonexistence in even dimensions. Identify the cyclic-ansatz conclusion as a consequence through Fourier transformation; retain Ma/Zhang credit for the independent aggregate proof and do not imply the even obstruction was newly posed by BG.",
+          "suggested_en": "Caro Pérez, Gonzalez Avella and Goyeneche proved that real fiducials for the standard Weyl–Heisenberg group cannot exist in even dimensions (Mutually unbiased frames, Quantum6 (2022)851, Proposition7). The cyclic almost-flat obstruction follows by Fourier transforming -iv. Ma and Zhang also give the direct aggregate proof used here; BG posed the distinct odd-dimensional overlap conjecture.",
+          "suggested_zh": "Caro Pérez、Gonzalez Avella 与 Goyeneche 在 Mutually unbiased frames（Quantum6，2022，851）命题7证明了标准 Weyl–Heisenberg 群在偶数维不存在实 fiducial。对 -iv 作 Fourier 变换即可推出这里的循环几乎平坦障碍。Ma 与 Zhang 还给出本文采用的直接聚合证明；BG 提出的是不同的奇数维重叠猜想。"
+        }
+      ],
+      "previous_bilingual_findings": {
+        "en": "The English statement and motivation faithfully restrict the obstruction to the cyclic ansatz in every even d>=2 and correctly preserve the tensor-product distinction. The contribution matches the complete aggregate proof. The credit field needs the named earlier Caro Pérez–Gonzalez Avella–Goyeneche attribution before support.",
+        "zh": "中文的命题、动机与贡献准确保留偶数 d>=2、循环 ansatz 的范围以及与另一张量积构造的区别；但是署名段未保留 Caro Pérez、Gonzalez Avella、Goyeneche 的既有偶数维实 fiducial 不存在定理，须补正后再支持。"
+      },
+      "previous_source_completeness_argument": "The complete source supports all mathematical clauses of canonical846: every even d>=2, the specific cyclic reflection ansatz and normalization, and nonexistence of a standard cyclic Weyl-Heisenberg SIC in that family. The draft proposition preserves them, including the d=2 empty-remainder boundary. The source separately states an earlier route through Caro Pérez et al. Proposition7 and explicitly distinguishes the different tensor-product constructions at d=4p; I checked that prior proposition and the Fourier bridge. There are no omitted mathematical conclusions in the draft. The disposition is revise because the public bilingual credit fails to retain the named earlier authors and the exact earlier even-fiducial theorem that the canonical source and complete note expressly identify. Correcting that source-credit clause, then obtaining a fresh audit of the changed proposal digest, is required; no statement strengthening or new theorem is needed.",
+      "independent_resolution": "Both languages now explicitly name Fabián Caro Pérez, Victor Gonzalez Avella and Dardo Goyeneche; cite Mutually unbiased frames, Quantum6(2022)851, Proposition7 and DOI10.22331/q-2022-11-03-851; describe the cyclic-ansatz conclusion as a consequence through -iv and real unitary DFT; preserve Ma/Zhang credit for the independent direct aggregate proof; distinguish the separate BG odd-overlap conjecture. The revised dependencies/correspondence/scope/source descriptor consistently retain these distinctions. This satisfies the original finite credit finding.",
+      "immutable_inputs": {
+        "request-846/Target.lean": "797239863a30b899333a15519491a82dd33d105b9293a61c862f9358d9fbc625",
+        "request-846/canonical-request.json": "4fedaeb93c75218d39abd5c03c4c2b674c9f104f2079302a9d5d0c3c453a1718",
+        "request-846/sources/note.tex": "cdd87b34c27091c49f6ed30d41f97444b5b4a10f672912c196ac51bb6ac00c1d",
+        "request-846/sources/comparison.lean": "655c4413a95988077eb9a9cdc058f1756e4264d0216e0083f1bb5e0f81f07e08"
+      },
+      "independent_unchanged_input_checks": "Target.lean hash still equals the previous independent audit, and its bytes equal both old-reconstructed and current target.lean. note.tex and comparison.lean exactly equal the independent bytes retained before author revision. canonical-request.json exactly reconstructs from all seven fields of the prior independent GitHub snapshot plus its title/body digest, and its serialized bytes match the recorded before/after hash. Clauses, preparation states, environment and environment-file hashes are unchanged between independently reconstructed old and current proposals.",
+      "mathematical_review_scope": "No unchanged mathematical argument was redone; the earlier complete source reading, even-boundary and nonvacuity analysis remain applicable. Only the proposed source-credit wording and its stated Fourier implication were rechecked. No compilation, target admission or new formal coverage is implied."
+    },
+    {
+      "kind": "finite_checker_compatibility_reaudit",
+      "reviewer_operation": "agent:/root/target_source_audit_quantum",
+      "rechecked_at": "2026-11-29T18:42:27.715129+00:00",
+      "previous_disposition": "supported",
+      "current_disposition": "supported",
+      "preserved_original_directory": "/Users/lexa/Desktop/lexa/omega/mathesis-contribute/preparation/request-846/history/checker-compatibility-original",
+      "previous_audit_file_sha256": "8a1766b8c198ecdb56694ee892a051feb47fc9dc5fd9f2983bc07fe4efd98741",
+      "previous_proposal_digest": "f35f4333204734af824441f4831d54e4f690b00ea1dd69d62665d9db0983f4b6",
+      "previous_proposal_file_sha256": "bf9cbcfb76722ef8c20a8848a38094ed59e019c966f6adb0df7331af1e466810",
+      "previous_target_lean_sha256": "797239863a30b899333a15519491a82dd33d105b9293a61c862f9358d9fbc625",
+      "current_proposal_digest": "29bf9c8ce52c14f81fb86383e3d8499ba985c2f82cdf52ddcfb6a75ab4465275",
+      "current_proposal_file_sha256": "186bd30b495f66ea498f8134df55d154c4312d3a4276e7f278d8662b8ad09c6e",
+      "current_target_lean_sha256": "2a6d5b65187e50a37a235d28a268d8fbcc1cef08cf732b257debd3d60c64202f",
+      "author_revision_record_sha256": "77825dfe7e39bd4e36618386a3d20669aa43fec7ec047df64f63e825cdbd902e",
+      "original_identity_evidence": "The complete preserved original Target/proposal/audit exactly match this auditor previously reviewed immutable /tmp packet and audit bytes. Current original audits were deliberately stale. Current hashes were calculated after substantive source comparison; the adapter claims were not accepted as semantic evidence.",
+      "actual_proposal_diff_paths": [
+        "/clauses/0/lean_fragment",
+        "/preparation_status/elaboration",
+        "/preparation_status/independent_source_audit",
+        "/target/lean",
+        "/target/review/boundary_cases",
+        "/target/review/correspondence",
+        "/target/review/definitions",
+        "/target/review/dependencies",
+        "/target/review/hypotheses",
+        "/target/review/nonvacuity",
+        "/target/review/quantifiers",
+        "/target/review/reviewer",
+        "/target/review/scope",
+        "/target/target_digest"
+      ],
+      "actual_lean_mapping": {
+        "existing_qualified_declaration_names": [
+          "AlmostFlatDraft.s",
+          "AlmostFlatDraft.C",
+          "AlmostFlatDraft.L",
+          "AlmostFlatDraft.phase",
+          "AlmostFlatDraft.ansatz",
+          "AlmostFlatDraft.normalized",
+          "AlmostFlatDraft.overlap",
+          "AlmostFlatDraft.sic",
+          "AlmostFlatDraft.displacementOverlap",
+          "AlmostFlatDraft.A",
+          "AlmostFlatDraft.E",
+          "AlmostFlatDraft.P",
+          "AlmostFlatDraft.Q",
+          "AlmostFlatDraft.squaredError"
+        ],
+        "declaration_scope": "The original14 helpers already had these resolved qualified names inside namespace AlmostFlatDraft; the current declarations spell exactly those names at top level. The namespace/end/open controls and anonymous noncomputable section are removed. Each helper receives its own noncomputable modifier; no other command, binder, type, body, numeric literal or operator is added or removed. open scoped BigOperators and import Mathlib remain.",
+        "reference_resolution": "Every original reference to a helper in each helper body and in the final target now spells the same AlmostFlatDraft-qualified name. The original d,NeZero d,vector,residue and real-epsilon binders are explicit locally and unchanged; no section variable or instance is lost, introduced or externalized. The root wishpool_target_prop name and Prop type remain.",
+        "complete_term_comparison": "After independently reading the full sources and checking every declaration/reference, I removed only the reviewed original scope controls, current helper noncomputable markers and current AlmostFlatDraft qualifiers for a completeness comparison. All remaining source tokens, including all14 helper signatures/bodies and the whole final Prop, are identical. This lexical comparison checks the finite delta; it is not a substitute for mathematical source review or Lean elaboration.",
+        "final_closed_proposition_semantics": "The entire final Prop retains every even d>=2 with NeZero d and every full cyclic-ansatz vector, and negates its normalized standard Weyl-Heisenberg SIC predicate. No Odd d, inconsistent ansatz premise or different representation is inserted. The d=2 empty ordinary-remainder case and the nonempty ansatz family are unchanged. Both locales retain the independently accepted Caro Perez/Gonzalez Avella/Goyeneche Proposition7 attribution, exact Fourier consequence, separate Ma/Zhang aggregate proof and distinct BG odd conjecture."
+      },
+      "review_metadata_mapping": {
+        "reviewer": "Current target.review.reviewer is exactly the actual unchanged producer_operation component string codex-source-decomposition-theory-20261130-request-846. It identifies the original author preparation, not this independent auditor or an approval.",
+        "prose_preservation": "The original definitions/hypotheses/correspondence/scope text remains verbatim at the start of those strict fields. The original quantifiers paragraph is retained in definitions, boundary_cases and nonvacuity paragraphs in hypotheses, and dependencies in correspondence. source_statement and conclusion are unchanged. The added scope text explicitly distinguishes author identity from independent approval; no extra mathematical premise results.",
+        "preparation_status": "The only preparation prose changes explicitly mark the old audit stale for revised bytes and repeat that actual pinned CI and the closed-Prop guard remain required. State stays preparing and maintainer admission remains absent. This independent audit now binds the reviewed revised bytes; no preparation metadata was edited by this reviewer."
+      },
+      "source_credit_and_anchor_preservation": "All exact canonical title/body bytes and digests, source descriptors and actual immutable note/comparator bytes, environment/lock bindings, bilingual readings, clause IDs and source excerpts are unchanged. Every revised Lean clause fragment is exactly the original fragment with the reviewed original helper qualified names written explicitly, and is anchored in the full current target. The original complete clause reasoning, boundaries, nonvacuity, literature credit and bounded existing-formal-coverage findings continue to apply.",
+      "remaining_gaps": "No new source-semantic or credit gap was found in this compatibility delta. The existing formal bridges remain unwritten/unverified as previously recorded; no actual compiler/closed-Prop/CI result or protected owner admission is claimed."
+    }
+  ]
+}

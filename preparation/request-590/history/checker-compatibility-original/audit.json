@@ -1,0 +1,131 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 590,
+  "source_digest": "865bcc70619cbafb2eba6c6cbc81a85eb30fe1e48045f250c5701c73fbaf32b5",
+  "proposal_digest": "f3c6274fa6aeb88d65adfb2c689db1259e054f2979d8518aa19e1dfa61f6c4a8",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "signed-coefficient-model",
+      "verdict": "matches",
+      "quantifiers": "Every signed integer b,n and natural coefficient index k is included in the coefficient bridge and integrality model. The modular formula begins at k>=1; composite k means k>1 and not prime, excluding4. All primes p, including2,3,5, are quantified. The quotient residue holds for every integer q satisfying the exact factorization, after the sharp existence/divisibility criterion.",
+      "definitions": "row n is the inverse of (1-X)^n for n>=0 and the positive power (1-X)^(-n) for negative n, exactly (1-X)^(-n) in the source. writtenCoefficient uses the actual formal logOf of (1-X)/(1-bX) over Q and factorial scaling. C is the finite integer sum with factorial k divided naturally by j; j=0 contributes zero and every 1<=j<=k divides k!, so there is no rounding. rowCoefficient is the signed binomial coefficient of row n.",
+      "hypotheses": "The signed theorem assumes no positivity or parity for b,n. No modular formula, integer witness, coefficient-model equality or quotient integrality is assumed. Prime p ensures p-1 is nonzero, so integer divisibility by p-1 is exactly integrality of the rational quotient. Only the separately requested residual clause restricts n to an odd natural row.",
+      "conclusion": "The first conjunct equates the actual factorial-scaled formal logarithmic coefficient with C(b,n,k) for every signed b,n and natural k. Because C is Z-valued, this proves the requested integrality of the original written series. It does not merely define an integer surrogate and leave its link to the formal logarithm unproved.",
+      "boundary_cases": "The n=0,t=0 row coefficient is choose(0,0)=1 despite natural subtraction, and for t>0 it is choose(t-1,t)=0, correctly yielding row0=1. Negative n uses a polynomial row and may give signed coefficients. k=0 has log constant0 and a zero integer sum; k=1 is allowed in the modular formula. p=2 has denominator1 and always-integral quotient. b=1 gives all-zero coefficients and satisfies each classification legitimately; b=0 and negative b remain included.",
+      "nonvacuity": "The full domain is unrestricted, not a conditional class of unknown solutions. At b=2,n=-1,p=3 the coefficient is5 and its quotient5/2 is nonintegral, realizing the odd-row exception for a negative row. At b=2,n=-2,p=3 the coefficient is2 and quotient1 is integral with residue1. At b=-1,n=-1,p=3 the coefficient is-4 and quotient-2 is integral, matching odd-b and residue b-1. Thus signed parameters are active mathematical cases.",
+      "dependencies": "The full immutable 534-line note was independently read, including coefficient sum, factorial lemma, prime-quotient proof, Theorem1 residual arithmetic and all of Corollary8 proof. For negative rows B_n(t)=(-1)^t choose(-n,t), with B_n(1)=n. Expanding the logarithm gives (b^j-1)/j. Terms j<k are multiples of k, leaving the final summand. Wilson/Fermat yield residue1-b. Modulo p-1 only j=p-1 survives, namely p*(p-2)!*(b^(p-1)-1)*n; the p=3,5 parity cases and p>=7 factorial lemma give the sharp criterion.",
+      "scope_and_credit": "This is the complete signed Corollary8 and the canonical b=2 residual Theorem1 clauses. It does not claim other column-polynomial, recurrence, asymptotic or linked-sequence results. Ma (Chrono AI) and Zhang (NUS and Chrono AI) wrote this extension. Peter Luschny and Melika Tebni authored the OEIS entry; Benyattou-Mihoubi and Fried retain credit for antecedents to the prime-residue slice, and existing natural-row Lean contributors retain proof credit."
+    },
+    {
+      "clause": "coefficient-bridge-proof",
+      "verdict": "matches",
+      "quantifiers": "Every signed integer b,n and natural coefficient index k is included in the coefficient bridge and integrality model. The modular formula begins at k>=1; composite k means k>1 and not prime, excluding4. All primes p, including2,3,5, are quantified. The quotient residue holds for every integer q satisfying the exact factorization, after the sharp existence/divisibility criterion.",
+      "definitions": "row n is the inverse of (1-X)^n for n>=0 and the positive power (1-X)^(-n) for negative n, exactly (1-X)^(-n) in the source. writtenCoefficient uses the actual formal logOf of (1-X)/(1-bX) over Q and factorial scaling. C is the finite integer sum with factorial k divided naturally by j; j=0 contributes zero and every 1<=j<=k divides k!, so there is no rounding. rowCoefficient is the signed binomial coefficient of row n.",
+      "hypotheses": "The signed theorem assumes no positivity or parity for b,n. No modular formula, integer witness, coefficient-model equality or quotient integrality is assumed. Prime p ensures p-1 is nonzero, so integer divisibility by p-1 is exactly integrality of the rational quotient. Only the separately requested residual clause restricts n to an odd natural row.",
+      "conclusion": "rowCoefficient uses choose(n+t-1,t) for nonnegative n, including the separate n=0 boundary correctly under natural subtraction, and (-1)^t choose(-n,t) for negative n. This is exactly the coefficient of the corresponding row series. The asserted all-index writtenCoefficient=C equality requires and preserves this bridge, so negative rows cannot silently be treated as positive or truncated.",
+      "boundary_cases": "The n=0,t=0 row coefficient is choose(0,0)=1 despite natural subtraction, and for t>0 it is choose(t-1,t)=0, correctly yielding row0=1. Negative n uses a polynomial row and may give signed coefficients. k=0 has log constant0 and a zero integer sum; k=1 is allowed in the modular formula. p=2 has denominator1 and always-integral quotient. b=1 gives all-zero coefficients and satisfies each classification legitimately; b=0 and negative b remain included.",
+      "nonvacuity": "The full domain is unrestricted, not a conditional class of unknown solutions. At b=2,n=-1,p=3 the coefficient is5 and its quotient5/2 is nonintegral, realizing the odd-row exception for a negative row. At b=2,n=-2,p=3 the coefficient is2 and quotient1 is integral with residue1. At b=-1,n=-1,p=3 the coefficient is-4 and quotient-2 is integral, matching odd-b and residue b-1. Thus signed parameters are active mathematical cases.",
+      "dependencies": "The full immutable 534-line note was independently read, including coefficient sum, factorial lemma, prime-quotient proof, Theorem1 residual arithmetic and all of Corollary8 proof. For negative rows B_n(t)=(-1)^t choose(-n,t), with B_n(1)=n. Expanding the logarithm gives (b^j-1)/j. Terms j<k are multiples of k, leaving the final summand. Wilson/Fermat yield residue1-b. Modulo p-1 only j=p-1 survives, namely p*(p-2)!*(b^(p-1)-1)*n; the p=3,5 parity cases and p>=7 factorial lemma give the sharp criterion.",
+      "scope_and_credit": "This is the complete signed Corollary8 and the canonical b=2 residual Theorem1 clauses. It does not claim other column-polynomial, recurrence, asymptotic or linked-sequence results. Ma (Chrono AI) and Zhang (NUS and Chrono AI) wrote this extension. Peter Luschny and Melika Tebni authored the OEIS entry; Benyattou-Mihoubi and Fried retain credit for antecedents to the prime-residue slice, and existing natural-row Lean contributors retain proof credit."
+    },
+    {
+      "clause": "general-modular-formula",
+      "verdict": "matches",
+      "quantifiers": "Every signed integer b,n and natural coefficient index k is included in the coefficient bridge and integrality model. The modular formula begins at k>=1; composite k means k>1 and not prime, excluding4. All primes p, including2,3,5, are quantified. The quotient residue holds for every integer q satisfying the exact factorization, after the sharp existence/divisibility criterion.",
+      "definitions": "row n is the inverse of (1-X)^n for n>=0 and the positive power (1-X)^(-n) for negative n, exactly (1-X)^(-n) in the source. writtenCoefficient uses the actual formal logOf of (1-X)/(1-bX) over Q and factorial scaling. C is the finite integer sum with factorial k divided naturally by j; j=0 contributes zero and every 1<=j<=k divides k!, so there is no rounding. rowCoefficient is the signed binomial coefficient of row n.",
+      "hypotheses": "The signed theorem assumes no positivity or parity for b,n. No modular formula, integer witness, coefficient-model equality or quotient integrality is assumed. Prime p ensures p-1 is nonzero, so integer divisibility by p-1 is exactly integrality of the rational quotient. Only the separately requested residual clause restricts n to an odd natural row.",
+      "conclusion": "For every k>=1 the precise modulus is k and the right side is (k-1)!*(b^k-1). Signed b uses integer powers with natural exponent. Composite k other than4 divides C; for prime p the residue is1-b and p divides C iff p divides b-1; the independent 4-divisibility iff Odd b is present. These are not replaced by b=2 tests or only a prime residue.",
+      "boundary_cases": "The n=0,t=0 row coefficient is choose(0,0)=1 despite natural subtraction, and for t>0 it is choose(t-1,t)=0, correctly yielding row0=1. Negative n uses a polynomial row and may give signed coefficients. k=0 has log constant0 and a zero integer sum; k=1 is allowed in the modular formula. p=2 has denominator1 and always-integral quotient. b=1 gives all-zero coefficients and satisfies each classification legitimately; b=0 and negative b remain included.",
+      "nonvacuity": "The full domain is unrestricted, not a conditional class of unknown solutions. At b=2,n=-1,p=3 the coefficient is5 and its quotient5/2 is nonintegral, realizing the odd-row exception for a negative row. At b=2,n=-2,p=3 the coefficient is2 and quotient1 is integral with residue1. At b=-1,n=-1,p=3 the coefficient is-4 and quotient-2 is integral, matching odd-b and residue b-1. Thus signed parameters are active mathematical cases.",
+      "dependencies": "The full immutable 534-line note was independently read, including coefficient sum, factorial lemma, prime-quotient proof, Theorem1 residual arithmetic and all of Corollary8 proof. For negative rows B_n(t)=(-1)^t choose(-n,t), with B_n(1)=n. Expanding the logarithm gives (b^j-1)/j. Terms j<k are multiples of k, leaving the final summand. Wilson/Fermat yield residue1-b. Modulo p-1 only j=p-1 survives, namely p*(p-2)!*(b^(p-1)-1)*n; the p=3,5 parity cases and p>=7 factorial lemma give the sharp criterion.",
+      "scope_and_credit": "This is the complete signed Corollary8 and the canonical b=2 residual Theorem1 clauses. It does not claim other column-polynomial, recurrence, asymptotic or linked-sequence results. Ma (Chrono AI) and Zhang (NUS and Chrono AI) wrote this extension. Peter Luschny and Melika Tebni authored the OEIS entry; Benyattou-Mihoubi and Fried retain credit for antecedents to the prime-residue slice, and existing natural-row Lean contributors retain proof credit."
+    },
+    {
+      "clause": "prime-and-quotient-classification",
+      "verdict": "matches",
+      "quantifiers": "Every signed integer b,n and natural coefficient index k is included in the coefficient bridge and integrality model. The modular formula begins at k>=1; composite k means k>1 and not prime, excluding4. All primes p, including2,3,5, are quantified. The quotient residue holds for every integer q satisfying the exact factorization, after the sharp existence/divisibility criterion.",
+      "definitions": "row n is the inverse of (1-X)^n for n>=0 and the positive power (1-X)^(-n) for negative n, exactly (1-X)^(-n) in the source. writtenCoefficient uses the actual formal logOf of (1-X)/(1-bX) over Q and factorial scaling. C is the finite integer sum with factorial k divided naturally by j; j=0 contributes zero and every 1<=j<=k divides k!, so there is no rounding. rowCoefficient is the signed binomial coefficient of row n.",
+      "hypotheses": "The signed theorem assumes no positivity or parity for b,n. No modular formula, integer witness, coefficient-model equality or quotient integrality is assumed. Prime p ensures p-1 is nonzero, so integer divisibility by p-1 is exactly integrality of the rational quotient. Only the separately requested residual clause restricts n to an odd natural row.",
+      "conclusion": "For every prime p, (p-1)|C iff p=2 or p>=7 or Odd b or Even n. Under primality the remaining primes are exactly3 and5, so this is equivalent to the full source sufficient cases and the even-b iff-even-n exceptions. The subsequent universal q factorization premise states only that q is an integral quotient; its conclusion is q congruent b-1 modulo p. Divisibility supplies existence where promised.",
+      "boundary_cases": "The n=0,t=0 row coefficient is choose(0,0)=1 despite natural subtraction, and for t>0 it is choose(t-1,t)=0, correctly yielding row0=1. Negative n uses a polynomial row and may give signed coefficients. k=0 has log constant0 and a zero integer sum; k=1 is allowed in the modular formula. p=2 has denominator1 and always-integral quotient. b=1 gives all-zero coefficients and satisfies each classification legitimately; b=0 and negative b remain included.",
+      "nonvacuity": "The full domain is unrestricted, not a conditional class of unknown solutions. At b=2,n=-1,p=3 the coefficient is5 and its quotient5/2 is nonintegral, realizing the odd-row exception for a negative row. At b=2,n=-2,p=3 the coefficient is2 and quotient1 is integral with residue1. At b=-1,n=-1,p=3 the coefficient is-4 and quotient-2 is integral, matching odd-b and residue b-1. Thus signed parameters are active mathematical cases.",
+      "dependencies": "The full immutable 534-line note was independently read, including coefficient sum, factorial lemma, prime-quotient proof, Theorem1 residual arithmetic and all of Corollary8 proof. For negative rows B_n(t)=(-1)^t choose(-n,t), with B_n(1)=n. Expanding the logarithm gives (b^j-1)/j. Terms j<k are multiples of k, leaving the final summand. Wilson/Fermat yield residue1-b. Modulo p-1 only j=p-1 survives, namely p*(p-2)!*(b^(p-1)-1)*n; the p=3,5 parity cases and p>=7 factorial lemma give the sharp criterion.",
+      "scope_and_credit": "This is the complete signed Corollary8 and the canonical b=2 residual Theorem1 clauses. It does not claim other column-polynomial, recurrence, asymptotic or linked-sequence results. Ma (Chrono AI) and Zhang (NUS and Chrono AI) wrote this extension. Peter Luschny and Melika Tebni authored the OEIS entry; Benyattou-Mihoubi and Fried retain credit for antecedents to the prime-residue slice, and existing natural-row Lean contributors retain proof credit."
+    },
+    {
+      "clause": "b-two-residual",
+      "verdict": "matches",
+      "quantifiers": "Every signed integer b,n and natural coefficient index k is included in the coefficient bridge and integrality model. The modular formula begins at k>=1; composite k means k>1 and not prime, excluding4. All primes p, including2,3,5, are quantified. The quotient residue holds for every integer q satisfying the exact factorization, after the sharp existence/divisibility criterion.",
+      "definitions": "row n is the inverse of (1-X)^n for n>=0 and the positive power (1-X)^(-n) for negative n, exactly (1-X)^(-n) in the source. writtenCoefficient uses the actual formal logOf of (1-X)/(1-bX) over Q and factorial scaling. C is the finite integer sum with factorial k divided naturally by j; j=0 contributes zero and every 1<=j<=k divides k!, so there is no rounding. rowCoefficient is the signed binomial coefficient of row n.",
+      "hypotheses": "The signed theorem assumes no positivity or parity for b,n. No modular formula, integer witness, coefficient-model equality or quotient integrality is assumed. Prime p ensures p-1 is nonzero, so integer divisibility by p-1 is exactly integrality of the rational quotient. Only the separately requested residual clause restricts n to an odd natural row.",
+      "conclusion": "The target explicitly gives C(2,a,4) congruent2 mod4 for every natural a, plus the iff p=2 or p>=7 for p-1 divisibility in odd natural rows. Integral quotients on this slice inherit residue b-1=1 from the general universal-q clause and integer coefficient bridge, so the canonical odd-row residue is included rather than omitted.",
+      "boundary_cases": "The n=0,t=0 row coefficient is choose(0,0)=1 despite natural subtraction, and for t>0 it is choose(t-1,t)=0, correctly yielding row0=1. Negative n uses a polynomial row and may give signed coefficients. k=0 has log constant0 and a zero integer sum; k=1 is allowed in the modular formula. p=2 has denominator1 and always-integral quotient. b=1 gives all-zero coefficients and satisfies each classification legitimately; b=0 and negative b remain included.",
+      "nonvacuity": "The full domain is unrestricted, not a conditional class of unknown solutions. At b=2,n=-1,p=3 the coefficient is5 and its quotient5/2 is nonintegral, realizing the odd-row exception for a negative row. At b=2,n=-2,p=3 the coefficient is2 and quotient1 is integral with residue1. At b=-1,n=-1,p=3 the coefficient is-4 and quotient-2 is integral, matching odd-b and residue b-1. Thus signed parameters are active mathematical cases.",
+      "dependencies": "The full immutable 534-line note was independently read, including coefficient sum, factorial lemma, prime-quotient proof, Theorem1 residual arithmetic and all of Corollary8 proof. For negative rows B_n(t)=(-1)^t choose(-n,t), with B_n(1)=n. Expanding the logarithm gives (b^j-1)/j. Terms j<k are multiples of k, leaving the final summand. Wilson/Fermat yield residue1-b. Modulo p-1 only j=p-1 survives, namely p*(p-2)!*(b^(p-1)-1)*n; the p=3,5 parity cases and p>=7 factorial lemma give the sharp criterion.",
+      "scope_and_credit": "This is the complete signed Corollary8 and the canonical b=2 residual Theorem1 clauses. It does not claim other column-polynomial, recurrence, asymptotic or linked-sequence results. Ma (Chrono AI) and Zhang (NUS and Chrono AI) wrote this extension. Peter Luschny and Melika Tebni authored the OEIS entry; Benyattou-Mihoubi and Fried retain credit for antecedents to the prime-residue slice, and existing natural-row Lean contributors retain proof credit."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently read the entire immutable written manuscript and followed its full signed-parameter and quotient arguments before comparing Target.lean. The candidate contains every requested Corollary8 clause and the registered b=2 residual arithmetic: actual formal logarithm-to-integer bridge, all-index integrality, the full modulus-k formula, all prime residues, composite divisibility, prime-divisor iff, column4 parity iff, exact quotient integrality and universal integral-quotient residue, plus natural b=2 column4 and odd-row consequences. The n=0 row coefficient and negative n/b definitions were checked explicitly; factorial natural division is exact for every contributing nonzero j. The fixed-prime exceptions2,3,5 and b=1 degeneration are retained. No prime-only weakening, unsigned restriction, omitted model bridge, missing converse or small-prime omission was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Complete independently fetched immutable source and prior modules were read. Only then were unchanged Target.lean and filtered proposal clause/readings compared. Author conversation/correspondence/review assertions did not supply verification.",
+    "reviewed_at": "2026-11-29T17:39:00.860671+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "865bcc70619cbafb2eba6c6cbc81a85eb30fe1e48045f250c5701c73fbaf32b5",
+    "independent_github_title_body_matches": true,
+    "api_revision": 136,
+    "api_source_digest_matches": true,
+    "proposal_file_sha256": "bb85be8b673d6c13faf75ca0f03103d63d280fe92a6157bc7d97f034055c16b7",
+    "target_lean_sha256": "1046013c8db8ce8134dbbccf8112623ac7102d2fa9a310ba73ecafe576a73b6a",
+    "sources": [
+      {
+        "file": "tebni-note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/tebni355257-logcoef/19754beee5b1ff154dd23c8f9720e3c080962462/versions/v2/manuscript/note.tex",
+        "sha256": "b70dd62696c2ed312c04f28c3f09478ff306851e85d686f547122e82d1465100",
+        "independently_fetched": true
+      }
+    ],
+    "comparison_sources": [
+      {
+        "file": "TebniA355257Divisibility.lean",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Arith/Congruence/TebniA355257Divisibility.lean",
+        "sha256": "95b673f6537c1d4e3b499d5294fb887f27d909bf26feb9dee34a2da1aa656215",
+        "independently_fetched": true
+      },
+      {
+        "file": "TebniA355257Quotient.lean",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/8a24ea4e79de962725aab9d9b49cc605fcc211d8/D5/S3/Arith/Congruence/TebniA355257Quotient.lean",
+        "sha256": "952ee9724cf4ce0073668a3554766d3f843e85fc9cf7ed0991ea73ea48bc786b",
+        "independently_fetched": true
+      }
+    ]
+  },
+  "bilingual_reading": {
+    "en": "The English reading gives signed parameters, actual formal-series integrality, both modular formulas, every divisor and quotient classification, precise parity exceptions and the b=2 residual slice. It preserves the distinction between earlier prime-residue results and the signed extension.",
+    "zh": "中文完整保留带符号b/n、真实形式对数模型、所有同余与整除充要条件、p−1商的精确奇偶分类及所有整数商的模p余数，并显式包含b=2第四列和奇数行后果；历史署名未重分配既有成果。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "The proposed priority is concrete: one complete signed model covers the missing negative rows/bases, exceptional column4 and sharp odd-row quotient cases while reusing the old natural b=2 results. It prevents an easier prime-residue-only proof from being mistaken for this broader request.",
+    "prerequisites": [
+      "Formal logarithm of constant-one series over Q",
+      "Signed binomial row coefficients and exact factorial quotient sums",
+      "Composite factorial divisibility and Wilson/Fermat congruences",
+      "Signed integer parity and prime-minus-one residue analysis"
+    ],
+    "reuse_limit": "Independently fetched/read the full pinned divisibility module374 lines and quotient module57 lines. A_eq_Z, prime_residue and result address natural rows with b=2; even_pred_divides and quotient.result require even natural rows. They do not state signed parameters, the general b-dependent modulus formula, column4 or sharp odd-row classification. No global/transitive/current-library absence certificate or independent literature-priority search is claimed."
+  },
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler, Cargo build or closed-Prop guard was run",
+    "required_next_steps": [
+      "Protected actual pinned CI elaboration of exact bytes with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and closed-Prop guard",
+      "Protected maintainer admission after complete source and audit review"
+    ],
+    "authority": "Supported source correspondence is not target admission, proof verification, a CMA/provider receipt, a CI receipt, completion or credit."
+  }
+}

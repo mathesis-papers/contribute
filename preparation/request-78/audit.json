@@ -1,0 +1,171 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 78,
+  "source_digest": "124742de3e14f9f6a0608c9a21f78f201d5236c74e2ca4572b4cd2d74c2e9080",
+  "proposal_digest": "9849f541565e434e0cace43392a8153a8430a8c40f6f9f484cdcc1401c8a8144",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "uniform-gram-gap",
+      "verdict": "matches",
+      "quantifiers": "The source says any four g by g unitaries for every integer g>=1. The draft quantifies every natural g with 0<g and every function V:Fin 4 -> Matrix (Fin g) (Fin g) C, then assumes unitarity for each j. The entry indices j,k are existential only after V and its hypotheses. There is no dimension upper bound or fixed bath size.",
+      "definitions": "factor has exactly B rows (1,0), (0,1), (3/5,4/5), (3/5,4i/5), with complex rather than integer division determined by its Matrix type. referenceGram=factor*factor-conjugate-transpose matches C=BB*. correlation is trace(V_j V_k*) divided by complex g, with the same index orientation as the source. The complex norm is the modulus in the source.",
+      "hypotheses": "unitary requires VV*=I and V*V=I. This is the ordinary unitary condition on square matrices and adds no substantive restriction. The positive g hypothesis permits normalized trace and excludes the zero-dimensional identity ring. There is no premise that the correlation already equals C, no exact-residual assumption and no thermal-population assumption.",
+      "conclusion": "The conclusion retains the quantitative constant 1/144 as a real non-strict lower bound on the norm of some entry difference. Since Fin 4 x Fin 4 is a nonempty finite set of 16 entries, the maximum is attained, and existence of an entry at least 1/144 is equivalent to the source maximum being at least 1/144. This is neither equality-only nonrepresentation nor a single fixed-dimension counterexample.",
+      "boundary_cases": "g=1 is included, as are repeated unitaries and all phases; no linear independence or Gram rank assumption is imposed on V. Equality delta=1/144 is permitted by <= in the draft, exactly matching >= in the source. g=0 is explicitly excluded by source and target. Fin 4 has fixed nonempty indices 0,1,2,3.",
+      "nonvacuity": "For every g>=1, setting all four V_j to I satisfies both unitarity equations. For instance at g=1, D_01=1 and C_01=0, so the witness j=0,k=1 has norm difference 1. Thus the domain is inhabited in every quantified dimension and the lower bound is not produced by contradictory premises.",
+      "dependencies": "I read the entire 481-line standalone source, including eq:data for B, eq:relations for both residuals, and all of Lemma 3 proof. Each residual norm is <=(12/5)sqrt(delta); operator norm <=7/5 gives the 144/25 bound; division by ab=12/25 bounds both X+X* and X*-X by 12sqrt(delta); 2X is their difference, yielding 1<=12sqrt(delta), hence delta>=1/144. These are finite-dimensional norm/trace inequalities, not consequences of source links or elaboration.",
+      "scope_and_credit": "Only the rational uniform Gram gap Lemma 3 is requested here. Ancilla/thermal definitions in the issue resolve the larger application, not additional conclusions of Lemma 3; no channel, trace-norm, closure or parameter-extension theorem is claimed by this target. Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI) wrote this quantitative rational variant. The source expressly retains Kummerer, Dykema-Juschenko, Haagerup-Musat and distinct Maestro qutrit results."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently opened/read the complete immutable manuscript before comparing the candidate statement, resolved C through the explicit B in eq:data, and followed both residual relations and every inequality in Lemma 3. The canonical exact mathematical task is the dimension-independent four-unitary quantitative Gram gap, not all subsequent thermal corollaries. The draft includes every positive matrix size, four arbitrary complex unitaries, precisely oriented normalized trace entries, the fixed rational B and the exact non-strict 1/144 bound. Replacing a finite maximum over 16 entries by an entry witness is mathematically equivalent. No weaker exact-impossibility replacement, missing quantitative clause, additional residual assumption or dimension restriction was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Independent complete written-source reading, then comparison with unchanged Target.lean; no author conversation/reasoning or target.review fields used as verification.",
+    "reviewed_at": "2026-11-29T17:21:07.967676+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "124742de3e14f9f6a0608c9a21f78f201d5236c74e2ca4572b4cd2d74c2e9080",
+    "independent_github_title_body_matches": true,
+    "api_revision": 135,
+    "api_source_digest_matches": true,
+    "api_title_note": "API display title strips [Formalization]; the digest matches exact independent canonical GitHub title/body.",
+    "proposal_file_sha256": "79893bd6a14589b0e7be1f753f6cab56bdd3ab70bdd17bcd0311f9a493a26906",
+    "proposal_digest_format": "SHA256 UTF-8 sorted-key pretty JSON, two-space indent and final newline.",
+    "target_lean_sha256": "08a7a8e0c7c7a18a4eb84c00382514656c43885446c496b6fbdfc06889ff11d1",
+    "sources": [
+      {
+        "file": "note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/narasimhachar-gour-2015-cooling-map-thermal-operation-refutation/a9108ce1a366ade2b3b06b8424322a0c60b4a61c/manuscript/note.tex",
+        "sha256": "a75a969942783e179aa577e4f2b5e102dbb8931db2b5cb9d1caf1109069bf508",
+        "bytes": 25318,
+        "independently_fetched": true
+      }
+    ],
+    "comparison_source": {
+      "url": "https://github.com/the-omega-institute/trureturing/blob/0eae8e045cb2ba958e2097dbac034f62f9c1dd7a/D5/S3/QuantumChannels/CoolingMapThermalOperationRefutation.lean",
+      "sha256": "3d7296f75ebbc4338a80ca56680e266dc4d465ed4c7aeed6b22921d09e3b298d",
+      "independently_fetched": true
+    }
+  },
+  "bilingual_reading": {
+    "en": "Accurate on every positive g, four complex unitaries, all B rows, one entry with distance at least 1/144 and the residual-estimate mechanism. Motivation correctly identifies a quantitative prerequisite for later closure separation, without claiming those corollaries are this statement.",
+    "zh": "中文完整保留每个正整数 g、四个复酉矩阵、B 的四行和至少一个元素相差 1/144；贡献说明两个残差及 Hermitian/斜 Hermitian 控制，没有把定量结果缩成精确不等或固定维数。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "Uniformity in g is the essential input preventing convergence to C as bath dimension grows, so this lemma unlocks later approximate-output and higher-dimensional separation arguments beyond an exact obstruction.",
+    "prerequisites": [
+      "Matrix trace and conjugate transpose identities",
+      "Normalized Hilbert-Schmidt norm and operator norm product estimates",
+      "Residual expansion against a finite-entry maximum",
+      "Triangle inequality, unitarity norm normalization and real square-root inequalities"
+    ],
+    "reuse_limit": "Independently fetched/read complete 511-line CoolingMapThermalOperationRefutation module: private gram_null and unitary_obstruction treat zero residuals; public result is not-claim for exact equivalence. Its statement does not expose any positive gap. No global library absence claim or independent priority search was performed."
+  },
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler or closed-Prop guard was run",
+    "required_next_steps": [
+      "Protected actual pinned CI elaboration of the exact proposition with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and closed-Prop guard",
+      "Protected maintainer admission after source and audit review"
+    ],
+    "authority": "Source correspondence support is not admission, proof verification, CMA/provider evidence, a CI receipt, completion or credit."
+  },
+  "revision_history": [
+    {
+      "kind": "independent_checker_compatibility_semantic_delta_review",
+      "reviewer_operation": "agent:/root/target_source_audit",
+      "reviewed_at": "2026-11-29T18:43:18.836806+00:00",
+      "disposition": "supported",
+      "scope": "Finite independent review of the actual preserved original and actual revised full Target/proposal; unchanged original mathematical source audit is reused only after verifying this exact delta.",
+      "original": {
+        "proposal_file_sha256": "ebb24f0f74a7d3e0678d1e684cebd8716f5b51849fa9d0d0268d6d4e45a7310e",
+        "proposal_digest": "98685330100c0e1cbfa1086bc2094938d17c9003a927cb532a2b2e02b30a2f5b",
+        "target_sha256": "2744ee5688cd651f30097be2907e058c821c7071d6f11180268327b7f7d627ae",
+        "audit_file_sha256": "8232bf5eaa77b51a38e89c318074c55ba3f09315185ec9970739aca982a9cc31",
+        "retained_audit_path": "history/checker-compatibility-original/audit.json",
+        "retained_proposal_path": "history/checker-compatibility-original/proposal.json",
+        "retained_target_path": "history/checker-compatibility-original/Target.lean"
+      },
+      "revised": {
+        "proposal_file_sha256": "79893bd6a14589b0e7be1f753f6cab56bdd3ab70bdd17bcd0311f9a493a26906",
+        "proposal_digest": "9849f541565e434e0cace43392a8153a8430a8c40f6f9f484cdcc1401c8a8144",
+        "target_sha256": "08a7a8e0c7c7a18a4eb84c00382514656c43885446c496b6fbdfc06889ff11d1"
+      },
+      "actual_proposal_changed_paths": [
+        "/preparation_status/elaboration",
+        "/preparation_status/independent_source_audit",
+        "/target/lean",
+        "/target/review/boundary_cases",
+        "/target/review/correspondence",
+        "/target/review/definitions",
+        "/target/review/dependencies",
+        "/target/review/hypotheses",
+        "/target/review/nonvacuity",
+        "/target/review/quantifiers",
+        "/target/review/reviewer",
+        "/target/review/scope",
+        "/target/target_digest"
+      ],
+      "helper_review": {
+        "retained_qualified_names": [
+          "Request78.factor",
+          "Request78.referenceGram",
+          "Request78.unitary",
+          "Request78.correlation"
+        ],
+        "semantic_argument": "All four Request78 names retain exactly their previous declarations and bodies after explicit qualification of factor. Marking the same definitions noncomputable replaces the old noncomputable section and changes no type or value. The entire final forall-g/forall-V/unitarity/entry-witness proposition is byte-identical, preserving all g>=1 and the non-strict 1/144 bound; original boundary/nonvacuity reasoning remains applicable.",
+        "final_closed_prop_body_byte_identical": true,
+        "final_prop_body_sha256": "891b2c14e1462eb82403ac75ec916819bb1406d715a08f0aefde97e6ba66f866",
+        "closedness_review": "The full final declaration remains def wishpool_target_prop : Prop := with the identical internal binders and logical term. Removal of namespace/end and ambient helper variables creates no external proposition parameter. This is source-level scope review, not a run of the protected closed-Prop guard.",
+        "cohort_inventory_only": {
+          "helper_occurrences_before": 158,
+          "helper_occurrences_after": 158,
+          "qualified_name_occurrences_retained_per_packet": true,
+          "distinct_qualified_names": 76,
+          "limit": "Across20 isolated Target files, the declaration-name inventory was read and compared; only these10 helper bodies were semantically reviewed by this auditor. No other auditors new outputs were read."
+        }
+      },
+      "metadata_review": {
+        "reviewer_equals_original_producer_operation": true,
+        "reviewer_meaning": "The target.review reviewer is the original author-operation component identifier, not an independent approval or provider receipt. The independent reviewer identity remains agent:/root/target_source_audit in this audit.",
+        "author_prose_preserved": "Every previous author review mathematical/credit text except its replaced reviewer-label prose remains verbatim inside a current strict review field. For78/552 quantifiers moved into definitions, boundary/nonvacuity into hypotheses and dependencies into correspondence with explicit author-reading labels. These assertions were inspected as data, not accepted as verification.",
+        "credit_reading_environment_source_and_clause_excerpts_unchanged": true,
+        "changed_clause_fragments": "Only helper declaration qualification/binder spelling changed where needed; actual revised fragments still occur in Target.lean and exact written-source excerpts remain unchanged."
+      },
+      "unchanged_evidence": {
+        "canonical_file": "canonical-request.json",
+        "canonical_file_sha256": "b6aec60fb2f20d3342138533fdfe696360f6e2084b2d01d5285f02b0130e385b",
+        "canonical_title_body_source_digest": "124742de3e14f9f6a0608c9a21f78f201d5236c74e2ca4572b4cd2d74c2e9080",
+        "sources": [
+          {
+            "name": "note.tex",
+            "sha256": "a75a969942783e179aa577e4f2b5e102dbb8931db2b5cb9d1caf1109069bf508",
+            "bytes": 25318,
+            "unchanged_from_original_independently_opened_source": true
+          }
+        ],
+        "environment_file_sha256": {
+          "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+          "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+          "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+        },
+        "bilingual_reading_value_identity": true,
+        "all_original_clause_ids_excerpts_and_nonfragment_fields_identical": true,
+        "old_independent_audit_bytes_preserved": true
+      },
+      "verification_method": "Read full original/current Target texts and the complete recursive proposal difference; manually checked qualified helper resolution and explicit parameter use. Finite content equality checks corroborated the listed transformations and exact final term, independently of compatibility-revision.json. This is not an algorithm for arbitrary semantic completeness.",
+      "source_reread_scope": "No mathematical source re-review was needed: actual current source/canonical/comparison bytes match the original independently read evidence, and the complete helper/final-proposition delta is meaning-preserving as explained above. Original clause-level judgments, boundary/nonvacuity arguments, scope/credit limits and provenance are retained.",
+      "validation_limits": {
+        "lean_elaboration": "unperformed",
+        "closed_prop_guard": "unperformed",
+        "protected_admission": "not performed; target remains preparing",
+        "proof_verification": "unperformed",
+        "authority": "This source correspondence revision supplies no compiler/CI/CMA/provider receipt, target admission, proof, completion or credit."
+      }
+    }
+  ]
+}

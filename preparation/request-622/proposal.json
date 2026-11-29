@@ -1,0 +1,120 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 622,
+  "source_digest": "37011fa75f32cfd54f41d110a7cd3d896601107e8b3af135e075671b127213f1",
+  "producer_operation": "codex-local-source-decomposition-20261130-discrete-request-622",
+  "target_id": "request-622",
+  "target": {
+    "request": 622,
+    "request_source_digest": "37011fa75f32cfd54f41d110a7cd3d896601107e8b3af135e075671b127213f1",
+    "title": "Let F=N/D be a rational formal power series over Q, with N,D coprime and D(0)=1. If a homogeneous constant-coefficient recurren… | No DOI | A229532 revision 8, Formula field, line 8, is the application; the general rational-series argument ",
+    "source_url": "https://github.com/mathesis-papers/hardin229532-one-defect-recurrence/blob/63e8e5e65c4e01bfa0c1f2b5e5f5059d48de9146/versions/v4/manuscript/note.tex",
+    "state": "preparing",
+    "target_digest": "8ef32e9d53b44537a74717a64a06ffe6f3e8672f6ff509635b16f635619f26b1",
+    "lean": "import Mathlib\n\n\ndef Prepared.embed (P : Polynomial ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk (fun n => P.coeff n)\n\n/-- The normalized recurrence may have order strictly less than the bound r. -/\ndef Prepared.eventuallyRecurs (F : PowerSeries ℚ) (R : Polynomial ℚ) (r : ℕ) : Prop :=\n  R.coeff 0 = 1 ∧ R.natDegree ≤ r ∧ ∃ K : ℕ, ∀ n : ℕ, K ≤ n → r ≤ n →\n    PowerSeries.coeff n F +\n      ∑ j ∈ Finset.range r, R.coeff (j + 1) * PowerSeries.coeff (n - (j + 1)) F = 0\n\n\n/-- Author-side draft only; includes polynomial and order-zero cases. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N D : Polynomial ℚ) (F : PowerSeries ℚ), IsCoprime N D → D.coeff 0 = 1 →\n    Prepared.embed D * F = Prepared.embed N →\n      (∀ (r : ℕ) (R : Polynomial ℚ), Prepared.eventuallyRecurs F R r →\n        D ∣ R ∧ D.natDegree ≤ r) ∧\n      Prepared.eventuallyRecurs F D D.natDegree ∧\n      IsLeast {r : ℕ | ∃ R : Polynomial ℚ, Prepared.eventuallyRecurs F R r} D.natDegree\n",
+    "review": {
+      "reviewer": "codex-local-source-decomposition-20261130-discrete-request-622",
+      "source_statement": "Let F=N/D in Q[[X]], with coprime rational polynomials N,D and D(0)=1. Every eventual homogeneous constant-coefficient recurrence of order at most r gives a normalized polynomial R of degree at most r, and D divides R. Therefore r≥degree D. The recurrence from D holds eventually and attains the minimum degree D, including degree zero for polynomial series.",
+      "definitions": "embed maps a rational polynomial to the formal series with the same coefficients. embed D*F=embed N is F=N/D since D(0)=1. eventuallyRecurs normalizes R(0)=1, bounds its degree by r and gives f_n+Σ_(j=1)^r R_j f_(n−j)=0 past some finite cutoff, for n≥r. This is the reciprocal recurrence polynomial convention, not the monic characteristic polynomial in forward shift.",
+      "hypotheses": "D(0)=1 excludes the zero polynomial denominator. D=1 and polynomial F have degree-zero eventual recurrence; the empty sum is allowed. N may be zero, in which case coprimality forces D to be a unit and normalization forces D=1. No recurrence onset or numerator properness is assumed; finite initial exceptions are permitted.",
+      "conclusion": "Let F=N/D in Q[[X]], with coprime rational polynomials N,D and D(0)=1. Every eventual homogeneous constant-coefficient recurrence of order at most r gives a normalized polynomial R of degree at most r, and D divides R. Therefore r≥degree D. The recurrence from D holds eventually and attains the minimum degree D, including degree zero for polynomial series.",
+      "correspondence": "D=1−2X,N=1,F=Σ2^nX^n is reduced and has minimal eventual order one. D=1 gives every polynomial series and minimum zero. D=1−X,N=1−X is deliberately excluded by coprimality: its series is one and its unreduced denominator would give a false lower bound.",
+      "scope": "The general argument is written in the final paragraph of Proposition 3’s proof in Haobo Ma and Wenlin Zhang’s note. R. H. Hardin authored the motivating OEIS recurrence. The rational-function recurrence principle is standard algebra; this preparation claims no new mathematical priority.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending."
+    }
+  },
+  "sources": {
+    "hardin-note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/hardin229532-one-defect-recurrence/63e8e5e65c4e01bfa0c1f2b5e5f5059d48de9146/versions/v4/manuscript/note.tex",
+      "revision": "63e8e5e65c4e01bfa0c1f2b5e5f5059d48de9146",
+      "sha256": "5d1a6fe3c9414b54c367354224d92cc50c196063293e095ee3117adf7c851d97",
+      "locator": "v4, Section 3, Proposition 3 proof, final paragraph; complete general rational-series minimality argument"
+    }
+  },
+  "clauses": [
+    {
+      "id": "eventual-polynomial",
+      "source": "hardin-note.tex",
+      "excerpt": "Finally, any homogeneous constant-coefficient recurrence over $\\Q$ of order\n$r$, valid eventually,\nwould give a polynomial $R$ with $R(0)=1$, $\\deg R\\leq r$, and $RF$\npolynomial.",
+      "lean_fragment": "def Prepared.eventuallyRecurs (F : PowerSeries ℚ) (R : Polynomial ℚ) (r : ℕ) : Prop :=",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "embed maps a rational polynomial to the formal series with the same coefficients. embed D*F=embed N is F=N/D since D(0)=1. eventuallyRecurs normalizes R(0)=1, bounds its degree by r and gives f_n+Σ_(j=1)^r R_j f_(n−j)=0 past some finite cutoff, for n≥r. This is the reciprocal recurrence polynomial convention, not the monic characteristic polynomial in forward shift.",
+        "boundary_cases": "D(0)=1 excludes the zero polynomial denominator. D=1 and polynomial F have degree-zero eventual recurrence; the empty sum is allowed. N may be zero, in which case coprimality forces D to be a unit and normalization forces D=1. No recurrence onset or numerator properness is assumed; finite initial exceptions are permitted.",
+        "nonvacuity": "D=1−2X,N=1,F=Σ2^nX^n is reduced and has minimal eventual order one. D=1 gives every polynomial series and minimum zero. D=1−X,N=1−X is deliberately excluded by coprimality: its series is one and its unreduced denominator would give a false lower bound.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    },
+    {
+      "id": "denominator-divisibility",
+      "source": "hardin-note.tex",
+      "excerpt": "Since $F=N/D$ is reduced, $D$ would divide $R$ over $\\Q$.\nThus $r\\geq\\deg D=18$, while~\\eqref{eq:recurrence} attains this bound.\n\\end{proof}",
+      "lean_fragment": "D ∣ R ∧ D.natDegree ≤ r",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "embed maps a rational polynomial to the formal series with the same coefficients. embed D*F=embed N is F=N/D since D(0)=1. eventuallyRecurs normalizes R(0)=1, bounds its degree by r and gives f_n+Σ_(j=1)^r R_j f_(n−j)=0 past some finite cutoff, for n≥r. This is the reciprocal recurrence polynomial convention, not the monic characteristic polynomial in forward shift.",
+        "boundary_cases": "D(0)=1 excludes the zero polynomial denominator. D=1 and polynomial F have degree-zero eventual recurrence; the empty sum is allowed. N may be zero, in which case coprimality forces D to be a unit and normalization forces D=1. No recurrence onset or numerator properness is assumed; finite initial exceptions are permitted.",
+        "nonvacuity": "D=1−2X,N=1,F=Σ2^nX^n is reduced and has minimal eventual order one. D=1 gives every polynomial series and minimum zero. D=1−X,N=1−X is deliberately excluded by coprimality: its series is one and its unreduced denominator would give a false lower bound.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    },
+    {
+      "id": "attained-minimum",
+      "source": "hardin-note.tex",
+      "excerpt": "Thus $r\\geq\\deg D=18$, while~\\eqref{eq:recurrence} attains this bound.",
+      "lean_fragment": "IsLeast {r : ℕ | ∃ R : Polynomial ℚ, Prepared.eventuallyRecurs F R r} D.natDegree",
+      "author_correspondence": {
+        "definitions_domains_quantifiers": "embed maps a rational polynomial to the formal series with the same coefficients. embed D*F=embed N is F=N/D since D(0)=1. eventuallyRecurs normalizes R(0)=1, bounds its degree by r and gives f_n+Σ_(j=1)^r R_j f_(n−j)=0 past some finite cutoff, for n≥r. This is the reciprocal recurrence polynomial convention, not the monic characteristic polynomial in forward shift.",
+        "boundary_cases": "D(0)=1 excludes the zero polynomial denominator. D=1 and polynomial F have degree-zero eventual recurrence; the empty sum is allowed. N may be zero, in which case coprimality forces D to be a unit and normalization forces D=1. No recurrence onset or numerator properness is assumed; finite initial exceptions are permitted.",
+        "nonvacuity": "D=1−2X,N=1,F=Σ2^nX^n is reduced and has minimal eventual order one. D=1 gives every polynomial series and minimum zero. D=1−X,N=1−X is deliberately excluded by coprimality: its series is one and its unreduced denominator would give a false lower bound.",
+        "coverage": "Author-side mapping only. A separate reviewer must assess complete source fidelity; target elaboration is still pending."
+      }
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+  },
+  "reading": {
+    "en": {
+      "statement": "Let F=N/D in Q[[X]], with coprime rational polynomials N,D and D(0)=1. Every eventual homogeneous constant-coefficient recurrence of order at most r gives a normalized polynomial R of degree at most r, and D divides R. Therefore r≥degree D. The recurrence from D holds eventually and attains the minimum degree D, including degree zero for polynomial series.",
+      "motivation": "An annihilating recurrence from a transfer matrix need not have the least order. Reducing the generating function identifies that order exactly, while allowing arbitrary finite exceptional prefixes and nonproper rational expressions.",
+      "contribution": "Connect the explicit coefficient recurrence with eventual polynomiality of R·F, apply coprimality to force D|R, and prove the denominator recurrence itself. This reusable algebraic theorem should replace repeated minimality arguments for individual enumerations.",
+      "credit": "The general argument is written in the final paragraph of Proposition 3’s proof in Haobo Ma and Wenlin Zhang’s note. R. H. Hardin authored the motivating OEIS recurrence. The rational-function recurrence principle is standard algebra; this preparation claims no new mathematical priority."
+    },
+    "zh": {
+      "statement": "设 F=N/D 为有理系数形式幂级数，N、D 为互素多项式且 D(0)=1。任意最终成立、阶数至多 r 的齐次常系数递推，都给出常数项为 1、次数至多 r 的递推多项式 R，而 D 必整除 R。因此 r≥deg D；D 本身给出的递推最终成立并达到最小阶数 deg D，其中多项式级数的最小阶数为零。",
+      "motivation": "转移矩阵给出的消去递推未必阶数最小。约分后的生成函数分母精确确定最终递推的最小阶数，同时允许任意有限前缀例外和分子次数不小于分母的情形。",
+      "contribution": "将显式系数递推与 R·F 最终成为多项式联系起来，再由互素性推出 D 整除 R，并证明分母递推本身成立。该可复用代数定理能替代各个枚举问题中重复的最小性论证。",
+      "credit": "一般论证写于 Haobo Ma 与 Wenlin Zhang 论文命题 3 证明的末段，动机中的 OEIS 递推由 R. H. Hardin 提出。该有理函数递推原理属于标准代数，不主张新的数学优先权。"
+    }
+  },
+  "priority": {
+    "tier": 1,
+    "reason": "A single denominator-divisibility theorem certifies minimal eventual recurrence orders for rational generating functions, including the three width-six variants and many exact transfer computations. It isolates a reusable algebraic argument from expensive finite certificates.",
+    "entry_prerequisites": "Polynomial gcd and divisibility over Q, formal power-series multiplication, finite convolution and eventual equality. No transfer-matrix implementation or statistical-mechanics background is required.",
+    "domain": "algebra / generating functions / recurrence algorithms"
+  },
+  "evidence": [
+    {
+      "path": "evidence/HardinA229532Strip.lean",
+      "sha256": "5c4fce4e4f9e436aa0c8aa5f707fd250ddba7753935cb24a44055e0b6a44d121",
+      "read_scope": "Complete named module at its immutable book/source pin; no local Lean execution.",
+      "limit": "The complete pinned HardinA229532Strip file proves a concrete order-18 recurrence for a literal coloring count using a 31-state finite transfer. It contains no rational generating-function reduction or general denominator-divisibility/minimum-order theorem. Its imported transfer prerequisites need not be rebuilt for this algebraic target."
+    }
+  ],
+  "remaining": [
+    "Independent whole-source semantic/completeness audit, including all equivalent encodings and canonical clauses",
+    "Actual pinned CI elaboration and closed-Prop guard; this draft has never been compiled",
+    "Extend bounded reuse inspection before asserting current-library global noncoverage",
+    "Protected maintainer admission; no ready label, proof receipt or contribution credit is issued"
+  ],
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  }
+}

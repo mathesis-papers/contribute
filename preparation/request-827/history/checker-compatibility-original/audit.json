@@ -1,0 +1,119 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 827,
+  "source_digest": "6dd944204764cb13a7d76644d3c1b6647b77dd92356835cdd3278acc21f41f2c",
+  "proposal_digest": "151521d9bac161a6ad9713a60663de66769199380a5935b356e90f378dda9884",
+  "reviewer_operation": "agent:/root/target_source_audit",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "rectangular-criterion",
+      "verdict": "matches",
+      "quantifiers": "Binary m n consists of all Boolean m by n matrices. The first clause is for every m<n and every rectangle-free A; the threshold/extremizer clause is for every 3<=m<=n; the exception clause covers every n>2 with exactly two rows. Existential maxima are conclusions, not assumed numerical bounds or chosen extremizers.",
+      "definitions": "rectangleFree forbids four true entries in two distinct rows and two distinct columns. weight counts all true entries. zeroTransversal is an injective row-to-column function selecting false in every row, which is exactly the rectangular definition. zeroDiagonal requires false at all positions with equal natural row/column indices. freeWeights and diagonalWeights are sets of attained weights, so IsGreatest includes actual attainment.",
+      "hypotheses": "The draft assumes only binary entries, no rectangle and the stated dimension ranges. It imposes neither symmetry, row/column nonfullness for the weight theorem, existence of maxima, an assumed transversal nor a diagonal condition on the unrestricted extremizer. In the criterion, every row containing a zero is the right side of the claimed equivalence, not a premise silently weakening the statement.",
+      "conclusion": "For each rectangle-free m by n matrix with m<n, the target proves a zero transversal iff every row has a zero. The injective map selects one distinct column per row; it does not incorrectly demand a zero in every column. The forward implication and full converse are both present.",
+      "boundary_cases": "m=n>=3 uses the square source theorem; the row-only iff is correctly restricted to m<n, where an all-one column is not an obstruction. The universal extremizer-permutation assertion does not extend to m=2, and the target retains its counterexample there. m=0<n makes both sides of the row criterion true using the empty injection; m=1<n is the ordinary existence of a zero in one row. n=0 cannot satisfy m<n. Square orders 1,2 are outside the sharp-threshold/extremizer clause.",
+      "nonvacuity": "The zero matrix is rectangle-free and has a zero transversal whenever m<=n, so the domains are inhabited. For 3<=m<=n the order-m cyclic two-ones-per-row matrix in the first m columns plus one one per extra column is rectangle-free with weight m+n. The first-row/first-column matrix is rectangle-free of weight m+n-1 and has no transversal, realizing the sharp obstruction rather than relying on an unattainable weight.",
+      "dependencies": "I independently read the complete 253-line standalone note. The rectangular proof resolves Hall: any >=2 row set has at least n-1 zero-neighbor columns, otherwise two common all-one columns make a rectangle. A full row bounds total weight by n+m-1. The cyclic construction gives the m+n lower bound, and finite nonempty Boolean matrix sets give attained maxima. An injective zero assignment extends to a permutation of n columns for m<=n, preserving weight and rectangle-freeness.",
+      "scope_and_credit": "This is the complete rectangular Corollary 5 and its row criterion, not every theorem in the paper. Max Alekseyev posed the square OEIS A191873 conjecture; the rectangular extension is written by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). Hall is the matching prerequisite. Existing square Lean contributors and source authors retain their separate credit; the source does not attribute the rectangular extension to Alekseyev as an original conjecture.",
+      "source_location": "alekseyev-note.tex lines 133-157, rectangular definition and Hall criterion proof."
+    },
+    {
+      "clause": "sharp-threshold",
+      "verdict": "matches",
+      "quantifiers": "Binary m n consists of all Boolean m by n matrices. The first clause is for every m<n and every rectangle-free A; the threshold/extremizer clause is for every 3<=m<=n; the exception clause covers every n>2 with exactly two rows. Existential maxima are conclusions, not assumed numerical bounds or chosen extremizers.",
+      "definitions": "rectangleFree forbids four true entries in two distinct rows and two distinct columns. weight counts all true entries. zeroTransversal is an injective row-to-column function selecting false in every row, which is exactly the rectangular definition. zeroDiagonal requires false at all positions with equal natural row/column indices. freeWeights and diagonalWeights are sets of attained weights, so IsGreatest includes actual attainment.",
+      "hypotheses": "The draft assumes only binary entries, no rectangle and the stated dimension ranges. It imposes neither symmetry, row/column nonfullness for the weight theorem, existence of maxima, an assumed transversal nor a diagonal condition on the unrestricted extremizer. In the criterion, every row containing a zero is the right side of the claimed equivalence, not a premise silently weakening the statement.",
+      "conclusion": "IsLeast of the natural thresholds guaranteeing zero transversals at all weights >=t is asserted at m+n. This contains both sufficiency at m+n and minimality: the star-supported matrix of weight m+n-1 disproves every smaller threshold. It is stronger than an equality of extremal weights alone and exactly preserves source sharpness.",
+      "boundary_cases": "m=n>=3 uses the square source theorem; the row-only iff is correctly restricted to m<n, where an all-one column is not an obstruction. The universal extremizer-permutation assertion does not extend to m=2, and the target retains its counterexample there. m=0<n makes both sides of the row criterion true using the empty injection; m=1<n is the ordinary existence of a zero in one row. n=0 cannot satisfy m<n. Square orders 1,2 are outside the sharp-threshold/extremizer clause.",
+      "nonvacuity": "The zero matrix is rectangle-free and has a zero transversal whenever m<=n, so the domains are inhabited. For 3<=m<=n the order-m cyclic two-ones-per-row matrix in the first m columns plus one one per extra column is rectangle-free with weight m+n. The first-row/first-column matrix is rectangle-free of weight m+n-1 and has no transversal, realizing the sharp obstruction rather than relying on an unattainable weight.",
+      "dependencies": "I independently read the complete 253-line standalone note. The rectangular proof resolves Hall: any >=2 row set has at least n-1 zero-neighbor columns, otherwise two common all-one columns make a rectangle. A full row bounds total weight by n+m-1. The cyclic construction gives the m+n lower bound, and finite nonempty Boolean matrix sets give attained maxima. An injective zero assignment extends to a permutation of n columns for m<=n, preserving weight and rectangle-freeness.",
+      "scope_and_credit": "This is the complete rectangular Corollary 5 and its row criterion, not every theorem in the paper. Max Alekseyev posed the square OEIS A191873 conjecture; the rectangular extension is written by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). Hall is the matching prerequisite. Existing square Lean contributors and source authors retain their separate credit; the source does not attribute the rectangular extension to Alekseyev as an original conjecture.",
+      "source_location": "alekseyev-note.tex lines 138-161, Corollary 5 and sharpness constructions; square case uses Proposition 1 and Theorem 2."
+    },
+    {
+      "clause": "extrema-and-permutations",
+      "verdict": "matches",
+      "quantifiers": "For every 3<=m<=n there exists one z which is greatest in both attained-weight sets. After that z, every unrestricted rectangle-free A of weight z must have some column permutation e making its diagonal zero. The e is permitted to depend on A, and the universal A scope retains every extremizer.",
+      "definitions": "rectangleFree forbids four true entries in two distinct rows and two distinct columns. weight counts all true entries. zeroTransversal is an injective row-to-column function selecting false in every row, which is exactly the rectangular definition. zeroDiagonal requires false at all positions with equal natural row/column indices. freeWeights and diagonalWeights are sets of attained weights, so IsGreatest includes actual attainment.",
+      "hypotheses": "The draft assumes only binary entries, no rectangle and the stated dimension ranges. It imposes neither symmetry, row/column nonfullness for the weight theorem, existence of maxima, an assumed transversal nor a diagonal condition on the unrestricted extremizer. In the criterion, every row containing a zero is the right side of the claimed equivalence, not a premise silently weakening the statement.",
+      "conclusion": "Both maxima genuinely exist and equal z. The last universal clause gives zeroDiagonal(fun i j => A i (e j)), a permutation of all n columns. It is not merely existence of one nice extremizer or an equality-only replacement. Permutation invariance supplies the unchanged weight and rectangle-freeness implicit in the source.",
+      "boundary_cases": "m=n>=3 uses the square source theorem; the row-only iff is correctly restricted to m<n, where an all-one column is not an obstruction. The universal extremizer-permutation assertion does not extend to m=2, and the target retains its counterexample there. m=0<n makes both sides of the row criterion true using the empty injection; m=1<n is the ordinary existence of a zero in one row. n=0 cannot satisfy m<n. Square orders 1,2 are outside the sharp-threshold/extremizer clause.",
+      "nonvacuity": "The zero matrix is rectangle-free and has a zero transversal whenever m<=n, so the domains are inhabited. For 3<=m<=n the order-m cyclic two-ones-per-row matrix in the first m columns plus one one per extra column is rectangle-free with weight m+n. The first-row/first-column matrix is rectangle-free of weight m+n-1 and has no transversal, realizing the sharp obstruction rather than relying on an unattainable weight.",
+      "dependencies": "I independently read the complete 253-line standalone note. The rectangular proof resolves Hall: any >=2 row set has at least n-1 zero-neighbor columns, otherwise two common all-one columns make a rectangle. A full row bounds total weight by n+m-1. The cyclic construction gives the m+n lower bound, and finite nonempty Boolean matrix sets give attained maxima. An injective zero assignment extends to a permutation of n columns for m<=n, preserving weight and rectangle-freeness.",
+      "scope_and_credit": "This is the complete rectangular Corollary 5 and its row criterion, not every theorem in the paper. Max Alekseyev posed the square OEIS A191873 conjecture; the rectangular extension is written by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). Hall is the matching prerequisite. Existing square Lean contributors and source authors retain their separate credit; the source does not attribute the rectangular extension to Alekseyev as an original conjecture.",
+      "source_location": "alekseyev-note.tex lines 138-147 and 158-161, common maxima and every-extremizer conclusion."
+    },
+    {
+      "clause": "two-row-exception",
+      "verdict": "matches",
+      "quantifiers": "For every n>2 the two-row unconstrained and zero-diagonal attained-weight sets have greatest element n+1. Then there exists a rectangle-free two-row A of weight n+1 with no zero transversal. This is exactly the existential negation of every extremizer having a transversal.",
+      "definitions": "rectangleFree forbids four true entries in two distinct rows and two distinct columns. weight counts all true entries. zeroTransversal is an injective row-to-column function selecting false in every row, which is exactly the rectangular definition. zeroDiagonal requires false at all positions with equal natural row/column indices. freeWeights and diagonalWeights are sets of attained weights, so IsGreatest includes actual attainment.",
+      "hypotheses": "The draft assumes only binary entries, no rectangle and the stated dimension ranges. It imposes neither symmetry, row/column nonfullness for the weight theorem, existence of maxima, an assumed transversal nor a diagonal condition on the unrestricted extremizer. In the criterion, every row containing a zero is the right side of the claimed equivalence, not a premise silently weakening the statement.",
+      "conclusion": "The two-row clause explicitly retains both maxima at n+1 and an extremizer without a transversal. Two supports intersect in at most one column, bounding weight by n+1. A common column plus a nonempty partition of the other n-1 columns attains n+1 without full rows and can be permuted to zero diagonal; a full first row plus one first-column entry is the bad extremizer.",
+      "boundary_cases": "n=3 is included, with n-1=2 columns partitioned into two nonempty singleton sets. n=2 is excluded exactly as the source m=2<n requires. The no-transversal example has a full row, and the target does not demand its column permutation to zero diagonal.",
+      "nonvacuity": "The zero matrix is rectangle-free and has a zero transversal whenever m<=n, so the domains are inhabited. For 3<=m<=n the order-m cyclic two-ones-per-row matrix in the first m columns plus one one per extra column is rectangle-free with weight m+n. The first-row/first-column matrix is rectangle-free of weight m+n-1 and has no transversal, realizing the sharp obstruction rather than relying on an unattainable weight.",
+      "dependencies": "I independently read the complete 253-line standalone note. The rectangular proof resolves Hall: any >=2 row set has at least n-1 zero-neighbor columns, otherwise two common all-one columns make a rectangle. A full row bounds total weight by n+m-1. The cyclic construction gives the m+n lower bound, and finite nonempty Boolean matrix sets give attained maxima. An injective zero assignment extends to a permutation of n columns for m<=n, preserving weight and rectangle-freeness.",
+      "scope_and_credit": "This is the complete rectangular Corollary 5 and its row criterion, not every theorem in the paper. Max Alekseyev posed the square OEIS A191873 conjecture; the rectangular extension is written by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI). Hall is the matching prerequisite. Existing square Lean contributors and source authors retain their separate credit; the source does not attribute the rectangular extension to Alekseyev as an original conjecture.",
+      "source_location": "alekseyev-note.tex lines 145-147 and 162-168, two-row upper bound, good extremizer and bad extremizer."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently opened and read the complete immutable note, including square zero-transversal definitions and proof, square sharp threshold/extremizer theorem, the full rectangular Corollary 5 and proof, exceptional small orders, coverage and bibliography. Only then did I compare the unchanged Target.lean. All four canonical components are preserved: the iff criterion for m<n, the sharp least sufficient threshold for 3<=m<=n, attained equality of maxima together with a permutation for every unrestricted extremizer, and the exact two-row n+1 maxima with a bad extremizer. Natural empty/single-row cases introduced by the universal first clause are true by the stated injection definition. No equality-only weakening, missing universal extremizer clause, omitted sharpness counterexample, false square extension or extra symmetry restriction was found.",
+  "provenance": {
+    "auditor": "agent:/root/target_source_audit",
+    "method": "Independent complete written-source reading followed by comparison with Target.lean and filtered candidate clause excerpts. No author conversation/reasoning or target.review fields were used as verification.",
+    "reviewed_at": "2026-11-29T17:27:22.381489+00:00",
+    "provider_receipt": null,
+    "ci_receipt": null
+  },
+  "identity_checks": {
+    "canonical_title_body_sha256": "6dd944204764cb13a7d76644d3c1b6647b77dd92356835cdd3278acc21f41f2c",
+    "independent_github_title_body_matches": true,
+    "api_revision": 135,
+    "api_source_digest_matches": true,
+    "proposal_file_sha256": "af0df6cc0a2b79f18c23fe5aed3ecb43c6d86e123f72af301b8cc126277bfcc4",
+    "proposal_digest_format": "SHA256 UTF-8 sorted-key pretty JSON, two-space indent and final newline.",
+    "target_lean_sha256": "3d124b1225e3ca683441f95f40b02e1dd40d49233069be5bf8d856e23c74e932",
+    "sources": [
+      {
+        "file": "alekseyev-note.tex",
+        "url": "https://raw.githubusercontent.com/mathesis-papers/alekseyev-a191873/490d02065795fd4c22e16036b626b40518a244d2/versions/v2/manuscript/note.tex",
+        "sha256": "df793eb5bd3344a42fdbbd32a7f08d6c4042341d36ea5d249bc89b6ea915075f",
+        "bytes": 12267,
+        "independently_fetched": true
+      }
+    ],
+    "comparison_sources": [
+      {
+        "file": "AlekseyevA191873ZeroDiagonal.lean",
+        "url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/5a743692cbc6eee91a28a4b9bbc588b1b69e257e/D5/S3/Combinatorics/Graph/Incidence/AlekseyevA191873ZeroDiagonal.lean",
+        "sha256": "22fb987b7cc3f9bab35ac0038a7c5c64834104d16d52d1bcc85b3d71fb1a2a4b",
+        "independently_fetched": true
+      }
+    ]
+  },
+  "bilingual_reading": {
+    "en": "English distinguishes the row-only rectangular obstruction, sharp least threshold, existence/equality of both maxima, every-extremizer column permutation and the two-row counterexample. It does not conflate some extremizer with every extremizer.",
+    "zh": "中文完整区分长方形逐行零点判据、最小权重阈值、两种极值的存在与相等、每个极值矩阵的列置换，以及两行反例。无全 1 矩形指禁止四角均为 1，符合源定义。"
+  },
+  "priority_and_prerequisites": {
+    "reason": "The rectangular interface changes the precise Hall obstruction and supports transfer of extremal incidence bounds to diagonal constraints. The two-row exception is necessary for safe reuse of a universal-extremizer statement, so preserving it makes this materially more useful than another square equality theorem.",
+    "prerequisites": [
+      "Finite Hall marriage theorem for row-to-column injections",
+      "Weight bounds from all-one rows/columns and rectangle-freeness",
+      "Cyclic rectangle-free lower-bound construction",
+      "Finite extrema and extension of an injection to a column permutation"
+    ],
+    "reuse_limit": "The complete independently fetched 512-line AlekseyevA191873ZeroDiagonal module is square only. Its private zero_transversal uses zeros in every row and column; its public result states square constrained extremum/forcing-count equality. The rectangular criterion, sharp transversal threshold, universal extremizer permutation and two-row exception are not those public signatures. No global or transitive current-library coverage audit was performed."
+  },
+  "validation_limits": {
+    "lean_elaboration": "unperformed; no Lean compiler or closed-Prop guard was run",
+    "required_next_steps": [
+      "Protected actual pinned CI elaboration with leanprover/lean4:v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and closed-Prop guard",
+      "Protected maintainer admission after complete source/audit review and bounded reuse assessment"
+    ],
+    "authority": "Supported source correspondence is not target admission, proof verification, a CMA/provider receipt, a CI receipt, completion or credit."
+  }
+}

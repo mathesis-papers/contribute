@@ -1,0 +1,9 @@
+{
+  "number": 843,
+  "title": "[Formalization] In odd dimension, for a vector v satisfying the almost-flat and SIC hypotheses, ψ=v/√L satisfies ⟨ψ,X^(−2j)ψ⟩=ψ_j²/(√(d+1)|ψ_j|²) for every j≠0. | No DOI | §1, equation (7)",
+  "body": "## Exact mathematical statement\n\nIn odd dimension, for a vector v satisfying the almost-flat and SIC hypotheses, ψ=v/√L satisfies ⟨ψ,X^(−2j)ψ⟩=ψ_j²/(√(d+1)|ψ_j|²) for every j≠0.\n\n## Source and exact location\n\n- No DOI\n- arXiv: https://arxiv.org/abs/2512.13201v1\n- Public source: https://arxiv.org/abs/2512.13201v1\n- Source location: §1, equation (7)\n- Note location: Theorem 1, equation (2), second identity\n\n## Why formalize it\n\nRecords the posing paper’s exact normalized convention.\n\n<!-- outreach-formalization:64c0cbaa3e5c895353d4d8cde0bdf76bfab98a5e05de4c722b60cb485f61d776 -->",
+  "state": "open",
+  "updated_at": "2026-11-29T02:25:45Z",
+  "html_url": "https://github.com/the-omega-institute/trureturing-requests/issues/843",
+  "source_digest": "04db15178e6790d78a9b4fcd68bbbe429a324e8e4d81384b51611a32a0170c9e"
+}

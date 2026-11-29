@@ -1,0 +1,87 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 251,
+  "source_digest": "74ba57ad89c36db1f7d0f832b5d5d5f24dd36237b289eda2cda28ce2e0131372",
+  "reviewer_operation": "agent:/root/target_source_audit_theory2",
+  "proposal_digest": "f7f7f36ad3268660dc56f39e20e7182bf32e6c219f3d92d4252a63796f262971",
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "I independently fetched and read the full immutable manuscript and independently downloaded the canonical DOI version-4 source ZIP. ZIP SHA-256 is 3348000be59f47cf185efbb70419f585656f0bd3a2a9746f7fa173b0a4f4cc52; its anticoherence-note/note.tex member is byte-identical to the pinned raw source with SHA-256 a1a8ce59025f1aae5647ac478ca77d4937f808dd35814cc4d5af75e273119096. I checked the spin definitions, complete normalization lemma/proof (lines 96–122), later channel normalization and attribution. Canonical #251 asks for the general finite-dimensional Hermitian spin/Casimir identity and the spin-0 and spin-1/2 zero cases; Target.lean contains exactly the full cyclic commutators, scalar Casimir, all-nine-pair Q definition, normalization equality and both zero specializations. The three oriented commutators are equivalent to the entire epsilon law by antisymmetry and vanishing self-commutator. Real j≥0 includes all physical nonnegative half-integer spins and does not add an existence assertion at other j. The source double-commutator and cubic contraction are complete proof dependencies, not additional requested independent conclusions. The target introduces no positivity/division hypothesis on C(4C−3), no fixed-spin-four specialization, irreducibility, channel, decrement or counterexample premise. The physically empty d=0 case would be a zero-matrix tautology; excluding it does not omit a spin representation on a nonzero Hilbert space.",
+  "clauses": [
+    {
+      "clause": "general-casimir-identity",
+      "verdict": "matches",
+      "quantifiers": "Every d>0, every real j≥0 and every three Hermitian complex d×d matrices satisfying spinRelations are universally quantified. No fixed dimension 2j+1 or irreducibility is required; reducible representations with scalar Casimir C=j(j+1) are included.",
+      "definitions": "casimir j=j(j+1), with the scalar embedded in ℂ; commutator A B=AB−BA. Q uses exactly half the symmetrized product minus (C/3)δ_ab I. sumSquares is Σ_aΣ_b Q_ab Q_ab over Fin 3×Fin 3, all nine ordered pairs including both off-diagonal occurrences. The RHS is the real scalar C(4C−3)/6 cast to ℂ and multiplied by I.",
+      "hypotheses": "spinRelations demands Hermitianity, the three correctly oriented cyclic su(2) commutators and ΣJ_a²=C I. Only these algebraic data and nonnegative physical j are assumed; there is no normalized Kraus map, covariance witness, nonzero scalar or invertibility premise.",
+      "conclusion": "The target matrix equality is exactly Σ_ab Q_ab²=C(4C−3)I/6, preserving DOI-v4 normalization. At C=20 it yields 770/3 I, reciprocal 3/770 for the note’s spin-four channel; it is not the inverse, a trace-only equality, or a five-component convention with different off-diagonal weights.",
+      "boundary_cases": "At j=0, C=0; at j=1/2, C=3/4, and the RHS vanishes in both cases. Nontrivial spin-four gives 770/3, so the statement includes a positive normalization case as well. Empty sums over axes never occur because Fin 3 is fixed.",
+      "nonvacuity": "Spin zero is realized by all J_a=0 in any d>0. Spin one-half is realized in d=2 by the standard Pauli matrices divided by 2. The source’s explicit spin-four ladder matrices, Eq. (2), realize j=4,C=20,d=9. The universal algebraic assertion is nonvacuous at both required zero boundaries and at a nonzero normalization.",
+      "dependencies": "For each b the cyclic relations give Σ_a[J_a,[J_a,J_b]]=2J_b. Expanding with the scalar Casimir yields Σ_a J_a J_b J_a=(C−1)J_b. Expanding the four symmetric-product terms and relabelling finite sums gives ΣS_ab²=(C²−C/2)I. Since ΣS_aa=C I, subtracting the trace part removes C²/3 I, giving C(4C−3)/6 I. All scalar matrices are central, and no limiting passage or representation-classification theorem is used.",
+      "scope_and_credit": "The exact written Cartesian identity is Lemma 1 of DOI 10.5281/zenodo.23884885 version 4 by Ma (Chrono AI) and Zhang (NUS and Chrono AI). The note credits the pre-existing upstream spin-four witness rather than claiming it anew. This algebraic target and audit confer no witness, proof or authorship credit."
+    },
+    {
+      "clause": "complete-spin-relations",
+      "verdict": "matches",
+      "quantifiers": "The predicate quantifies each Hermitian matrix over all three axes and fixes the cyclic equations for (x,y),(y,z),(z,x). The universal outer target quantifies every representation satisfying them.",
+      "definitions": "Fin 3 in order 0=x,1=y,2=z fixes the orientation. [Jx,Jy]=iJz, [Jy,Jz]=iJx and [Jz,Jx]=iJy are precisely the positive epsilon entries; reversing an ordered pair negates the commutator, and diagonal pairs have zero commutator.",
+      "hypotheses": "Hermitianity and all three cyclic relations appear, together with ΣJ_a²=j(j+1)I. The target does not infer the Casimir from irreducibility or omit any cyclic equation. These hypotheses match the source statement preceding Lemma 1.",
+      "conclusion": "The complete epsilon_abc commutation law is encoded equivalently, so the normalization theorem can be proved from all and only the requested spin data. No assumptions about the particular nine-dimensional witness are retained.",
+      "boundary_cases": "For equal indices the commutator is zero algebraically. For the three reversed pairs it has the negative i sign. The zero representation and Pauli-half representation satisfy these signs and Casimir without exception.",
+      "nonvacuity": "J=0,j=0 satisfies every cyclic and Casimir equation in any positive dimension. Pauli/2 gives the noncommuting d=2 case; direct sums of equal-spin blocks also satisfy the scalar Casimir, showing reducible cases are included.",
+      "dependencies": "The antisymmetry [A,B]=−[B,A] and [A,A]=0 follow directly from commutator’s definition; checking the nine finite axis pairs recovers the full epsilon law. The double-commutator contraction in the proof uses both nonzero terms for each b and gives +2J_b, with the cyclic orientation fixing the sign.",
+      "scope_and_credit": "The exact written Cartesian identity is Lemma 1 of DOI 10.5281/zenodo.23884885 version 4 by Ma (Chrono AI) and Zhang (NUS and Chrono AI). The note credits the pre-existing upstream spin-four witness rather than claiming it anew. This algebraic target and audit confer no witness, proof or authorship credit."
+    },
+    {
+      "clause": "zero-normalization-boundaries",
+      "verdict": "matches",
+      "quantifiers": "Under the same universal d,j,J and spin hypotheses, the target additionally asserts (j=0 ∨ j=1/2)→sumSquares j J=0. Both boundary spins are explicitly present, and the implication is universal over every corresponding representation.",
+      "definitions": "At j=0, casimir j=0; at j=1/2, casimir j=3/4. Substitution in the exact real coefficient C(4C−3)/6 gives zero, and zero scalar multiplication gives the zero matrix.",
+      "hypotheses": "There is no hidden j≥1, C>3/4, positive-normalization, inverse coefficient, CPTP or counterexample assumption. The same nonnegative j predicate includes both zero cases.",
+      "conclusion": "The last conjunct retains both canonical zero-normalization conclusions. It correctly gives the zero sum of squares rather than claiming a Kraus-normalized channel exists after division by zero.",
+      "boundary_cases": "Both equality cases are included at positive ambient dimension; spin zero does not require d=0. For Pauli/2 each Q_ab itself is zero because the symmetrized product is δ_ab I/4 and C/3=1/4.",
+      "nonvacuity": "The zero triple gives the j=0 witness. Standard Pauli/2 in d=2 gives the j=1/2 witness, with C=3/4. Thus neither branch is a vacuous antecedent introduced just to add a boundary sentence.",
+      "dependencies": "These equalities are immediate algebraic substitutions into the already requested general identity; no new source theorem or extra proof hypothesis is needed. A later normalized-channel theorem must separately require a positive coefficient before taking its reciprocal.",
+      "scope_and_credit": "The exact written Cartesian identity is Lemma 1 of DOI 10.5281/zenodo.23884885 version 4 by Ma (Chrono AI) and Zhang (NUS and Chrono AI). The note credits the pre-existing upstream spin-four witness rather than claiming it anew. This algebraic target and audit confer no witness, proof or authorship credit."
+    }
+  ],
+  "evidence_identity": {
+    "canonical_live_digest_matches": true,
+    "target_file_matches_embedded_lean": true,
+    "target_digest": "74a3085649e9f2291e76043eb8af0566060522f2c550e08700ae18995a2a1218",
+    "complete_source_sha256": "a1a8ce59025f1aae5647ac478ca77d4937f808dd35814cc4d5af75e273119096",
+    "source_bytes": "note.tex",
+    "doi_version_4_archive_sha256": "3348000be59f47cf185efbb70419f585656f0bd3a2a9746f7fa173b0a4f4cc52",
+    "doi_version_4_member_identical": true,
+    "opened_evidence_manifest": "evidence.json"
+  },
+  "existing_lean_review": {
+    "classification": "bridge-needed",
+    "pin": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
+    "scope": "Independently fetched/hash-checked and read the complete 360-line AnticoherenceSpinCovariance module. Independently fetched the primary AnticoherenceTraceDistanceRefutation module, inspected its complete declaration index, definitions at lines 44–130, relevant fixed-spin normalization/Cartesian proofs 546–620, witness_channel 775–779 and final result 984–998. The unrelated partial-trace proofs were not described as independently read.",
+    "primary_source_sha256": "7362aaf2e6065b1b43596b3e7445879405d836bb63a624fbdc897af75973e980",
+    "evidence": [
+      "Primary quadrupole at line 59 is explicitly Matrix(Fin 9)(Fin 9) ℂ, with ![Jx 8,Jy 8,Jz 8] and fixed 20/3 scalar. witnessKraus at line 47 fixes the five spin-four matrices and denominators 1540,3080.",
+      "kraus_complete at line 123 proves ΣL_q†L_q=I by nine-coordinate sparse weights. ladder_casimir at line 546 is only Jplus 8 and Jz 8. quadrupole_tracefree, kraus_cartesian, quadrupole_adjoint and cartesian_channel at 556–620 are all the fixed spin-four quadrupole.",
+      "These existing Kraus/Cartesian results provide reusable fixed-spin normalization evidence and preserve witness credit. They cannot instantiate a theorem about arbitrary input J satisfying arbitrary Casimir without an additional general algebraic derivation.",
+      "Covariance quadratic_rotation at line 209 is genuinely generic in a triple j and scalar κ, but concludes transformation under a supplied orthogonal action, not a sum-of-squares identity from su(2)/Casimir. orthogonal_sandwich at line 99 supplies rotation invariance of a sandwich sum, likewise not its scalar value.",
+      "The primary public result : ¬claim is the mixed-state trace-distance refutation, using the fixed spin-four channel and order-seven witness. The complete general-C closed target is not the statement of that declaration."
+    ],
+    "reusable": "Retain the existing fixed-spin witness and Cartesian normalization credit; use general finite noncommutative matrix algebra, the explicit three commutators and scalar Casimir to build the arbitrary-representation identity. This is a focused bridge rather than a new counterexample task.",
+    "limit": "No global noncoverage claim about all frozen modules, imported spin helpers or Mathlib was made. The exact statements above establish only what these two accessible comparison modules already cover."
+  },
+  "reading_review": {
+    "en": "Supported: the formula, full spin/Casimir assumptions and both zero cases are explicit, and contribution identifies the double-commutator and symmetric-product argument. Motivation about channel normalization must be read with the statement’s zero-case restriction: a reciprocal normalization is available only for positive coefficient. Credit preserves the pre-existing witness.",
+    "zh": "支持：中文保留完整 su(2) 对易关系、C=j(j+1)、九项有序求和、准确系数 C(4C−3)/6 及零自旋和二分之一自旋边界；没有隐含可逆性。信道归一化的动机必须按已明说的零值限制理解，不能在零系数时取倒数。证明贡献及已有上游见证署名与英文一致。"
+  },
+  "priority_and_prerequisites": "This is an independent short algebraic supplier and can precede trace-distance/decrement or channel-covariance work. Prerequisites are finite matrix ring/smul algebra, three cyclic commutators, the scalar Casimir and finite sum relabelling. It does not depend on partial traces, a covariant channel classification, counterexample existence or the spin-four numerical witness.",
+  "validation_status": {
+    "actual_lean_elaboration": "unperformed",
+    "kernel_proof_verification": "unperformed",
+    "admission": "not admitted",
+    "required_next_gates": [
+      "Elaborate these exact statement bytes and run the closed-Prop guard in the pinned Linux profile (Lean v4.35.0; Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679).",
+      "Require pinned CI and protected maintainer semantic source/admission review; this audit grants no proof receipt, proof credit or registry admission."
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "request": 843,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "b5af2a8869b7aeae8303053ad21a91f12b13675f1c245fafc88a93efc78cc8f3",
+    "proposal_digest": "7d2b314a19be36841fb45b57abfe0237a992c23bcccd036f89ebb8c0a014aef0",
+    "target_sha256": "84afe18ed3075ec9b7c0285dff1c95baeb74709b4fd674bfa4f968b2cb79d94a",
+    "audit_file_sha256": "40c601d4d6914e368c00667274a670dddfe09f5da31673c3353b338b51aecd2e",
+    "reviewer_prose": "author-side source decomposition; independent audit pending"
+  },
+  "revised": {
+    "proposal_file_sha256": "fd0d1bf08f67caa8bdeb7edad65b86401032578f18f14e6f0b661be4cb2d29b6",
+    "proposal_digest": "77ea4e3ffb28c9863a2b1dc246adef0cdbfa250da143d8b35e7c40cff8b52e63",
+    "target_sha256": "ffa73cb018838c1dcbfac135f62bb64d28829780535c67148a713756cd11f5bb",
+    "reviewer_component": "codex-source-decomposition-theory-20261130-request-843"
+  },
+  "canonical_source_digest": "04db15178e6790d78a9b4fcd68bbbe429a324e8e4d81384b51611a32a0170c9e",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "s": "AlmostFlatDraft.s",
+      "C": "AlmostFlatDraft.C",
+      "L": "AlmostFlatDraft.L",
+      "phase": "AlmostFlatDraft.phase",
+      "ansatz": "AlmostFlatDraft.ansatz",
+      "normalized": "AlmostFlatDraft.normalized",
+      "overlap": "AlmostFlatDraft.overlap",
+      "sic": "AlmostFlatDraft.sic",
+      "displacementOverlap": "AlmostFlatDraft.displacementOverlap",
+      "A": "AlmostFlatDraft.A",
+      "E": "AlmostFlatDraft.E",
+      "P": "AlmostFlatDraft.P",
+      "Q": "AlmostFlatDraft.Q",
+      "squaredError": "AlmostFlatDraft.squaredError"
+    },
+    "removed_scope_commands": [
+      "noncomputable section",
+      "namespace AlmostFlatDraft",
+      "end AlmostFlatDraft",
+      "open AlmostFlatDraft"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": true,
+    "explicit_helper_parameters": null,
+    "author_review_field_relocation": {
+      "quantifiers": "definitions",
+      "boundary_cases": "hypotheses",
+      "nonvacuity": "hypotheses",
+      "dependencies": "correspondence"
+    },
+    "changed_clause_fragments": [
+      {
+        "id": "normalized-shift-equation",
+        "before": "overlap d (normalized d v) (-(2 * j)) 0 =",
+        "after": "AlmostFlatDraft.overlap d (AlmostFlatDraft.normalized d v) (-(2 * j)) 0 ="
+      }
+    ]
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}

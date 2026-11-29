@@ -1,0 +1,133 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 827,
+  "source_digest": "6dd944204764cb13a7d76644d3c1b6647b77dd92356835cdd3278acc21f41f2c",
+  "producer_operation": "codex-local-source-decomposition-20261130-discrete-request-827",
+  "target_id": "request-827",
+  "target": {
+    "request": 827,
+    "request_source_digest": "6dd944204764cb13a7d76644d3c1b6647b77dd92356835cdd3278acc21f41f2c",
+    "title": "For a rectangle-free binary m × n matrix with m<n, a zero transversal exists exactly when no row is all ones. For 3≤m≤n the sharp sufficient weight thresh… | No DOI | Rectangular extension of the square conjecture in the 2022-01-29 Comments",
+    "source_url": "https://github.com/mathesis-papers/alekseyev-a191873/blob/490d02065795fd4c22e16036b626b40518a244d2/versions/v2/manuscript/note.tex",
+    "state": "preparing",
+    "target_digest": "c37317190191e650f38b02a2038189c9dc6dab721dc41b353d38906c578ddd49",
+    "lean": "import Mathlib\n\n\nabbrev Prepared.Binary (m n : ℕ) := Fin m → Fin n → Bool\n\ndef Prepared.rectangleFree {m n : ℕ} (A : Prepared.Binary m n) : Prop :=\n  ∀ i i' : Fin m, ∀ j j' : Fin n, i ≠ i' → j ≠ j' →\n    ¬ (A i j = true ∧ A i j' = true ∧ A i' j = true ∧ A i' j' = true)\n\ndef Prepared.zeroTransversal {m n : ℕ} (A : Prepared.Binary m n) : Prop :=\n  ∃ f : Fin m → Fin n, Function.Injective f ∧ ∀ i, A i (f i) = false\n\ndef Prepared.weight {m n : ℕ} (A : Prepared.Binary m n) : ℕ :=\n  (Finset.univ.filter (fun ij : Fin m × Fin n => A ij.1 ij.2 = true)).card\n\ndef Prepared.zeroDiagonal {m n : ℕ} (A : Prepared.Binary m n) : Prop :=\n  ∀ i : Fin m, ∀ j : Fin n, i.val = j.val → A i j = false\n\ndef Prepared.freeWeights (m n : ℕ) : Set ℕ :=\n  {w | ∃ A : Prepared.Binary m n, Prepared.rectangleFree A ∧ Prepared.weight A = w}\n\ndef Prepared.diagonalWeights (m n : ℕ) : Set ℕ :=\n  {w | ∃ A : Prepared.Binary m n, Prepared.rectangleFree A ∧ Prepared.zeroDiagonal A ∧ Prepared.weight A = w}\n\n\n/-- Author-side draft only; not elaborated or independently audited. -/\ndef wishpool_target_prop : Prop :=\n  (∀ m n : ℕ, m < n → ∀ A : Prepared.Binary m n, Prepared.rectangleFree A →\n    (Prepared.zeroTransversal A ↔ ∀ i : Fin m, ∃ j : Fin n, A i j = false)) ∧\n  (∀ m n : ℕ, 3 ≤ m → m ≤ n →\n    IsLeast {t : ℕ | ∀ A : Prepared.Binary m n, Prepared.rectangleFree A →\n      t ≤ Prepared.weight A → Prepared.zeroTransversal A} (m + n) ∧\n    ∃ z : ℕ, IsGreatest (Prepared.freeWeights m n) z ∧\n      IsGreatest (Prepared.diagonalWeights m n) z ∧\n      ∀ A : Prepared.Binary m n, Prepared.rectangleFree A → Prepared.weight A = z →\n        ∃ e : Equiv.Perm (Fin n), Prepared.zeroDiagonal (fun i j => A i (e j))) ∧\n  (∀ n : ℕ, 2 < n →\n    IsGreatest (Prepared.freeWeights 2 n) (n + 1) ∧\n    IsGreatest (Prepared.diagonalWeights 2 n) (n + 1) ∧\n    ∃ A : Prepared.Binary 2 n, Prepared.rectangleFree A ∧\n      Prepared.weight A = n + 1 ∧ ¬ Prepared.zeroTransversal A)\n",
+    "review": {
+      "reviewer": "codex-local-source-decomposition-20261130-discrete-request-827",
+      "source_statement": "A rectangle-free binary m×n matrix with m<n has a zero in distinct columns for every row exactly when each row contains a zero. For 3≤m≤n, m+n is the least weight threshold guaranteeing such a transversal; the unrestricted and zero-diagonal maximum weights exist and agree, and every unrestricted extremizer admits a column permutation to zero diagonal. For 2<n, both two-row maxima equal n+1, but some extremizer has no zero transversal.",
+      "definitions": "A binary matrix is a Bool-valued function on Fin m×Fin n; true means one and false means zero. Rectangle-free forbids four true entries in distinct rows and columns. Weight counts all true positions. Zero transversal means an injective column choice for every row. Zero diagonal means all extant positions with equal row/column indices are false. IsGreatest includes attainment; IsLeast includes the guarantee and sharpness at every smaller natural threshold.",
+      "hypotheses": "The first criterion includes m=0 and m=1, where empty injection or a single zero gives the result, and n>m guarantees n positive. The threshold theorem includes the square m=n≥3. Its m=2<n exception is explicit. n=1,2 square extremal equality is not asserted; their stated failures are not silently generalized. No symmetry condition is imposed.",
+      "conclusion": "A rectangle-free binary m×n matrix with m<n has a zero in distinct columns for every row exactly when each row contains a zero. For 3≤m≤n, m+n is the least weight threshold guaranteeing such a transversal; the unrestricted and zero-diagonal maximum weights exist and agree, and every unrestricted extremizer admits a column permutation to zero diagonal. For 2<n, both two-row maxima equal n+1, but some extremizer has no zero transversal.",
+      "correspondence": "The complete immutable source is preserved and its requested clauses map to the Lean fragments below. The zero matrix satisfies rectangle-freeness and the transversal criterion for m≤n. For m≥3 the cyclic two-ones-per-row m×m construction plus one one in each extra column has weight m+n, within mn. The first-row/first-column support is rectangle-free at weight m+n−1 and has no transversal; with m=2 it attains n+1 and supplies the exceptional extremizer.",
+      "scope": "The written rectangular extension is Corollary 5 of Haobo Ma and Wenlin Zhang’s note. Max Alekseyev posed the square zero-diagonal conjecture in OEIS A191873; Hall’s theorem is the matching prerequisite. Existing square Lean results and their contributors retain credit.\n\nThe reviewer component identifies the original author preparation operation, not an independent approval. The preserved audit covers the original proposal; independent audit of this compatibility revision is pending."
+    }
+  },
+  "sources": {
+    "alekseyev-note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/alekseyev-a191873/490d02065795fd4c22e16036b626b40518a244d2/versions/v2/manuscript/note.tex",
+      "revision": "490d02065795fd4c22e16036b626b40518a244d2",
+      "sha256": "df793eb5bd3344a42fdbbd32a7f08d6c4042341d36ea5d249bc89b6ea915075f",
+      "locator": "v2, Section 4, Corollary 5 and complete proof; Section 1 zero-transversal definitions and square sharp threshold"
+    }
+  },
+  "clauses": [
+    {
+      "id": "rectangular-criterion",
+      "source": "alekseyev-note.tex",
+      "excerpt": "When $m<n$, a zero transversal exists exactly\nwhen no row is all ones. Indeed, a singleton row set then has a zero\nneighbor, and any set of two or more rows has at least $n-1\\geq m$\nzero neighbors by the rectangle argument. Hall's theorem applies,\nand an all-one row prevents a zero transversal.",
+      "lean_fragment": "(Prepared.zeroTransversal A ↔ ∀ i : Fin m, ∃ j : Fin n, A i j = false)",
+      "author_correspondence": {
+        "domains_quantifiers": "A binary matrix is a Bool-valued function on Fin m×Fin n; true means one and false means zero. Rectangle-free forbids four true entries in distinct rows and columns. Weight counts all true positions. Zero transversal means an injective column choice for every row. Zero diagonal means all extant positions with equal row/column indices are false. IsGreatest includes attainment; IsLeast includes the guarantee and sharpness at every smaller natural threshold.",
+        "boundary_cases": "The first criterion includes m=0 and m=1, where empty injection or a single zero gives the result, and n>m guarantees n positive. The threshold theorem includes the square m=n≥3. Its m=2<n exception is explicit. n=1,2 square extremal equality is not asserted; their stated failures are not silently generalized. No symmetry condition is imposed.",
+        "nonvacuity": "The zero matrix satisfies rectangle-freeness and the transversal criterion for m≤n. For m≥3 the cyclic two-ones-per-row m×m construction plus one one in each extra column has weight m+n, within mn. The first-row/first-column support is rectangle-free at weight m+n−1 and has no transversal; with m=2 it attains n+1 and supplies the exceptional extremizer.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    },
+    {
+      "id": "sharp-threshold",
+      "source": "alekseyev-note.tex",
+      "excerpt": "\\begin{corollary}\\label{cor:rect}\nLet $3\\leq m\\leq n$. Every rectangle-free binary $m\\times n$ matrix\nof weight at least $m+n$ has a zero transversal, and the bound is\nsharp. In particular, the unrestricted maximum weight equals the\nmaximum with $M_{ii}=0$ for $1\\leq i\\leq m$, and every unrestricted\nextremizer can be given that diagonal by a column permutation.\nFor $m=2<n$ the two maxima also agree, at $n+1$, but not every\nextremizer has a zero transversal.\n\\end{corollary}",
+      "lean_fragment": "IsLeast {t : ℕ | ∀ A : Prepared.Binary m n, Prepared.rectangleFree A →",
+      "author_correspondence": {
+        "domains_quantifiers": "A binary matrix is a Bool-valued function on Fin m×Fin n; true means one and false means zero. Rectangle-free forbids four true entries in distinct rows and columns. Weight counts all true positions. Zero transversal means an injective column choice for every row. Zero diagonal means all extant positions with equal row/column indices are false. IsGreatest includes attainment; IsLeast includes the guarantee and sharpness at every smaller natural threshold.",
+        "boundary_cases": "The first criterion includes m=0 and m=1, where empty injection or a single zero gives the result, and n>m guarantees n positive. The threshold theorem includes the square m=n≥3. Its m=2<n exception is explicit. n=1,2 square extremal equality is not asserted; their stated failures are not silently generalized. No symmetry condition is imposed.",
+        "nonvacuity": "The zero matrix satisfies rectangle-freeness and the transversal criterion for m≤n. For m≥3 the cyclic two-ones-per-row m×m construction plus one one in each extra column has weight m+n, within mn. The first-row/first-column support is rectangle-free at weight m+n−1 and has no transversal; with m=2 it attains n+1 and supplies the exceptional extremizer.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    },
+    {
+      "id": "extrema-and-permutations",
+      "source": "alekseyev-note.tex",
+      "excerpt": "For $m\\geq3$, use the\norder-$m$ cyclic matrix on the first $m$ columns and put one one\nin each extra column. This gives $2m+(n-m)=m+n$ ones without a\nrectangle. Thus every extremizer has a zero transversal.",
+      "lean_fragment": "IsGreatest (Prepared.diagonalWeights m n) z",
+      "author_correspondence": {
+        "domains_quantifiers": "A binary matrix is a Bool-valued function on Fin m×Fin n; true means one and false means zero. Rectangle-free forbids four true entries in distinct rows and columns. Weight counts all true positions. Zero transversal means an injective column choice for every row. Zero diagonal means all extant positions with equal row/column indices are false. IsGreatest includes attainment; IsLeast includes the guarantee and sharpness at every smaller natural threshold.",
+        "boundary_cases": "The first criterion includes m=0 and m=1, where empty injection or a single zero gives the result, and n>m guarantees n positive. The threshold theorem includes the square m=n≥3. Its m=2<n exception is explicit. n=1,2 square extremal equality is not asserted; their stated failures are not silently generalized. No symmetry condition is imposed.",
+        "nonvacuity": "The zero matrix satisfies rectangle-freeness and the transversal criterion for m≤n. For m≥3 the cyclic two-ones-per-row m×m construction plus one one in each extra column has weight m+n, within mn. The first-row/first-column support is rectangle-free at weight m+n−1 and has no transversal; with m=2 it attains n+1 and supplies the exceptional extremizer.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    },
+    {
+      "id": "two-row-exception",
+      "source": "alekseyev-note.tex",
+      "excerpt": "For two rows, the two supports intersect in at most one column,\nso the weight is at most $n+1$. Give the rows one common column\nand partition the remaining $n-1$ columns into two nonempty\nsets, one for each row. This attains $n+1$ without a full row.\nThe first-row and first-column example also attains $n+1$ but\nhas a full row.\n\\end{proof}",
+      "lean_fragment": "IsGreatest (Prepared.freeWeights 2 n) (n + 1)",
+      "author_correspondence": {
+        "domains_quantifiers": "A binary matrix is a Bool-valued function on Fin m×Fin n; true means one and false means zero. Rectangle-free forbids four true entries in distinct rows and columns. Weight counts all true positions. Zero transversal means an injective column choice for every row. Zero diagonal means all extant positions with equal row/column indices are false. IsGreatest includes attainment; IsLeast includes the guarantee and sharpness at every smaller natural threshold.",
+        "boundary_cases": "The first criterion includes m=0 and m=1, where empty injection or a single zero gives the result, and n>m guarantees n positive. The threshold theorem includes the square m=n≥3. Its m=2<n exception is explicit. n=1,2 square extremal equality is not asserted; their stated failures are not silently generalized. No symmetry condition is imposed.",
+        "nonvacuity": "The zero matrix satisfies rectangle-freeness and the transversal criterion for m≤n. For m≥3 the cyclic two-ones-per-row m×m construction plus one one in each extra column has weight m+n, within mn. The first-row/first-column support is rectangle-free at weight m+n−1 and has no transversal; with m=2 it attains n+1 and supplies the exceptional extremizer.",
+        "coverage": "This is an author-side mapping, awaiting independent completeness review; read the entire attached note and the canonical body for the full scope."
+      }
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed"
+  },
+  "reading": {
+    "en": {
+      "statement": "A rectangle-free binary m×n matrix with m<n has a zero in distinct columns for every row exactly when each row contains a zero. For 3≤m≤n, m+n is the least weight threshold guaranteeing such a transversal; the unrestricted and zero-diagonal maximum weights exist and agree, and every unrestricted extremizer admits a column permutation to zero diagonal. For 2<n, both two-row maxima equal n+1, but some extremizer has no zero transversal.",
+      "motivation": "Rectangular matrices have a different obstruction from square matrices: an all-one column no longer prevents selecting one zero in each row. The exact threshold and the two-row exception matter when transferring Zarankiewicz bounds to constrained incidence matrices.",
+      "contribution": "Prove the rectangular Hall criterion, its sharp m+n threshold, existence and equality of both extrema, and the universal column-permutation assertion; retain the counterexample showing that universal assertion fails at two rows.",
+      "credit": "The written rectangular extension is Corollary 5 of Haobo Ma and Wenlin Zhang’s note. Max Alekseyev posed the square zero-diagonal conjecture in OEIS A191873; Hall’s theorem is the matching prerequisite. Existing square Lean results and their contributors retain credit."
+    },
+    "zh": {
+      "statement": "对 m<n 的无全 1 矩形二元矩阵，存在每行选一个零且列互异的零横截，当且仅当每行至少有一个零。对 3≤m≤n，保证该性质的最小权重阈值恰为 m+n；无约束与零对角线的最大权重均存在且相同，且每个无约束极值矩阵都可经列置换得到零对角线。对 2<n 的两行矩阵，两种最大值均为 n+1，但存在无零横截的极值矩阵。",
+      "motivation": "长方形与方形的障碍不同：全 1 列不再妨碍逐行选取不同列中的零。精确阈值和两行例外决定了无约束 Zarankiewicz 极值能否转移到受约束关联矩阵。",
+      "contribution": "证明长方形 Hall 判据、尖锐的 m+n 阈值、两种极值的存在与相等，以及对每个极值矩阵成立的列置换断言；同时保留两行情形否定该普遍断言的极值反例。",
+      "credit": "书面长方形推广为 Haobo Ma 与 Wenlin Zhang 论文的推论 5。方形零对角线猜想由 Max Alekseyev 在 OEIS A191873 提出，匹配步骤使用 Hall 定理；保留已有方形 Lean 证明及贡献者署名。"
+    }
+  },
+  "priority": {
+    "tier": 1,
+    "reason": "Turns the square Hall argument into the reusable rectangular interface and records the exceptional two-row behavior. This is useful for incidence-matrix extremal bounds and for distinguishing existence of a good extremizer from a property of every extremizer.",
+    "entry_prerequisites": "Finite sets, injections, Hall marriage theorem, binary matrix weights and extremal arguments. The pinned square zero-transversal lemma supplies reusable proof structure.",
+    "domain": "extremal combinatorics / bipartite matching"
+  },
+  "evidence": [
+    {
+      "path": "evidence/AlekseyevA191873ZeroDiagonal.lean",
+      "sha256": "22fb987b7cc3f9bab35ac0038a7c5c64834104d16d52d1bcc85b3d71fb1a2a4b",
+      "revision": "5a743692cbc6eee91a28a4b9bbc588b1b69e257e",
+      "read_scope": "Complete module read; no transitive dependency or global current-branch coverage audit.",
+      "limit": "Square matrices only. zero_transversal is private and assumes zeros in every row and column; result covers square extremal equality. It does not state the rectangular theorem or sharpness/two-row clauses."
+    }
+  ],
+  "remaining": [
+    "Independent whole-source clause-level semantic audit, including the canonical issue and all definitions",
+    "Actual elaboration and closed-Prop guard in pinned existing CI environment; this Lean draft has never been elaborated",
+    "Confirm complete current Mathlib/trureturing reuse before requesting a new proof; the preserved module comparison is bounded",
+    "Protected maintainer admission before ready status; no proof, receipt or credit is issued"
+  ],
+  "preparation_status": {
+    "author_statement_only": true,
+    "independent_source_audit": "Original audit is stale for this revised proposal; independent source auditors must review the actual transformation and rebind it. No approval is inferred from the new digest.",
+    "elaboration": "NOT elaborated; protected pinned CI and closed-Prop check required",
+    "maintainer_admission": "NOT admitted; contributions remain closed"
+  }
+}

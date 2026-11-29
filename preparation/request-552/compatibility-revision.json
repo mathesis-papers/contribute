@@ -1,0 +1,53 @@
+{
+  "request": 552,
+  "kind": "author-side checker compatibility revision; not an independent audit",
+  "checker_revision": "1f5db33130763bf08c46cc88f5c6f23424db82b8",
+  "audit_status": "stale_pending_independent_review",
+  "original": {
+    "directory": "history/checker-compatibility-original",
+    "proposal_file_sha256": "507efaafd102dba4cf6455a6ab448eb5ae3fa40651302546ef6ee156e6ef36c9",
+    "proposal_digest": "b5abf7469d3fc1fb1fc1b7ce254e42241e59e2d063056a41b2f7f9bfd6addd8c",
+    "target_sha256": "d9116f492b36019e5f14982e433ae75eda1f268f5a9d60367d05dcaf86580d47",
+    "audit_file_sha256": "8192da5f3918296f2857a60f376be1e0e7ceae4ced04fbe42965a6d05e71190a",
+    "reviewer_prose": "author-side source decomposition; independent audit pending"
+  },
+  "revised": {
+    "proposal_file_sha256": "3296af0c5985037fc85de0ca444207141f29caec6f14744d98178d720e318094",
+    "proposal_digest": "782f88720878b5d74734e99e836f0a435231960cb9ea9807d4f7652f720758a5",
+    "target_sha256": "34e8dd2fa1a366fab3754db2ced77ef4b1d330151dde608624cc286e42c4e33f",
+    "reviewer_component": "codex-source-decomposition-theory-20261130-request-552"
+  },
+  "canonical_source_digest": "6353b199ad813cee9e13945899cdffe81688bdec61bda1671147615ee74c392a",
+  "unchanged": "Canonical title/body and digest, immutable source descriptors/bytes, original producer operation, bilingual reading, all clause IDs and exact excerpts, environment and locks, and original independent audit bytes.",
+  "transformations": {
+    "declarations": {
+      "gram": "Request552.gram",
+      "psd": "Request552.psd",
+      "povm": "Request552.povm",
+      "probability": "Request552.probability",
+      "statistics": "Request552.statistics",
+      "successValues": "Request552.successValues"
+    },
+    "removed_scope_commands": [
+      "noncomputable section",
+      "namespace Request552",
+      "end Request552"
+    ],
+    "qualification": "All helper declarations and unqualified code references now use their original qualified names; no helper body or final proposition term is replaced.",
+    "noncomputable_section_to_individual_defs": true,
+    "explicit_helper_parameters": null,
+    "author_review_field_relocation": {
+      "quantifiers": "definitions",
+      "boundary_cases": "hypotheses",
+      "nonvacuity": "hypotheses",
+      "dependencies": "correspondence"
+    },
+    "changed_clause_fragments": []
+  },
+  "independent_review_required": [
+    "Read the preserved original and actual revised Target/proposal, verify declaration/reference resolution and unchanged complete closed-proposition semantics, source identity, nonvacuity and boundary cases.",
+    "For requests 839 and 841, verify that explicitly bound type/instance parameters match the former ambient helper parameters and leave wishpool_target_prop closed.",
+    "Only an authorized independent source auditor may rebind the current audit after reviewing the actual transformation. The existing audit.json remains unchanged and intentionally fails the revised proposal digest fence.",
+    "Actual protected pinned elaboration and closed-Prop guard, followed by protected maintainer admission; all candidates remain preparing."
+  ]
+}
