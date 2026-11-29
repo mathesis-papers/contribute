@@ -1,0 +1,45 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint j=N is included, while j=0 is correctly excluded from the divisibility assertion (the constant coefficient is one). N=1 permits every positive m since 1!=1; coeff 1(B^m)=m*coeff 1 B. m=1 is allowed for every N and makes divisibility automatic. Coprime composites are retained: m=25,N=4 has gcd(25,24)=1, and for B=1+x the coefficients 25,300,2300,12650 are all multiples of 25. The source proof allows k>m using choose(m,k)=0. B=1 is legitimate; arbitrary negative and infinitely many coefficients are permitted. N=0,m=0 and negative exponents are outside the original statement. Dropping coprimality fails, e.g. m=2,N=2,B=1+x has coefficient 1 at degree 2.",
+      "clause": "low-coefficients",
+      "conclusion": "The target concludes (m:Z) divides coeff j (B^m) for every 1<=j<=N, exactly the source equivalent formulation. It also covers the displayed ideal congruence: constantCoeff(B^m)=1^m=1, while the other coefficients of B^m-1 through N are multiples of m. Choose the finite polynomial Q with coefficients coeff j(B^m-1)/m for 0<=j<=N. Then B^m-1-mQ has all coefficients through N zero, hence is x^(N+1) times a formal series. Conversely membership in (m,x^(N+1)) gives the stated divisibility through N. No coefficient above N is asserted.",
+      "definitions": "The source defines coeff j as [x^j] and explicitly uses formal series, without analytic convergence. At Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679 I opened PowerSeries/Basic.lean: PowerSeries R is MvPowerSeries Unit R, coeff n is the degree-n coefficient linear map, and constantCoeff is the constant-coefficient ring hom with coeff_zero_eq_constantCoeff_apply. Thus PowerSeries.constantCoeff B=1 is exactly B in 1+x Z[[x]]: B-1 has zero degree-zero coefficient and equals x times the series whose degree-k coefficient is coeff(k+1)(B-1). Nat.factorial has factorial 0=1 and factorial(n+1)=(n+1)*factorial n. Nat.Coprime is the gcd-one condition. Exponentiation is the finite natural power in the integer formal-series ring; divisibility is integer divisibility after casting m to Z.",
+      "dependencies": "The written proof is complete for this lemma: put U=B-1, whose constant coefficient is zero, expand the finite binomial sum (1+U)^m, and use that coeff j U^k=0 when k>j. For each 1<=j<=N, k=0 contributes zero, every 1<=k<=min(m,j) has m dividing choose(m,k), and every remaining term vanishes at degree j. No infinite summation or limiting passage is required; only finite powers are used. I opened the complete 14,366-byte HannaPrimeIndexLogDivisibility module at de81f09d1b5868b1ef5f62c9c8cab94962481c39 and verified byte equality at 8a24ea4e79de962725aab9d9b49cc605fcc211d8. Its private low_prime_coeff explicitly assumes Nat.Prime p and j<p, so that declaration alone does not bind m=1 or m=25. This is a scoped reuse comparison, not a claim that the complete published library or Mathlib has no general proof. A contributor may reuse an existing exact theorem with all hypotheses discharged.",
+      "hypotheses": "The Lean assumptions are precisely N>=1, m>0, gcd(m,N!)=1, constant term one, and 1<=j<=N. No primality, polynomial support, nonnegative coefficients, analytic radius or special generating-series equation has been added. The integer cast in the conclusion preserves the positive modulus. The source binomial cancellation is justified because every k with 1<=k<=N divides N!, so gcd(m,k)=1 follows from gcd(m,N!)=1. For k<=m, k*choose(m,k)=m*choose(m-1,k-1) and Euclid cancellation give m dividing choose(m,k); for k>m that coefficient is zero.",
+      "nonvacuity": "For every N>=1 the hypotheses are realized by m=1 and any B with constant term one; they are also realized nontrivially by primes greater than N and their composite powers. Explicitly N=4,m=25,B=1+x realizes the composite case and the full nonempty coefficient range j=1,2,3,4. Thus the universally quantified implication is not made true by an impossible domain or inconsistent hypotheses. The m=1 and B=1 special cases are intentional degeneracies inside a substantially larger family, not extra premises that trivialize the theorem.",
+      "quantifiers": "I read the complete immutable 16,833-byte v2 note and live canonical request #563, not only the proposal excerpt. Lemma 1 binds integers N>=1 and m>=1, every B in 1+x Z[[x]], and every integer index 1<=j<=N. The closed Lean Prop binds N,m,j as naturals with 1<=N, 0<m and 1<=j<=N. Positive integers and these bounded positive natural indices correspond bijectively; no allowed exponent or coefficient index is lost. There are no hidden ambient term parameters in the supplied text; actual elaborated closure still needs the pinned checker.",
+      "scope_and_credit": "This audit supports source correspondence and nonvacuity of Lemma 1 alone, the exact scope of request #563. The complete note also proves integral existence/uniqueness, logarithmic divisibility, shifted-family and parity results; none is silently claimed by this target. The coefficient lemma is useful because it makes the coefficient-by-coefficient construction integral for all factorial-coprime exponent schedules. The written lemma belongs to Haobo Ma and Wenlin Zhang; Paul D. Hanna retains credit for the OEIS questions. Existing Mathlib and upstream Lean contributors retain their authorship. Formalization is not a new mathematical novelty claim. This reviewer is a separate implementation flight from the preparation author, not an external human referee or a model-provider/Lean receipt.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "limits": [
+    "No Lean executable was invoked. Target remains preparing outside targets.json.",
+    "No global complete-library coverage or novelty finding is asserted.",
+    "This audit is independent of the preparation author at the implementation-flight level; it is not a hosted provider receipt, mathematical maintainer acceptance or formal proof."
+  ],
+  "omitted_source_clauses": [],
+  "opened_evidence": [
+    {
+      "bytes": 16833,
+      "scope": "complete source, including Lemma 1 statement and proof",
+      "sha256": "af660481b6cb99024d7a9489053464bde2e1b2ad22324642ec495de9eabda061",
+      "url": "https://raw.githubusercontent.com/mathesis-papers/hanna-a381355/2a3346045b10b69a52bb55af331d6c54b3f68ec0/versions/v2/manuscript/note.tex"
+    },
+    {
+      "scope": "live canonical title, full task, prerequisites and attribution",
+      "source_digest": "bcdbce5a579b1d02b652d024985509dd8256b605e059085e2a8f91803c411045",
+      "state": "open",
+      "updated_at": "2026-11-23T21:02:36Z",
+      "url": "https://api.github.com/repos/the-omega-institute/trureturing-requests/issues/563"
+    }
+  ],
+  "proposal_digest": "98f1baff5d2ab87c0616e6e8e3dcd6fdbadec07bdf68d34b4dc56e3bb8551112",
+  "request": 563,
+  "reviewed_at": "2026-11-29T12:21:28.919923+00:00",
+  "reviewer_operation": "sshx-6b0c16382001ab90fcabae3e-attempt-1-independent-source-review-563",
+  "schema": "mathesis.target-audit.v1",
+  "source_completeness_argument": "I inspected every section of the full immutable v2 note and compared the entire live canonical request #563, whose exact title/newline/body SHA-256 remains bcdbce5a579b1d02b652d024985509dd8256b605e059085e2a8f91803c411045. Its task is explicitly Lemma 1, Section 2, not the paper as a whole. That lemma has one universal coefficient-divisibility conclusion, with its displayed ideal congruence stated as equivalent. The audit above proves their equivalence using the constant coefficient and the x^(N+1) tail and checks all parameter, series and index hypotheses. The single proposal clause quotes the complete lemma statement verbatim and its Lean fragment is inside the fully quantified closed Prop. There is no additional conjunction, existential witness, limiting assertion or boundary clause in this requested lemma. Later theorems and the unresolved primorial limit are different scopes and receive no coverage claim. The preparation target bytes and proposal are unchanged. Independent actual pinned Lean elaboration and protected maintainer acceptance remain outstanding; this supported source audit admits no target, proof, completion or credit.",
+  "source_digest": "bcdbce5a579b1d02b652d024985509dd8256b605e059085e2a8f91803c411045"
+}

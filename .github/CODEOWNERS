@@ -9,3 +9,8 @@
 /tools/ @AlyciaBHZ
 /.gitignore @AlyciaBHZ
 /LICENSE @AlyciaBHZ
+
+# Source-aware preparation is protected maintenance, never a proof submission.
+/curation/ @AlyciaBHZ
+/preparation/ @AlyciaBHZ
+/source-bindings.json @AlyciaBHZ
