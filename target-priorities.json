@@ -8,7 +8,7 @@
       "priority": "deep",
       "why": {
         "en": "The dimension-independent 1/144 gap is the source's quantitative input from exact obstruction to closure separation. This target isolates that lemma without adding the later thermal-model consequences.",
-        "zh": "与维数无关的1/144界是原文从精确不可实现走向闭包分离的关键输入；本批没有把后续热模型一并塞入此目标。"
+        "zh": "与维数无关的1/144界是原文从精确不可实现走向闭包分离的定量输入；本目标只包含这一引理，不包含后续热模型结论。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -17,7 +17,7 @@
           "Finite complex matrices, conjugate transpose, triangle inequalities and real square roots"
         ],
         "zh": [
-          "数学背景：矩阵trace范数与算子范数；残差平方展开；统一定量不等式",
+          "数学背景：归一化Hilbert–Schmidt范数与算子范数；残差平方展开；统一定量不等式",
           "Lean 背景：有限矩阵与conjTranspose；范数不等式；实数平方根和有界有限最大值"
         ]
       },
@@ -32,8 +32,8 @@
       "canonical_source_digest": "0830828d3399c63dcc083da8bd9c7e61dd473a9d0bc01abdebe7b71e642bac79",
       "priority": "start_here",
       "why": {
-        "en": "An admitted, open fixed target with four explicit conclusions. A bounded modular certificate offers a concrete entry, provided the doubling chain is connected to the original recurrence and both proper-factor bounds are proved.",
-        "zh": "固定目标已可接收证明，四个结论明确；有限模数链可先做出可核对的进展。仍须把倍增链连接回原始递推，并证明因子严格介于1和候选之间。"
+        "en": "A bounded modular certificate for 1310719 dividing r₆₅₅₃₆ offers a concrete entry to the four conclusions. It must be linked to the original recurrence by the doubling chain and accompanied by both proper-factor bounds.",
+        "zh": "1310719整除r₆₅₅₃₆的有限模数证书，为四个结论提供具体入口。必须通过倍增链把证书连接回原始递推，并证明因子严格介于1和该递推项之间。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -57,8 +57,8 @@
       "canonical_source_digest": "74ba57ad89c36db1f7d0f832b5d5d5f24dd36237b289eda2cda28ce2e0131372",
       "priority": "start_here",
       "why": {
-        "en": "A focused noncommutative-algebra preparation route: general Casimir identities supply quadrupole Kraus normalization independently of a particular spin counterexample. The source audit supports the exact draft.",
-        "zh": "一般Casimir代数可从特定自旋反例中抽离，供应四极矩Kraus归一化。当前独立审计已支持精确候选；可作为偏矩阵代数的集中准备入口，仍须实际编译与protected准入。"
+        "en": "For finite-dimensional Hermitian spin representations, the Casimir identity computes the quadrupole-square sum used for trace-preserving Kraus normalization when its scalar is nonzero. This separates reusable noncommutative algebra from the source's spin-four counterexample.",
+        "zh": "对有限维Hermitian自旋表示，Casimir恒等式算出四极矩平方和，并在所得标量非零时给出Kraus算子的保迹归一化。这把可复用的非交换代数与原文具体的自旋四反例分开。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -186,8 +186,8 @@
       "canonical_source_digest": "bcdbce5a579b1d02b652d024985509dd8256b605e059085e2a8f91803c411045",
       "priority": "start_here",
       "why": {
-        "en": "The admitted coefficient lemma is a reusable starting point: binomial divisibility and low-degree truncation supply the integral construction in request #565 and its later feedback extension.",
-        "zh": "固定目标已开放，书面证明入口清楚：先做二项式系数整除，再处理B=1+U的低次项。它直接供应565的整系数构造，并通过构造方法支持570。"
+        "en": "Binomial divisibility and low-degree truncation for B=1+U give the coefficient congruences used in request #565's integral construction. The same construction method then supports request #570's feedback extension.",
+        "zh": "二项式系数整除与B=1+U的低次项截断给出系数同余，直接用于565的整系数构造；同一构造方法随后支持570的反馈推广。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -265,8 +265,8 @@
       "canonical_source_digest": "2971ae0c01d34148dcfe1379a5a449b76180f143298310004c706a4952892ff9",
       "priority": "deep",
       "why": {
-        "en": "Glaisher's classical prime-cube congruence supplies the nontrivial large-prime direction in the exact remainder classification. The inspected weaker growth theorem uses only the remainder range and cannot supply it.",
-        "zh": "原文精确余数分类的非平凡大素数方向依赖此经典同余；既有弱增长定理仅用余数范围，不能供应它。"
+        "en": "Glaisher's classical prime-cube congruence supplies the nontrivial large-prime direction in the exact remainder classification. The existing weaker growth theorem uses only the remainder range and cannot supply it.",
+        "zh": "原文精确余数分类的非平凡大素数方向依赖Glaisher的经典素数立方同余；既有弱增长定理仅用余数范围，不能供应它。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -290,8 +290,8 @@
       "canonical_source_digest": "865bcc70619cbafb2eba6c6cbc81a85eb30fe1e48045f250c5701c73fbaf32b5",
       "priority": "deep",
       "why": {
-        "en": "Complete the signed model, base dependence, fourth column and small-prime parity exceptions together. Reuse the inspected natural-row base-two slice while retaining every converse and exceptional case.",
-        "zh": "一个完整目标同时解决带符号模型、底数依赖、第四列以及小素数奇偶例外；直接复用已知自然行b=2切片，避免只完成容易的素数余数。"
+        "en": "Complete the signed model, base dependence, fourth column and small-prime parity exceptions together. Reuse the existing base-two results: residues for natural rows and quotients for even natural rows, retaining every converse and exceptional case.",
+        "zh": "把带符号模型、底数依赖、第四列及小素数奇偶例外作为一个完整目标处理。可复用已有b=2结果中的自然数行余数定理和偶自然数行商定理；所有反向判据与例外情形仍须证明。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -340,7 +340,7 @@
       "canonical_source_digest": "6dd944204764cb13a7d76644d3c1b6647b77dd92356835cdd3278acc21f41f2c",
       "priority": "deep",
       "why": {
-        "en": "The rectangular row criterion and permutation statement for every extremal matrix go beyond the inspected square result. The theorem connects Hall's condition, attainment and sharp counterexamples for incidence matrices.",
+        "en": "The rectangular row criterion and permutation statement for every extremal matrix go beyond the existing square result. The theorem connects Hall's condition, attainment and sharp counterexamples for incidence matrices.",
         "zh": "方形既有结果未给出长方形行判据和所有极值矩阵的置换结论；本目标把Hall接口与达到性、尖锐反例连接起来，便于关联矩阵使用。"
       },
       "dependencies": [],
@@ -365,7 +365,7 @@
       "canonical_source_digest": "68b4eb103d402d74be1b2f5dae8cbaf8432d6fad70380eff0de1a0b56e70f3de",
       "priority": "deep",
       "why": {
-        "en": "An arbitrary-group near-closure theorem and inclusion-exclusion supply a quantitative constraint on local Cayley realizations. The inspected abelian (5,5) refutation cannot replace the uniform bound 256.",
+        "en": "An arbitrary-group near-closure theorem and inclusion-exclusion supply a quantitative constraint on local Cayley realizations. The existing abelian (5,5) refutation cannot replace the uniform bound 256.",
         "zh": "任意群的近闭包命题和容斥计数共同供应局部图实现的必要约束；已有(5,5)交换群反驳不能代替统一256界。"
       },
       "dependencies": [],
@@ -415,8 +415,8 @@
       "canonical_source_digest": "04db15178e6790d78a9b4fcd68bbbe429a324e8e4d81384b51611a32a0170c9e",
       "priority": "start_here",
       "why": {
-        "en": "The inspected existing unnormalized shift theorem supplies the main result. This target adds the exact definition, phase, nonzero-coordinate and normalization bridges, and supplies request #845.",
-        "zh": "已审计的既有非归一化result供应主要数学结论；当前任务是把定义、相位、非零坐标及归一化分式准确接上，不应重复宣称证明新的SIC猜想。它供应845。"
+        "en": "For odd d≥3 under the almost-flat reflection and SIC hypotheses, the existing unnormalized shift identity relates each nonzero coordinate square to a negative even-shift overlap. Matching definitions and phases and dividing by the squared norm gives the normalized SIC phase equation used in request #845.",
+        "zh": "在奇数d≥3、几乎平坦反射条件和SIC假设下，既有非归一化移位恒等式把每个非零坐标的平方与负偶数移位重叠联系起来。准确衔接定义与相位并除以范数平方后，得到845所用的归一化SIC相位方程。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -430,8 +430,8 @@
         ]
       },
       "effort": {
-        "en": "A focused bridge to an existing theorem; its exact closed target still requires a proof, pinned elaboration and admission.",
-        "zh": "定义与归一化桥接；主要供应定理已存在，但当前闭合命题仍需真正形式化、编译和准入。"
+        "en": "A focused reuse proof: connect the explicit phases and overlap definitions, prove the relevant coordinates and normalization denominator nonzero, and carry the exact norm factor through the quotient.",
+        "zh": "工作集中在复用已有定理所需的桥接：衔接显式相位与重叠定义，证明相关坐标及归一化分母非零，并在分式中准确处理范数因子。"
       }
     },
     "request-844": {
@@ -440,8 +440,8 @@
       "canonical_source_digest": "9e61bdda16980765319ac39c2b26ba551b6171349388fe314307af2ff66a5161",
       "priority": "start_here",
       "why": {
-        "en": "A focused entry to this source's phase conventions: finite character orthogonality computes the exact clock overlap without a SIC premise. Preserve Bengtsson–Grassl's attribution for the known formula.",
-        "zh": "只需范数和有限循环特征正交性，且不需要SIC假设；适合作为这一组相位约定的首个可审查桥接。原文及审计保留BG已有公式的署名。"
+        "en": "Coordinate magnitudes and finite cyclic character orthogonality give the exact positive clock overlap for every d≥2, with no SIC or oddness assumption. This separates the clock equations from SIC-dependent shift phase equations; the known formula is due to Bengtsson and Grassl.",
+        "zh": "坐标绝对值与有限循环特征正交性给出每个d≥2中时钟算子重叠的精确正实数值，无需SIC假设或奇数维条件。这将时钟方程与依赖SIC的移位相位方程分开；该已有公式归于Bengtsson与Grassl。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -492,8 +492,8 @@
       "canonical_source_digest": "2c4352868e1188613bee7579b6aa703933befeb393c39656ef8ce22165c003ad",
       "priority": "next",
       "why": {
-        "en": "The half-period provides a precise even-dimensional boundary using Fourier suppliers that do not assume odd dimension. Retain the 2022 real-fiducial attribution separately from the note's direct cyclic argument.",
-        "zh": "半周期给出明确的奇偶边界，且可复用不要求奇数维的Fourier前置引理。先行2022实fiducial结果署名已修订并经当前审计绑定支持；它适合作为熟悉本组定义后的范围桥接。"
+        "en": "The half-period obstruction makes the even-dimensional boundary of the cyclic almost-flat ansatz explicit. The note's direct proof reuses a Fourier aggregate identity valid in both parities; the known obstruction also follows from Caro Pérez, Gonzalez Avella and Goyeneche's 2022 theorem on real fiducials for the standard Weyl–Heisenberg group.",
+        "zh": "半周期障碍明确给出循环几乎平坦ansatz的偶维边界。原文的直接证明复用不要求奇数维的Fourier聚合恒等式；这一已知障碍也可由Caro Pérez、Gonzalez Avella与Goyeneche于2022年关于标准Weyl–Heisenberg群实fiducial的定理推出。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -518,7 +518,7 @@
       "priority": "next",
       "why": {
         "en": "Supply the exact error identity without a SIC assumption, together with both directions of its aggregate criterion. Request #849 uses the identity component for quantitative stability.",
-        "zh": "这一组的精确供应恒等式：同时保留平方误差恒等式和聚合条件的正反两向；849的均方稳定性直接使用恒等式部分。"
+        "zh": "在不假设SIC时证明精确平方误差恒等式，以及两个聚合条件与相位方程的充要关系；849直接复用恒等式部分得到均方稳定性。"
       },
       "dependencies": [],
       "prerequisites": {
@@ -533,7 +533,7 @@
       },
       "effort": {
         "en": "A complete exact identity and equivalence; a theorem requiring a SIC premise does not discharge this target.",
-        "zh": "完整精确恒等式与iff；没有SIC前提，不能直接把既有SIC专用result当作完成。"
+        "zh": "完整的精确恒等式与充要条件；既有以SIC为前提的恒等式不能直接用于这里不假设SIC的目标。"
       }
     },
     "request-849": {
@@ -542,8 +542,8 @@
       "canonical_source_digest": "c224fe8e784dedb40ae985d8011f992bad0e6f362d96ce2c0412294837578357",
       "priority": "next",
       "why": {
-        "en": "Once request #848's exact identity is available, two finite-sum absolute-value bounds and normalization give mean-square stability. This isolates a useful quantitative follow-on from the full Fourier argument.",
-        "zh": "848的精确恒等式完成后，剩余核心是两个有限和的绝对值界、cos≤1和除以d−1；适合安排为同一来源中较集中的后续贡献。"
+        "en": "Reuse request #848's exact identity, bound each of |P| and |Q| by (d−1)ε using finite-sum triangle inequalities and |cos|≤1, then divide by d−1 to obtain mean-square stability. This is a focused quantitative follow-on to the full Fourier argument.",
+        "zh": "复用848的精确恒等式，用有限和三角不等式与|cos|≤1分别证明|P|、|Q|≤(d−1)ε，再除以d−1得到均方稳定性。这是完整Fourier论证之后较集中的定量贡献。"
       },
       "dependencies": [
         "request-848"

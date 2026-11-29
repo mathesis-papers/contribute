@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: 1f5db33130763bf08c46cc88f5c6f23424db82b8
+          ref: ef67dba05eab0937412f94967227c81e93c32196
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
         with:
@@ -40,5 +40,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          export MATHESIS_PROOF_HARNESS="$PWD/sdk/proof-harness/target/release/mathesis-proof-harness"
-          python3 sdk/proof-harness/templates/publish-receipt.py
+          sdk/proof-harness/target/release/mathesis-proof-harness publish-receipt "$GITHUB_EVENT_PATH"
