@@ -16,10 +16,16 @@ The note is by Haobo Ma and Wenlin Zhang, DOI
 [10.5281/zenodo.24058057](https://doi.org/10.5281/zenodo.24058057).
 Preserve Greathouse's 2016 stronger exclusion and Andrews's 2019 explicit factor attribution.
 
-After forking and cloning this repository, run:
+Start with [request #97 in Mathesis](https://mathesis-omega-research.apps.chrono-ai.fun/formalizations?view=list&request=97)
+and choose its GitHub starter. You only need a GitHub account; CI can check your
+proof without a local Lean installation.
+
+For an optional local workspace, fork and clone this repository, install the
+pinned native checker using the [root setup instructions](../../README.md),
+then run from the repository root:
 
 ```sh
-python3 tools/prepare-proof.py request-97
+sh tools/prepare-proof.sh request-97
 ```
 
 Follow the printed commands to open the pinned Lean workspace. Write your proof

@@ -1,0 +1,213 @@
+{
+  "schema": "mathesis.target-audit.v1",
+  "request": 97,
+  "source_digest": "0830828d3399c63dcc083da8bd9c7e61dd473a9d0bc01abdebe7b71e642bac79",
+  "reviewer_operation": "isolated-token-subagent:/root/request97_independent_source_audit",
+  "proposal_digest": "c9c14ba76f95eadef8674ef9c728a74ca88fbe841e123df4e18c5b4077130112",
+  "disposition": "supported",
+  "clauses": [
+    {
+      "clause": "factor-divides",
+      "verdict": "matches",
+      "quantifiers": "Closed fixed-index proposition. pellCandidate internally defines a function on every natural index; the conclusion has no free index, sequence parameter, certificate premise, or hidden universal parameter. The number 65536 is exactly 2^16.",
+      "definitions": "pellCandidate 0 = 1, pellCandidate 1 = 2 and pellCandidate (j+2) = 4*pellCandidate (j+1) - pellCandidate j over naturals. Divisibility is natural-number divisibility. This is the r sequence defined in Corollary 4 and used in Corollary 5, with zero-based indexing.",
+      "hypotheses": "None. Positivity, monotonicity and the doubling identity must be proved from the recurrence; they are not additional assumptions. In particular the target does not assume that the proposed factor divides a different sequence.",
+      "conclusion": "1310719 divides pellCandidate 65536, exactly the first conjunct and the displayed divisibility in cor:candidate.",
+      "boundary_cases": "r_0=1 and r_1=2 are retained. w_0 means r_(2^0)=r_1=2, not r_0. e=0 through e=16 gives 17 residues with 16 transitions, ending at index 65536. The recurrence is well defined over naturals, and positivity/increase prevent subtraction truncation.",
+      "nonvacuity": "An unconditional divisibility assertion at a specified positive index cannot be discharged by contradictory assumptions or an empty range. Independently propagated the original linear recurrence modulo 1310719 through index 65536 and compared all power-of-two indices with the doubling recurrence; all 17 displayed residues agree and the last is zero. These exact arithmetic checks support the audit and are not a Lean proof receipt.",
+      "dependencies": "Induct from 0<r_0<r_1: if 0<r_j<r_(j+1), then 4*r_(j+1)>r_j and 4*r_(j+1)-r_j>r_(j+1), so the natural recurrence equals the integer recurrence. The algebraic model (R_n,S_n)=(2+sqrt(3))^n in integer pairs has R_0=1,S_0=0, R_(n+1)=2R_n+3S_n and S_(n+1)=R_n+2S_n. Its first coordinate satisfies the same recurrence and initial values, so R_n=r_n. Multiplication preserves R_n^2-3S_n^2=1; squaring gives r_(2n)=R_n^2+3S_n^2=2r_n^2-1. Thus w_e=r_(2^e) satisfies the written doubling recurrence. Only after this bridge does the modular chain imply the target divisibility.",
+      "scope_and_credit": "Haobo Ma and Wenlin Zhang authored the version-2 written note. Corollary 5 and its proof explicitly retain Greathouse (2016) for the stronger prior exclusion and T. Andrews (2019) for this explicit factor. This is one fixed candidate, not an assertion about the existence or infinitude of later Pell primes, and no new proof authorship or receipt is granted."
+    },
+    {
+      "clause": "factor-greater-than-one",
+      "verdict": "matches",
+      "quantifiers": "The fixed natural constant 1310719, with no hypotheses or further parameters.",
+      "definitions": "The literal (1 : Nat) < 1310719 is ordinary strict natural order. The one is not zero and the comparison is not weakened to a non-strict inequality.",
+      "hypotheses": "None; the lower proper-factor condition is a conclusion rather than an assumption.",
+      "conclusion": "1 < 1310719, the second conjunct, matches the first comparison in the manuscript proof 1<1310719<r_16=708158977<r_65536.",
+      "boundary_cases": "This excludes the unit divisor 1. The constant is positive and exceeds 1; primality of the factor is neither assumed nor required.",
+      "nonvacuity": "The explicit numeral is greater than 1 by integer arithmetic. There is no quantified empty set or assumed divisor condition that makes this conjunct vacuous.",
+      "dependencies": "Closed numeral comparison only. Its role in the fourth conjunct is to rule out the unit divisor under Nat.Prime.",
+      "scope_and_credit": "Haobo Ma and Wenlin Zhang authored the version-2 written note. Corollary 5 and its proof explicitly retain Greathouse (2016) for the stronger prior exclusion and T. Andrews (2019) for this explicit factor. This is one fixed candidate, not an assertion about the existence or infinitude of later Pell primes, and no new proof authorship or receipt is granted."
+    },
+    {
+      "clause": "factor-strictly-smaller",
+      "verdict": "matches",
+      "quantifiers": "The fixed natural constant and fixed sequence index 65536; no variable bound is suppressed.",
+      "definitions": "1310719 < pellCandidate 65536 uses the original natural recurrence. The comparison is strict, so the full candidate cannot count as its own proper factor.",
+      "hypotheses": "None. Strict increase and the small exact value r_16 are obligations derived from the definition, not extra premises.",
+      "conclusion": "1310719 < pellCandidate 65536, the third conjunct, is exactly the upper proper-factor conclusion in the complete source proof.",
+      "boundary_cases": "The proof requires r_16, not w_16: r_16=708158977 while w_16=r_65536. Since 16<65536, strict increase gives a strict final comparison. Together with 1<1310719 it rules out candidate values 0 and 1 as well as equality with the divisor.",
+      "nonvacuity": "Independently calculated r_0 through r_16 from the original recurrence and obtained r_16=708158977; 1<1310719<708158977 holds. The previously checked monotonicity induction supplies r_16<r_65536, so no enormous full-integer expansion or assumed size bound is needed.",
+      "dependencies": "Initial values 1,2, positivity/nontruncation and strict increase for the original recurrence, exact finite calculation r_16=708158977, and 16<65536. These are exactly the written chain of inequalities, with its monotonicity dependency made explicit.",
+      "scope_and_credit": "Haobo Ma and Wenlin Zhang authored the version-2 written note. Corollary 5 and its proof explicitly retain Greathouse (2016) for the stronger prior exclusion and T. Andrews (2019) for this explicit factor. This is one fixed candidate, not an assertion about the existence or infinitude of later Pell primes, and no new proof authorship or receipt is granted."
+    },
+    {
+      "clause": "candidate-not-prime",
+      "verdict": "matches",
+      "quantifiers": "Closed proposition about the one natural sequence value pellCandidate 65536; no statement about all future candidates is introduced.",
+      "definitions": "Nat.Prime is the usual natural primality predicate. Its negation, combined with the preceding strict proper-factor bounds, expresses compositeness of this value rather than relying on the convention that 0 and 1 are not prime.",
+      "hypotheses": "None. The first three conjuncts are proved as part of the same target; their truths are not assumed in order to weaken the result to an implication.",
+      "conclusion": "Not Nat.Prime (pellCandidate 65536), the fourth conjunct, is the compositeness assertion of Corollary 5.",
+      "boundary_cases": "The third and second conjuncts imply pellCandidate 65536>1310719>1. Thus the usual nonprime exceptions 0 and 1 do not establish this target. Both unit-divisor and self-divisor equality cases are explicitly excluded.",
+      "nonvacuity": "The fixed value is greater than one and has a displayed proper divisor. If it were prime, every natural divisor would be 1 or the value itself, contradicting the second and third conjuncts. No contradiction is assumed and no prime test on an unrelated number is substituted.",
+      "dependencies": "The divisibility bridge/certificate and both strict comparisons, followed by the standard prime-divisor characterization. Primality of 1310719 and Greathouse’s stronger search bound are unnecessary for this implication.",
+      "scope_and_credit": "Haobo Ma and Wenlin Zhang authored the version-2 written note. Corollary 5 and its proof explicitly retain Greathouse (2016) for the stronger prior exclusion and T. Andrews (2019) for this explicit factor. This is one fixed candidate, not an assertion about the existence or infinitude of later Pell primes, and no new proof authorship or receipt is granted."
+    }
+  ],
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "Independently read the complete pinned version-2 note.tex, the complete English chapter and mathematical appendix, their metadata and the original license texts, rather than only the candidate excerpt. The canonical request names precisely Corollary 5/candidate-factor and explicitly requests the original r recurrence, divisibility, both strict proper-factor bounds and compositeness. The complete source proof supplies the same definition through the preceding Corollary 4, the index bridge w_e=r_(2^e), the 17 residues, the bound through r_16, and the Greathouse/Andrews credits. All four requested conclusions are present in the unchanged conjunction; neither the modular bridge nor positivity was converted into an assumed premise. The helper recurrence and residue list are the written proof route and are explained as proof obligations, not additional missing target conclusions. The complete neighboring results (the original refutation, prime-row criterion, restricted minimality, prime-index restriction, product identity and all-row identity) are separately scoped statements, with separate request links in the appendix; this single request does not promise to formalize them. The manuscript explicitly excludes further-prime existence and the stronger historical search bound from this certificate. Consequently no clause within the complete canonical request is omitted, and the bilingual reading adds no unsupported mathematical scope.",
+  "evidence_identity": {
+    "checked_at_utc": "2026-11-29T22:33:55.300603+00:00",
+    "source_revision": "21752c11f028c2b5e224b10ee9406c9286b48fe9",
+    "host_read_method": "Independent bounded HTTPS GET of all six immutable raw.githubusercontent.com URLs recorded in proposal.sources; every returned byte string equals its local attachment and declared SHA-256. No copied preparer excerpt was treated as the original source.",
+    "sources": {
+      "statements.md": {
+        "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/books/a320043-square-values-refutation/en/statements.md",
+        "sha256": "87c5743d872953d2a08d7ea1388530cd8f424c41d78c830509c9b581ca7999dd",
+        "byte_count": 9899,
+        "immutable_remote_equals_local": true
+      },
+      "chapter.md": {
+        "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/books/a320043-square-values-refutation/en/README.md",
+        "sha256": "9c1af973759bd9ba9c6eacb79be5193a92103419debdc869dc446c1770692a1b",
+        "byte_count": 8234,
+        "immutable_remote_equals_local": true
+      },
+      "note.tex": {
+        "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/versions/v2/manuscript/note.tex",
+        "sha256": "4926f9b56aa2254adab59266a1c71189452b605edba736417ce977913d8475d5",
+        "byte_count": 18528,
+        "immutable_remote_equals_local": true
+      },
+      "metadata.txt": {
+        "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/versions/v2/manuscript/metadata.json",
+        "sha256": "266cac50762b253517e7141a88ef97b2653423737785124141cfbfe25ca9d0af",
+        "byte_count": 1748,
+        "immutable_remote_equals_local": true
+      },
+      "CC-BY-4.0.txt": {
+        "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/versions/v2/LICENSES/CC-BY-4.0.txt",
+        "sha256": "58230517b7895aa219ff46a6ed63e67057a1582fb9ea054b16728a8c13525650",
+        "byte_count": 48742,
+        "immutable_remote_equals_local": true
+      },
+      "repository-LICENSE.txt": {
+        "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "byte_count": 11357,
+        "immutable_remote_equals_local": true
+      }
+    },
+    "canonical_live_digest_matches": true,
+    "canonical_live_read": "Read-only GET https://api.github.com/repos/the-omega-institute/trureturing-requests/issues/97; title/body equal proposal.canonical_input, state open. The local canonical-request.json and existing source-binding identity agree as well.",
+    "proposal_file_sha256": "08de8b5c1d74ef7b70ed44903f1ff4fb95c5fa00855058696abf6c9675740cc3",
+    "proposal_digest_convention": "SHA256 of UTF-8 canonical JSON, recursively sorted keys, compact separators, unescaped Unicode",
+    "canonical_input_digest_convention": "SHA256(UTF8(title + newline + body))",
+    "all_four_exact_source_excerpts_present": true,
+    "all_four_exact_lean_fragments_present": true,
+    "accepted_target_record_digest": "fb9770f3fc8fa996d6b61fcdf6a9819caf020c343e7839b51fa1b6a2724d605c",
+    "accepted_environment_digest": "d853c8185f3f427a664ebe50c438132afd01447affc9bbf52780760f8230376a",
+    "accepted_revisions_compared": [
+      "d2444ca036e29d490278023cffd383e517b5ad96",
+      "f9c4ee251128630367ea9a7f816b6633d3fee833"
+    ],
+    "accepted_revision_comparison": "Read immutable local Git blobs only. At both revisions, the complete request-97 target record, exact Target.lean bytes, environment record and all three environment files equal the current accepted versions and proposal identities. Both preparation/request-97/Target.lean and targets/request-97/Target.lean equal the registry lean string byte for byte.",
+    "accepted_target_digest": "4e39f1c6167a2175ab3f6697e0e1204e02bd761d0557ee48940cd0e51a9ecfb9",
+    "environment_files": {
+      "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+      "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "original_binding_identity_matches": true
+  },
+  "numerical_cross_check": {
+    "method": "Independently propagated the original second-order recurrence modulo 1310719 through index 65536, sampled every power-of-two index, and compared with a separate doubling-modulo computation. This is ordinary exact arithmetic in the audit, not Lean/Lake or a proof-checker execution.",
+    "power_two_indices": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536
+    ],
+    "residues": [
+      2,
+      7,
+      97,
+      18817,
+      370717,
+      481720,
+      1068965,
+      72611,
+      1291005,
+      27224,
+      1179881,
+      1184207,
+      192869,
+      491881,
+      1285182,
+      111332,
+      0
+    ],
+    "all_17_match_source": true,
+    "r_16": 708158977,
+    "strict_lower_bound_verified": true
+  },
+  "existing_lean_review": {
+    "classification": "related prior formal result; does not cover the candidate-factor target",
+    "pins": [
+      "73ec20a01fc35e0f53bc258c605821728f3c33b6",
+      "8a24ea4e79de962725aab9d9b49cc605fcc211d8"
+    ],
+    "path": "D5/S3/ArithSums/SpeziaA320043SquareValuesRefutation.lean",
+    "primary_source_sha256": "defa3f5f21b0ef8504381ba48d25df6402a1be82b913e76bb2648e555e24e0c6",
+    "method": "Independently fetched the whole 5971-byte module at both pins; byte hashes agree. Read every public definition and private helper at the first pin.",
+    "coverage": "The module defines the original row sum and exclusion claim; private prime_row, prime_pell and witness_prime support the public result refuting that exclusion at index 708158976. It defines no r/pellCandidate sequence and no theorem or certificate about factor 1310719 at r_65536.",
+    "limit": "Related numerical/formal evidence does not establish this target or transfer proof credit. No local Lean or build was run."
+  },
+  "reading_review": {
+    "en": "Read all four English fields against the complete source and fixed Lean statement. The statement preserves divisibility, both strict bounds and compositeness. Motivation identifies the recurrence/modular bridge and the proper-factor obligation. Contribution correctly separates positivity/nontruncation, strict increase, the doubling identity, all 17 residues and the final prime-divisor inference; it makes no proof or credit claim. Credit preserves Ma/Zhang for the written note, Greathouse for prior exclusion and Andrews for the factor, and correctly limits the scope to this candidate.",
+    "zh": "逐项通读中文的命题、动机、贡献和署名四栏，并与完整原文及固定 Lean 命题核对。自然数域、从零开始的原递推、下标 65536、因子 1310719、两个严格不等式及非素结论均准确保留；四项必须全部证明。w_e=r_(2^e) 的解释没有把 2^e 误作数值乘幂，e=0 至 16 的 17 个余数及 r_16 的严格下界也未混淆。自然数减法不截断和与倍增数列的桥梁都被列为待证明内容。Ma/Zhang、Greathouse 2016 与 Andrews 2019 的不同贡献和范围界限均忠实传达，未暗示已经完成 Lean 证明、授予积分或解决后续素数存在性。"
+  },
+  "credit_and_license_review": {
+    "authors_and_affiliations": "Pinned manuscript and metadata identify Haobo Ma with ChronoAI Pte Ltd, Singapore, and Wenlin Zhang with National University of Singapore and ChronoAI Pte Ltd, Singapore. The bilingual reading names the authors without inventing another institutional affiliation.",
+    "prior_credit": "Both languages retain the manuscript distinction: Greathouse (2016) previously excluded the candidate by a stronger bound; T. Andrews (2019) supplied the explicit factor. The original bibliography and coverage table carry the same attributions.",
+    "licenses": "The original CC-BY-4.0 attachment is HTML legal-code text stored at an original .txt path; its exact bytes are preserved. The note explicitly licenses its text CC BY 4.0, and metadata agrees. The repository Apache-2.0 LICENSE is separately preserved and is not substituted for the manuscript license."
+  },
+  "priority_and_prerequisites": "This existing ready target has a short finite certificate and a concrete original-recurrence proof route. Useful prerequisites are induction on natural recurrences, managing natural subtraction via inequalities, a doubling identity, modular arithmetic, and the prime-divisor criterion. The contribution is to formalize this written certificate, with no search for another prime and no full expansion of r_65536. This audit assigns no numeric rank and does not claim a completed proof.",
+  "participation_review": {
+    "fixed_proof_route": "The root contribution guide offers both web-editor and local-workspace participation. A proof targets request-97, imports Target, proves wishpool_solution : wishpool_target_prop, changes only proofs/request-97/Solution.lean and helpers, and goes through the existing independent checker. The bilingual reading accurately explains the mathematical obligations and proof/credit boundary.",
+    "existing_documentation_gap": "The unchanged targets/request-97/README.md still directs contributors to python3 tools/prepare-proof.py request-97, but tools/prepare-proof.py is absent. The root README correctly specifies sh tools/prepare-proof.sh <target-id>. This is an existing consumer-documentation issue outside this audit-only file scope; report it to the caller for a separately scoped repair. It does not alter this source-correspondence disposition."
+  },
+  "validation_status": {
+    "actual_lean_elaboration": "No elaboration was run by this audit. Inspected existing preparation/target-elaboration-46297142980/proof-output/elaboration.json: mathesis.target-elaboration.v1, closed_prop_guard true, checked_at 2026-11-29T19:01:21.037339932Z, request-97 target digest and all environment identities exactly match. This existing record is target elaboration only.",
+    "kernel_proof_verification": "No new proof, independent checker receipt or credit is claimed. No proof file was created or changed.",
+    "admission": "Existing admitted ready target retained. This supported audit is solely of a new bilingual explanatory reading and its source correspondence; it is neither new-target preparation nor readmission.",
+    "required_next_gates": [
+      "Caller preserves accepted target, proof, credit, source-binding and environment bytes while integrating the reading through existing admitted_readings.",
+      "Existing protected maintenance checks and owner review, publication and production bilingual readback remain caller responsibilities.",
+      "Address the separately reported stale target-guide preparation command within an authorized documentation repair."
+    ],
+    "full_goal_claim": "None; this record does not evaluate or certify overall GoalArtifact satisfaction."
+  },
+  "independence": {
+    "role": "Independent whole-source and bilingual correspondence auditor",
+    "worker_mode": "isolated-token-subagent",
+    "worker_carrier": "collaboration task /root/request97_independent_source_audit",
+    "visible_inputs": "Complete GoalArtifact at /private/tmp/mathesis-rust-pipeline-goal.json, user working agreements and repository AGENTS.md; curation contract and audit schema; proposal and exact fixed target/accepted review; complete pinned original sources; original accepted source-binding record and elaboration record; public prior Lean module. A previous completed audit was examined only through a programmatically extracted field/type shape, not its mathematical conclusions. No current writer log, peer audit or same-round peer conclusion was read.",
+    "prior_exposure": "caller-prior-exposed. The seat inherits caller MEMORY/CLAUDE/repository context; inherited sources may be unknown or uncontrollable. No context-sterility or statistically independent-prior claim is made. The previous accepted target review and source-binding review were visible but did not substitute for this complete original-source inspection.",
+    "judgment_basis": "The supported disposition follows direct source/target comparison, algebraic recurrence reasoning, independent bounded arithmetic, and exact source/accepted-identity comparisons; it is not inferred from a model verdict, URL, lexical shape or elaboration success."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "kind": "preparer-source-correspondence-and-nonvacuity-map",
+  "request": 97,
+  "status": "Author-side preparation only. Independent source audit is pending; this is not an audit judgment or proof receipt.",
+  "canonical_source_digest": "0830828d3399c63dcc083da8bd9c7e61dd473a9d0bc01abdebe7b71e642bac79",
+  "target_digest": "4e39f1c6167a2175ab3f6697e0e1204e02bd761d0557ee48940cd0e51a9ecfb9",
+  "source_scope": "Read the complete pinned chapter, mathematical appendix, version-2 manuscript and metadata; the manuscript includes proofs, coverage table and bibliography with no external TeX input/include dependency. Sources are full unchanged original bytes, not cropped excerpts.",
+  "definitions": [
+    {
+      "source": "note.tex",
+      "excerpt": "Let $r_j=((2+\\sqrt3)^j+(2-\\sqrt3)^j)/2$ be A001075, with\n$r_0=1$, $r_1=2$.",
+      "lean_fragment": "def pellCandidate : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | n + 2 => 4 * pellCandidate (n + 1) - pellCandidate n",
+      "meaning": "The source radical formula has the same initial data and second-order recurrence. Identification with the Lean natural-number sequence requires a recurrence/uniqueness argument and positivity; it is not an extra target hypothesis."
+    },
+    {
+      "source": "note.tex",
+      "excerpt": "The recurrence $r_{j+2}=4r_{j+1}-r_j$ shows that odd-indexed terms",
+      "lean_fragment": "| n + 2 => 4 * pellCandidate (n + 1) - pellCandidate n",
+      "meaning": "Indices and sequence values are natural numbers. The initial index is zero. From 0<r_j<r_(j+1), 4r_(j+1)>r_j and r_(j+2)>r_(j+1), so no natural subtraction truncates. Start induction at 1<2."
+    }
+  ],
+  "quantifiers_and_hypotheses": "wishpool_target_prop is closed, with no term parameters or assumptions. The index 65536 and factor 1310719 are fixed natural numbers. The recursive definition covers every natural index. There is no primality assumption, pre-assumed residue certificate, empty index range or antecedent hiding a conclusion.",
+  "clause_map": [
+    {
+      "id": "factor-divides",
+      "target_fragment": "1310719 ∣ pellCandidate 65536",
+      "source_locator": "note.tex cor:candidate and full proof; statements.md candidate-factor and pf-candidate-factor",
+      "meaning": "1310719 divides the original recurrence term r_65536. The certificate has w_e=r_(2^e), hence w_16=r_65536, not a newly substituted sequence.",
+      "dependencies": [
+        "Original recurrence identification",
+        "Doubling identity r_(2n)=2r_n^2-1",
+        "Finite modular residue chain e=0..16"
+      ]
+    },
+    {
+      "id": "factor-greater-than-one",
+      "target_fragment": "(1 : ℕ) < 1310719",
+      "source_locator": "note.tex cor:candidate proof strict chain",
+      "meaning": "The fixed proposed divisor is strictly greater than one. The target does not need the divisor itself to be prime.",
+      "dependencies": [
+        "Natural-number arithmetic 1<1310719"
+      ]
+    },
+    {
+      "id": "factor-strictly-smaller",
+      "target_fragment": "1310719 < pellCandidate 65536",
+      "source_locator": "note.tex cor:candidate proof strict chain",
+      "meaning": "The factor is strictly below the original recurrence value. Equality is excluded; a residue of zero alone would not establish this.",
+      "dependencies": [
+        "Exact small value r_16=708158977",
+        "Strict increase of original recurrence",
+        "16<65536"
+      ]
+    },
+    {
+      "id": "candidate-not-prime",
+      "target_fragment": "¬ Nat.Prime (pellCandidate 65536)",
+      "source_locator": "note.tex cor:candidate statement and proper-factor proof",
+      "meaning": "The original term is not Nat.Prime. The proper factor also implies the term is greater than one, so the source wording composite is retained.",
+      "dependencies": [
+        "Divisibility clause",
+        "Both strict proper-factor bounds",
+        "Natural-number proper-divisor characterization of nonprimality"
+      ]
+    }
+  ],
+  "nonvacuity_and_boundaries": {
+    "realization": "Primitive recursion defines one actual total natural-number sequence; its first terms are 1,2,7,26,97. The closed target has no hypotheses that could be inconsistent or restrict a quantified domain to the empty set.",
+    "subtraction": "The base pair is positive and strictly ordered. Induction shows the subtrahend is below the minuend at every step and the next term is larger. Positivity and monotonicity are proof obligations, not added assumptions.",
+    "bounds": "The strict chain is 1<1310719<r_16=708158977<r_65536. In particular neither factor=1 nor factor=value is allowed, and nonprime cannot be satisfied via a zero/one exceptional term.",
+    "indexing": "r_0=1, r_1=2. Certificate w_0=r_(2^0)=r_1=2; w_16=r_(2^16)=r_65536. Do not confuse r_16=708158977 with w_16.",
+    "finite_scope": "Only r_65536 is concluded nonprime. Corollary 4, other paper clauses/requests, all-index classifications, further prime existence, infinitude and the stronger historical search bound remain outside this target.",
+    "limit_or_empty_case": "No limiting passage, empty product or asymptotic assertion occurs. The suggested certificate range is the nonempty finite set e=0,...,16."
+  },
+  "preparer_arithmetic_checks": {
+    "status": "Finite consistency checks supporting this reading; these are not Lean verification, an independent semantic audit or a proof of an all-index recurrence identity.",
+    "method": "Iterate the original second-order recurrence modulo 1310719 through index 65536 and independently iterate v -> (2v*v-1) mod 1310719 from v=2 for e=0..16; compare all 17 powers-of-two positions. Separately compute the original integer recurrence only through index 16.",
+    "all_17_positions_agree": true,
+    "r_16": 708158977,
+    "residues": [
+      2,
+      7,
+      97,
+      18817,
+      370717,
+      481720,
+      1068965,
+      72611,
+      1291005,
+      27224,
+      1179881,
+      1184207,
+      192869,
+      491881,
+      1285182,
+      111332,
+      0
+    ]
+  },
+  "credit": "Ma/Zhang note, version 2; Greathouse (2016) stronger prior exclusion; T. Andrews (2019) explicit factor. Written proof, existing source authorship, a future proof submission and independent verification remain distinct. New bilingual reading is editorial preparation.",
+  "independent_audit_handoff": "A different worker must make its own clause-level judgment and search for omitted source clauses, review natural/integer subtraction correspondence, the original-recurrence bridge, strict bounds, all indexing, bilingual scope/credit and nonvacuity. It must bind its audit to the actual final proposal digest; do not infer support from these preparer fields."
+}

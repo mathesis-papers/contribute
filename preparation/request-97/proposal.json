@@ -1,0 +1,144 @@
+{
+  "schema": "mathesis.target-proposal.v1",
+  "request": 97,
+  "source_digest": "0830828d3399c63dcc083da8bd9c7e61dd473a9d0bc01abdebe7b71e642bac79",
+  "producer_operation": "sshx-6b0ca54b49053cd906f0bf5d-attempt-1-request-97-bilingual-reading",
+  "target_id": "request-97",
+  "packet_kind": "existing-admitted-target-bilingual-reading",
+  "preparation_status": {
+    "purpose": "Add source-bound bilingual reading through the existing admitted_readings consumer; no new target or admission.",
+    "independent_source_audit": "Pending a different root-dispatched source worker after this handoff. This preparer does not create audit.json or issue an audit disposition.",
+    "target_status": "Existing admitted ready target retained exactly, including its original review and state. Do not use the new-target staging or replacement path.",
+    "elaboration": "Existing protected target elaboration records the unchanged target/environment. No local Lean run and no new proof receipt; root owns exact-hash comparison and CI regression.",
+    "publication": "Root owns branch/commit/push, independent review, protected maintenance and production readback."
+  },
+  "canonical_input": {
+    "title": "[Formalization] Factor excluding the proposed Pell-prime candidate | DOI:10.5281/zenodo.24058057 | Corollary 5, Section 2, PDF page 3",
+    "body": "### Source registered through Mathesis\n\n- Paper: *OEIS A320043, COMMENTS, revision 43: a square-value refutation extending Zhu's Pell-prime result (2011)*, version 2, by Haobo Ma and Wenlin Zhang.\n- Exact source: https://doi.org/10.5281/zenodo.24058057, Corollary 5, Section 2, PDF page 3.\n- Mathesis record: https://mathesis-omega-research.apps.chrono-ai.fun/papers/a320043-square-values-refutation?version=2 .\n- Paper repository: https://github.com/mathesis-papers/a320043-square-values-refutation .\n- Original problem and prior work: Greathouse (2016) already excluded this candidate by a stronger search bound. The explicit factor is Andrews (2019); retain both attributions, as in the paper.\n\n<!-- tbook:mathesis-papers/a320043-square-values-refutation:a320043-square-values-refutation:candidate-factor -->\nDOI:10.5281/zenodo.24058057 | Corollary 5, Section 2, PDF page 3\n\n- Book and chapter: https://github.com/mathesis-papers/a320043-square-values-refutation/blob/main/books/a320043-square-values-refutation/en/README.md, environment `candidate-factor`.\n- Use: An exact, reusable formalization of this paper's stated result; mathematical proof is already supplied in the cited source.\n- Exact statement to formalize: Define $r_0=1,r_1=2,r_{j+2}=4r_{j+1}-r_j$. Then $1310719\\mid r_{65536}$ and $1<1310719<r_{65536}$, so that term is composite. A short certificate uses $w_e=r_{2^e}$, $w_0=2$, $w_{e+1}=2w_e^2-1$, reduced modulo 1310719 through e=16.\n- Lean search: inspected public declarations and private helpers in `D5/S3/ArithSums/SpeziaA320043SquareValuesRefutation.lean` at `73ec20a01fc35e0f53bc258c605821728f3c33b6` and byte-identical module at `8a24ea4e79de962725aab9d9b49cc605fcc211d8`. The pinned module has no public certificate for this other candidate. Replaying the 17 modular residues suffices; no search for a new prime or enormous full-integer expansion is requested.\n\nIssue registration, GitHub activity and CI do not grant Mathesis verification receipts or leaderboard points.\n\nHistorical source-node registration markers retained:\n\n<!-- tbook:mathesis-papers/a320043-square-values-refutation:s5 -->\n"
+  },
+  "accepted_identity": {
+    "contribute_revision": "f9c4ee251128630367ea9a7f816b6633d3fee833",
+    "original_admitted_revision": "d2444ca036e29d490278023cffd383e517b5ad96",
+    "target_record_digest": "fb9770f3fc8fa996d6b61fcdf6a9819caf020c343e7839b51fa1b6a2724d605c",
+    "environment_digest": "d853c8185f3f427a664ebe50c438132afd01447affc9bbf52780760f8230376a",
+    "target_record_digest_convention": "SHA256 of UTF-8 canonical JSON, recursively sorted keys, compact separators, unescaped Unicode",
+    "source_digest_convention": "SHA256(UTF8(canonical title + newline + canonical body))",
+    "existing_elaboration_record": "preparation/target-elaboration-46297142980/proof-output/elaboration.json"
+  },
+  "target": {
+      "request": 97,
+      "title": "A proper factor of a proposed Pell-prime candidate",
+      "source_url": "https://github.com/mathesis-papers/a320043-square-values-refutation/blob/21752c11f028c2b5e224b10ee9406c9286b48fe9/books/a320043-square-values-refutation/en/statements.md#candidate-factor",
+      "state": "ready",
+      "target_digest": "4e39f1c6167a2175ab3f6697e0e1204e02bd761d0557ee48940cd0e51a9ecfb9",
+      "lean": "import Mathlib.Data.Nat.Prime.Basic\n\ndef pellCandidate : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | n + 2 => 4 * pellCandidate (n + 1) - pellCandidate n\n\ndef wishpool_target_prop : Prop :=\n  1310719 ∣ pellCandidate 65536 ∧\n  (1 : ℕ) < 1310719 ∧\n  1310719 < pellCandidate 65536 ∧\n  ¬ Nat.Prime (pellCandidate 65536)\n",
+      "review": {
+        "reviewer": "Mathesis",
+        "source_statement": "Let $r_0=1$, $r_1=2$, and $r_{j+2}=4r_{j+1}-r_j$. Prove $1310719\\mid r_{65536}$ and $1<1310719<r_{65536}$, and hence that $r_{65536}$ is composite.",
+        "definitions": "The index and sequence values are natural numbers. pellCandidate is the exact recurrence with initial values 1 and 2. Nat.Prime is the ordinary primality predicate; divisibility and inequalities are over the natural numbers. The index starts at zero. Every sequence value is positive and the sequence is strictly increasing: from r[j+1]>r[j]>0, the next difference is 3r[j+1]-r[j]>0, so no natural subtraction truncates.",
+        "hypotheses": "There are no additional hypotheses. The index 65536 and the candidate factor 1310719 are fixed. Natural-number subtraction in the recurrence agrees with integer subtraction: positivity and strict increase follow by induction; no positivity assumption is added to the target. The statement is a closed proposition at one fixed index, rather than a family with an implicit index. Neither an empty index range nor an assumed primality/certificate premise is introduced.",
+        "conclusion": "The proposed factor divides the sequence value, is greater than one, is strictly smaller than that value, and that value is not prime. All four clauses are required.",
+        "correspondence": "Compared with shared request #97 and Corollary 5 and its proof at the pinned source. The recurrence, indices, constants, proper-factor inequalities and compositeness match. The conclusion does not merely prove a residue of a separately defined doubling sequence: a proof must connect its certificate to the original recurrence. Rechecked version 2, Section 2, Corollaries 4–5, PDF pp. 3–4, including the proper-factor bound and prior attributions on p. 4. Independent direct recurrence and doubling computations agree at all 17 powers-of-two indices and give residue zero modulo 1310719. The concrete bound 1 < 1310719 < r[16] = 708158977 < r[65536] confirms the strict inequalities. These finite checks support the source reading; the requested Lean proof still must establish all four clauses.",
+        "scope": "Formalize the written proof of Corollary 5. This excludes one proposed Pell-prime candidate; it does not settle whether the sequence has infinitely many prime terms. Preserve the paper's attribution to Greathouse (2016) for the stronger prior exclusion and Andrews (2019) for the explicit factor, as well as Haobo Ma and Wenlin Zhang for the note."
+      }
+    },
+  "sources": {
+    "statements.md": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/books/a320043-square-values-refutation/en/statements.md",
+      "sha256": "87c5743d872953d2a08d7ea1388530cd8f424c41d78c830509c9b581ca7999dd",
+      "locator": "Complete mathematical appendix; candidate-factor and pf-candidate-factor, with preceding prime-restriction definition and proof",
+      "revision": "21752c11f028c2b5e224b10ee9406c9286b48fe9",
+      "original_path": "books/a320043-square-values-refutation/en/statements.md"
+    },
+    "chapter.md": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/books/a320043-square-values-refutation/en/README.md",
+      "sha256": "9c1af973759bd9ba9c6eacb79be5193a92103419debdc869dc446c1770692a1b",
+      "locator": "Complete English chapter; Which prime rows can be squares?, scope boundaries and Sources",
+      "revision": "21752c11f028c2b5e224b10ee9406c9286b48fe9",
+      "original_path": "books/a320043-square-values-refutation/en/README.md"
+    },
+    "note.tex": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/versions/v2/manuscript/note.tex",
+      "sha256": "4926f9b56aa2254adab59266a1c71189452b605edba736417ce977913d8475d5",
+      "locator": "Complete version-2 manuscript; Section 2, Corollaries 4–5, cor:indices and cor:candidate with full proofs; coverage table and bibliography",
+      "revision": "21752c11f028c2b5e224b10ee9406c9286b48fe9",
+      "original_path": "versions/v2/manuscript/note.tex"
+    },
+    "metadata.txt": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/versions/v2/manuscript/metadata.json",
+      "sha256": "266cac50762b253517e7141a88ef97b2653423737785124141cfbfe25ca9d0af",
+      "locator": "Exact version-2 metadata JSON bytes retained in a .txt source attachment; authors, revision and CC-BY-4.0 license",
+      "revision": "21752c11f028c2b5e224b10ee9406c9286b48fe9",
+      "original_path": "versions/v2/manuscript/metadata.json"
+    },
+    "CC-BY-4.0.txt": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/versions/v2/LICENSES/CC-BY-4.0.txt",
+      "sha256": "58230517b7895aa219ff46a6ed63e67057a1582fb9ea054b16728a8c13525650",
+      "locator": "Complete original CC-BY-4.0 license text accompanying the version-2 manuscript",
+      "revision": "21752c11f028c2b5e224b10ee9406c9286b48fe9",
+      "original_path": "versions/v2/LICENSES/CC-BY-4.0.txt"
+    },
+    "repository-LICENSE.txt": {
+      "url": "https://raw.githubusercontent.com/mathesis-papers/a320043-square-values-refutation/21752c11f028c2b5e224b10ee9406c9286b48fe9/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "locator": "Complete original repository Apache-2.0 license; kept separately from the manuscript CC-BY-4.0 license",
+      "revision": "21752c11f028c2b5e224b10ee9406c9286b48fe9",
+      "original_path": "LICENSE"
+    }
+  },
+  "clauses": [
+    {
+      "id": "factor-divides",
+      "source": "note.tex",
+      "excerpt": "\\begin{corollary}\\label{cor:candidate}\nThe proposed value $r_{65536}$ for the next term of A277434 is composite:\n$1310719\\mid r_{65536}$.\n\\end{corollary}\n\\begin{proof}\nPut $w_e=r_{2^e}$, so $w_0=2$ and $w_{e+1}=2w_e^2-1$.\nModulo $1310719$, the successive residues for $0\\leq e\\leq16$ are\n\\[\n\\begin{gathered}\n2,\\ 7,\\ 97,\\ 18817,\\ 370717,\\ 481720,\\ 1068965,\\ 72611,\\ 1291005,\\\\\n27224,\\ 1179881,\\ 1184207,\\ 192869,\\ 491881,\\ 1285182,\\ 111332,\\ 0.\n\\end{gathered}\n\\]\nEach entry follows by one squaring and reduction. Also\n$1<1310719<r_{16}=708158977<r_{65536}$.\nThe candidate was already excluded by Greathouse's stronger bound in\nA277434 (2016); this explicit factor is Andrews's (2019), whose\n$v_{14}$ is our $r_{65536}$~\\cite{tiffin,andrews}.\nExistence of any further prime term is not decided by this certificate.\n\\end{proof}",
+      "lean_fragment": "1310719 ∣ pellCandidate 65536"
+    },
+    {
+      "id": "factor-greater-than-one",
+      "source": "note.tex",
+      "excerpt": "$1<1310719<r_{16}=708158977<r_{65536}$.",
+      "lean_fragment": "(1 : ℕ) < 1310719"
+    },
+    {
+      "id": "factor-strictly-smaller",
+      "source": "note.tex",
+      "excerpt": "$1<1310719<r_{16}=708158977<r_{65536}$.",
+      "lean_fragment": "1310719 < pellCandidate 65536"
+    },
+    {
+      "id": "candidate-not-prime",
+      "source": "note.tex",
+      "excerpt": "\\begin{corollary}\\label{cor:candidate}\nThe proposed value $r_{65536}$ for the next term of A277434 is composite:\n$1310719\\mid r_{65536}$.\n\\end{corollary}\n\\begin{proof}\nPut $w_e=r_{2^e}$, so $w_0=2$ and $w_{e+1}=2w_e^2-1$.\nModulo $1310719$, the successive residues for $0\\leq e\\leq16$ are\n\\[\n\\begin{gathered}\n2,\\ 7,\\ 97,\\ 18817,\\ 370717,\\ 481720,\\ 1068965,\\ 72611,\\ 1291005,\\\\\n27224,\\ 1179881,\\ 1184207,\\ 192869,\\ 491881,\\ 1285182,\\ 111332,\\ 0.\n\\end{gathered}\n\\]\nEach entry follows by one squaring and reduction. Also\n$1<1310719<r_{16}=708158977<r_{65536}$.\nThe candidate was already excluded by Greathouse's stronger bound in\nA277434 (2016); this explicit factor is Andrews's (2019), whose\n$v_{14}$ is our $r_{65536}$~\\cite{tiffin,andrews}.\nExistence of any further prime term is not decided by this certificate.\n\\end{proof}",
+      "lean_fragment": "¬ Nat.Prime (pellCandidate 65536)"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "environment_files": {
+    "lake-manifest.json": "1bb9bfa56d042f2064d7a53a80f643e9cb1c9104bc1447a26153c267179922ed",
+    "lakefile.toml": "955328a13ab3502ad02eae34a5944807286d2cf003a6ae4b4930823759a7f39b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "reading": {
+    "en": {
+      "statement": "Let $r_0=1$, $r_1=2$, and $r_{j+2}=4r_{j+1}-r_j$. Prove $1310719\\mid r_{65536}$ and $1<1310719<r_{65536}$, and hence that $r_{65536}$ is composite.",
+      "motivation": "The factor excludes one proposed Pell-prime candidate with a short finite certificate. Its reusable mathematical value is the bridge from modular computation back to the original second-order recurrence, together with the strict bounds that make a divisor proper; a residue calculation for a separately defined doubling sequence would leave that bridge unproved.",
+      "contribution": "Formalize the written Corollary 5: establish positivity and strict increase for the original natural-number recurrence so subtraction agrees with integer subtraction; connect w_e=r_(2^e) to w_0=2 and w_(e+1)=2w_e^2-1; replay the 17 residues modulo 1310719 through e=16; and combine divisibility with 1<1310719<r_16=708158977<r_65536 to prove all four fixed clauses. A contribution needs the independent proof checker; this reading supplies no Lean proof or proof credit.",
+      "credit": "Haobo Ma and Wenlin Zhang present this written result and certificate in version 2, Section 2, Corollary 5 (DOI 10.5281/zenodo.24058057). Greathouse (2016) had already excluded the candidate by a stronger search bound; the explicit factor is due to T. Andrews (2019). Preserve those prior attributions and existing formal authorship. The scope is the single candidate r_65536; existence or infinitude of further Pell primes and Greathouse’s stronger bound are outside this target."
+    },
+    "zh": {
+      "statement": "定义自然数数列 r₀=1、r₁=2，并对每个自然数 j 令 rⱼ₊₂=4rⱼ₊₁−rⱼ。证明 1310719 整除 r₆₅₅₃₆，且 1<1310719<r₆₅₅₃₆，因此 r₆₅₅₃₆ 不是素数。这四项分别是整除性、因子大于 1、因子严格小于该项，以及该项非素；全部都必须证明。",
+      "motivation": "一个短的有限同余证书就能排除这个拟议的 Pell 素数候选项。形式化的可复用价值在于把模运算准确连接回原来的二阶递推，并用严格界保证所得因子是真因子；只计算另行定义的倍增数列的余数，还没有建立这座递推证明桥梁。",
+      "contribution": "将已有推论 5 的书面证明形式化：先从原自然数递推证明各项为正且严格递增，说明自然数减法不会截断；再证明 w_e=r_{2^e}（即 r 的下标为 2ᵉ）满足 w₀=2、wₑ₊₁=2wₑ²−1，核对模 1310719 从 e=0 到 e=16 的全部 17 个余数。最后结合 1<1310719<r₁₆=708158977<r₆₅₅₃₆，得到真因子并推出非素，完成固定命题的四项结论。贡献仍需独立证明检查；本阅读材料没有给出 Lean 证明，也不授予证明积分或署名。",
+      "credit": "Haobo Ma 与 Wenlin Zhang 的论文第二版第 2 节推论 5（DOI 10.5281/zenodo.24058057）给出该书面结果及证书。Greathouse 在 2016 年已用更强的搜索界排除了此候选项；显式因子 1310719 归于 T. Andrews（2019）。须保留这些先前贡献及已有形式化作者的署名。本目标只处理 r₆₅₅₃₆ 这一个候选项，不判断是否存在更多或无穷多个 Pell 素数，也不形式化 Greathouse 的更强搜索界。"
+    }
+  },
+  "source_mapping": "source-map.json",
+  "remaining": [
+    "Different root-dispatched worker must independently read all mathematical source bytes and issue its own source-correspondence/nonvacuity audit bound to this exact proposal. No audit.json is written by this preparer.",
+    "Root must compare unchanged target, accepted record, source binding and environment hashes, run existing protected CI regression, review and publish this reading through the existing admitted_readings path.",
+    "No new target admission, proof, completion, credit, model/provider operation or full GoalArtifact satisfaction is claimed."
+  ]
+}
