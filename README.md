@@ -105,7 +105,7 @@ With Rust/Cargo installed, run these commands from your fork's root. Replace
 `TARGET_ID` with the selected ID:
 
 ```sh
-cargo install --locked --git https://github.com/the-omega-institute/mathesis --rev 0a1a25f5ae3bf5cd1a93b584df6565884acea7a4 mathesis-proof-harness
+cargo install --locked --git https://github.com/the-omega-institute/mathesis --rev 622f5aacaf723f9ae1b2387b55b45cf7e5541389 mathesis-proof-harness
 sh tools/prepare-proof.sh TARGET_ID
 ```
 
@@ -127,7 +127,7 @@ Open this workspace in VS Code with the Lean 4 extension, replace the generated
 adding a helper root. Workspaces and compiled files are ignored by Git. Submit
 only the original solution and helper sources; local compilation does not replace
 the independent CI check. See the
-[verifier contract](https://github.com/the-omega-institute/mathesis/blob/0a1a25f5ae3bf5cd1a93b584df6565884acea7a4/docs/contract/12-solving.md)
+[verifier contract](https://github.com/the-omega-institute/mathesis/blob/622f5aacaf723f9ae1b2387b55b45cf7e5541389/docs/contract/12-solving.md)
 for the supported proof profile.
 
 </details>
