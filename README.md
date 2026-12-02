@@ -18,19 +18,19 @@ the original source and the remaining proof task. Follow that target's repositor
 link: the pool includes paper repositories as well as this shared-request intake.
 
 For a target hosted **here**, use
-**[`mathesis-papers/contribute`](https://github.com/mathesis-papers/contribute), base branch `main`**.
+**[`the-omega-institute/mathesis-contribute`](https://github.com/the-omega-institute/mathesis-contribute), base branch `main`**.
 Check the current target is ready and has no accepted
 `proofs/<target-id>/Solution.lean` on `main`. Accepted solutions stay available
 for reading and integration; choose another target instead of replacing one.
 The [registry](targets.json) holds exact statements and source reviews for tools.
 
-For example, [request-97](https://github.com/mathesis-papers/contribute/blob/main/targets/request-97/README.md) asks you to prove that
+For example, [request-97](https://github.com/the-omega-institute/mathesis-contribute/blob/main/targets/request-97/README.md) asks you to prove that
 `1310719` is a proper factor of `r₆₅₅₃₆`, where `r₀ = 1`, `r₁ = 2` and
 `rₙ₊₂ = 4rₙ₊₁ − rₙ`, and hence that this term is composite. The
 [written proof and residue certificate](https://github.com/mathesis-papers/a320043-square-values-refutation/blob/21752c11f028c2b5e224b10ee9406c9286b48fe9/books/a320043-square-values-refutation/en/statements.md#candidate-factor)
 give a starting argument. Your contribution connects the finite calculation to
 the original recurrence in Lean and proves all four clauses of
-[Target.lean](https://github.com/mathesis-papers/contribute/blob/main/targets/request-97/Target.lean). Preserve Haobo Ma and Wenlin Zhang's note attribution,
+[Target.lean](https://github.com/the-omega-institute/mathesis-contribute/blob/main/targets/request-97/Target.lean). Preserve Haobo Ma and Wenlin Zhang's note attribution,
 Greathouse's stronger exclusion (2016) and Andrews's explicit factor (2019).
 This checks one exclusion; it does not settle whether the sequence has infinitely
 many prime terms. Check availability in the live pool before starting this example.
@@ -63,7 +63,7 @@ optional local Lean workspace. Existing request-backed targets also retain their
 
 ## 3. Submit one proof PR and read the result
 
-Open a pull request from your fork to **`mathesis-papers/contribute:main`**.
+Open a pull request from your fork to **`the-omega-institute/mathesis-contribute:main`**.
 Use the **[PR body and checklist](CONTRIBUTING.md#copyable-pr-body)** and keep
 one target per PR. No local Lean installation or local checker run is required.
 
@@ -77,7 +77,7 @@ CI uses the trusted base statement and pinned environment, checks one target
 independently, and records the original PR author and exact proof inputs.
 Successful compilation alone is insufficient. Original plans, receipts and
 kernel reports are available in workflow artifacts; merged proofs retain their
-evidence in the repository's [proof releases](https://github.com/mathesis-papers/contribute/releases).
+evidence in the repository's [proof releases](https://github.com/the-omega-institute/mathesis-contribute/releases).
 
 ## Authorship, completion and credit
 
@@ -105,7 +105,7 @@ With Rust/Cargo installed, run these commands from your fork's root. Replace
 `TARGET_ID` with the selected ID:
 
 ```sh
-cargo install --locked --git https://github.com/the-omega-institute/mathesis --rev ef67dba05eab0937412f94967227c81e93c32196 mathesis-proof-harness
+cargo install --locked --git https://github.com/the-omega-institute/mathesis --rev 622f5aacaf723f9ae1b2387b55b45cf7e5541389 mathesis-proof-harness
 sh tools/prepare-proof.sh TARGET_ID
 ```
 
@@ -127,7 +127,7 @@ Open this workspace in VS Code with the Lean 4 extension, replace the generated
 adding a helper root. Workspaces and compiled files are ignored by Git. Submit
 only the original solution and helper sources; local compilation does not replace
 the independent CI check. See the
-[verifier contract](https://github.com/the-omega-institute/mathesis/blob/ef67dba05eab0937412f94967227c81e93c32196/docs/contract/12-solving.md)
+[verifier contract](https://github.com/the-omega-institute/mathesis/blob/622f5aacaf723f9ae1b2387b55b45cf7e5541389/docs/contract/12-solving.md)
 for the supported proof profile.
 
 </details>

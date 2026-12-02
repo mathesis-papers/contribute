@@ -9,15 +9,15 @@ or paid model. Start with the [short overview](README.md) for a mathematical exa
 
 1. In the Mathesis pool, choose **Ready to contribute**, read the statement,
    mathematical value and original source, and follow its repository link.
-   These instructions apply to targets hosted at **`mathesis-papers/contribute`**.
+   These instructions apply to targets hosted at **`the-omega-institute/mathesis-contribute`**.
    Paper-owned targets use the paths and PR destination in their own repository.
-2. Fork [this repository](https://github.com/mathesis-papers/contribute/fork).
+2. Fork [this repository](https://github.com/the-omega-institute/mathesis-contribute/fork).
    Clone your fork and create a branch. Replace `YOUR-USERNAME` and `TARGET_ID`
    below with your GitHub name and the selected ID, for example `request-97`:
 
    ```sh
-   git clone https://github.com/YOUR-USERNAME/contribute.git
-   cd contribute
+   git clone https://github.com/YOUR-USERNAME/mathesis-contribute.git
+   cd mathesis-contribute
    git switch -c proof/TARGET_ID
    ```
 
@@ -53,11 +53,11 @@ or paid model. Start with the [short overview](README.md) for a mathematical exa
    git push -u origin proof/TARGET_ID
    ```
 
-6. Open a PR against **`mathesis-papers/contribute`, base `main`**, with the
+6. Open a PR against **`the-omega-institute/mathesis-contribute`, base `main`**, with the
    [body below](#copyable-pr-body). If you use GitHub CLI, run:
 
    ```sh
-   gh pr create --repo mathesis-papers/contribute --base main
+   gh pr create --repo the-omega-institute/mathesis-contribute --base main
    ```
 
    Otherwise open your fork's branch on GitHub and choose **Compare & pull
@@ -78,7 +78,7 @@ Copy this task to your own coding agent after cloning your fork. Replace
 Lean; use the actual PR check to test it if local tooling is unavailable.
 
 ```text
-Work in my fork of https://github.com/mathesis-papers/contribute, based on main.
+Work in my fork of https://github.com/the-omega-institute/mathesis-contribute, based on main.
 Target: TARGET_ID.
 
 Read AGENTS.md, README.md, CONTRIBUTING.md, targets/TARGET_ID/Target.lean,
@@ -100,7 +100,7 @@ Preserve authorship, citations, licenses and all prior mathematical credit.
 Use the pinned optional local setup only if available and wanted; do not upgrade
 dependencies or install Lean/Mathlib just to prepare a PR. Report which checks
 actually ran, with their results and any gaps. Return a proof-only diff and a
-PR description for mathesis-papers/contribute:main using this guide's checklist.
+PR description for the-omega-institute/mathesis-contribute:main using this guide's checklist.
 Do not claim verification until the original independent CI receipt confirms it.
 ```
 
@@ -165,7 +165,7 @@ The check binds the original PR author, target/source, solution/helpers,
 environment, checker revision and independent result. After merge, the
 [receipt workflow](.github/workflows/publish-receipt.yml) retains the original
 plan, receipt and kernel report in a permanent
-[proof release](https://github.com/mathesis-papers/contribute/releases), with
+[proof release](https://github.com/the-omega-institute/mathesis-contribute/releases), with
 the original workflow execution provenance.
 
 For these existing request-backed targets, successful intake checking and
@@ -174,7 +174,7 @@ library admission, and Mathesis synchronizes eligible leaderboard contributions.
 The library integration PR must reference the canonical request and include:
 
 ```text
-Mathesis proof contribution: https://github.com/mathesis-papers/contribute/pull/NUMBER
+Mathesis proof contribution: https://github.com/the-omega-institute/mathesis-contribute/pull/NUMBER
 Mathesis proof revision: FULL_ORIGINAL_PR_HEAD_SHA
 ```
 
@@ -195,7 +195,7 @@ requires a new target. Preserve source and verification history in Git.
 
 Use the existing [canonical queue](https://github.com/the-omega-institute/trureturing-requests/issues),
 including open and closed history, for existing request-backed work. The
-[versioned request convention](https://github.com/mathesis-papers/catalog/blob/main/docs/REQUEST_CURATION.md)
+[versioned request convention](https://github.com/the-omega-institute/mathesis-catalog/blob/main/docs/REQUEST_CURATION.md)
 specifies complete source/version/hash and credit, definitions, domains,
 quantifiers, hypotheses, every conclusion, mathematical use, reusable evidence
 and remaining gaps. Its prefilled request route does not create a new repository
@@ -236,3 +236,31 @@ For machine readers, the [public task API](https://mathesis-omega-research.apps.
 exposes the pool. For this intake use a row with `contribution_target` and take
 its `id` as the target ID. Read current readiness and repository identity as well
 as the exact statement, assumptions and pinned environment before preparing work.
+
+### Repairing workflow and documentation pins after a transfer
+
+Maintainers can dispatch the reviewed PR branch of `proof.yml` for a bounded
+workflow/docs repair when the protected base still pins a checker that cannot
+read the repository's transferred identity. This route requires an open,
+non-draft PR from this repository, its exact head, and the exact current
+protected `main` revision. Dispatch from the PR's own branch:
+
+```sh
+gh workflow run proof.yml --repo the-omega-institute/mathesis-contribute \
+  --ref REVIEWED_PR_BRANCH \
+  -f maintenance_pr=PR_NUMBER \
+  -f expected_base=FULL_CURRENT_MAIN_SHA \
+  -f expected_head=FULL_REVIEWED_PR_HEAD_SHA
+```
+
+The native Rust checker admits changes only to `README.md`, `CONTRIBUTING.md`,
+`AGENTS.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/workflows/proof.yml`
+and `.github/workflows/publish-receipt.yml`. Files must remain ordinary Git
+files; targets, proofs, environments and tools cannot change through this
+route. It verifies the actual dispatch event and workflow revision, runs the
+real sandbox acceptance/rejection self-test and elaborates every target, then
+rechecks the live repository, `main` and PR immediately before publishing the
+required check on that exact head. A changed base or head requires a fresh
+review and dispatch. The result is maintenance evidence; it creates no proof
+release, credit or automatic merge. Required protection and check names stay
+in force.

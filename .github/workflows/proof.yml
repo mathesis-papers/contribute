@@ -6,6 +6,19 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      maintenance_pr:
+        description: Reviewed same-repository workflow/docs maintenance PR (leave empty for catalog checks)
+        required: false
+        type: string
+      expected_base:
+        description: Exact current protected main SHA for maintenance
+        required: false
+        type: string
+      expected_head:
+        description: Exact reviewed PR head SHA; dispatch from that branch
+        required: false
+        type: string
 
 # pull_request_target is used only for its trusted base workflow. No candidate
 # checkout, action, script, package configuration or compiled artifact executes
@@ -15,7 +28,7 @@ permissions:
   checks: write
 
 concurrency:
-  group: proof-${{ github.event.pull_request.number || github.ref }}
+  group: proof-${{ github.event.pull_request.number || inputs.maintenance_pr || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,14 +53,14 @@ jobs:
           echo "check_id=$id" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.maintenance_pr != '' && (inputs.expected_base || 'refs/heads/main') || github.event.pull_request.base.sha || github.sha }}
           path: contribution
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: ef67dba05eab0937412f94967227c81e93c32196
+          ref: 622f5aacaf723f9ae1b2387b55b45cf7e5541389
           path: checker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -70,10 +83,43 @@ jobs:
             git -C contribution fetch --no-tags --filter=blob:none --deepen=256 origin "refs/pull/$PR_NUMBER/head"
           done
           checker_revision=$(git -C checker rev-parse HEAD)
-          test "$checker_revision" = ef67dba05eab0937412f94967227c81e93c32196
+          test "$checker_revision" = 622f5aacaf723f9ae1b2387b55b45cf7e5541389
           checker/sdk/proof-harness/target/release/mathesis-proof-harness plan \
             contribution "$GITHUB_EVENT_PATH" "$checker_revision" "$RUNNER_TEMP/plan.json"
           echo "maintenance=$(jq -r .maintenance "$RUNNER_TEMP/plan.json")" >> "$GITHUB_OUTPUT"
+      # This bounded route repairs workflow/docs pins after a repository transfer.
+      # Rust admits only the reviewed six-path maintenance diff and binds the
+      # live repository, protected base, PR head and actual dispatched workflow.
+      # Candidate scripts and proof files are never executed by this route.
+      - name: Validate the reviewed maintenance dispatch
+        id: maintenance
+        if: github.event_name == 'workflow_dispatch' && inputs.maintenance_pr != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.maintenance_pr }}
+          EXPECTED_BASE: ${{ inputs.expected_base }}
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          set -euo pipefail
+          git -C contribution fetch --no-tags --filter=blob:none --depth=64 origin "refs/pull/$PR_NUMBER/head"
+          checker_revision=$(git -C checker rev-parse HEAD)
+          checker/sdk/proof-harness/target/release/mathesis-proof-harness maintenance-plan \
+            contribution "$PR_NUMBER" "$EXPECTED_BASE" "$EXPECTED_HEAD" \
+            "$GITHUB_WORKFLOW_SHA" "$checker_revision" "$RUNNER_TEMP/plan.json"
+          echo "maintenance=true" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$(jq -r .identity.head "$RUNNER_TEMP/plan.json")" >> "$GITHUB_OUTPUT"
+      - name: Attach the maintenance gate to the independently checked head
+        id: maintenancecheck
+        if: steps.maintenance.outputs.maintenance == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.maintenance.outputs.head_sha }}
+        run: |
+          set -euo pipefail
+          id=$(jq -n --arg head "$HEAD_SHA" --arg url "https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{name:"Mathesis contribution",head_sha:$head,status:"in_progress",details_url:$url}' | \
+            gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input - --jq .id)
+          echo "check_id=$id" >> "$GITHUB_OUTPUT"
       - name: Confirm the shared request remains open
         if: github.event_name == 'pull_request_target' && steps.plan.outputs.maintenance == 'false'
         env:
@@ -148,7 +194,7 @@ jobs:
       - name: Extract target statements for maintenance validation
         if: github.event_name != 'pull_request_target' || steps.plan.outputs.maintenance == 'true'
         env:
-          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || steps.maintenance.outputs.head_sha || github.sha }}
         run: |
           set -euo pipefail
           checker/sdk/proof-harness/target/release/mathesis-proof-harness targets \
@@ -166,7 +212,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: contribution-${{ github.event.pull_request.number || 'catalog' }}-${{ github.run_attempt }}
+          name: contribution-${{ github.event.pull_request.number || inputs.maintenance_pr || 'catalog' }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/plan.json
             ${{ runner.temp }}/proof-output/receipt.json
@@ -180,16 +226,28 @@ jobs:
           docker image rm -f mathesis-proof-environment || true
           sudo rm -rf "$RUNNER_TEMP/proof-image" "$RUNNER_TEMP/proof-output" "$RUNNER_TEMP/smoke-output" "$RUNNER_TEMP/target-statements" "$RUNNER_TEMP/proof-environment.tar"
       - name: Publish the result for this proof revision
-        if: always() && steps.headcheck.outputs.check_id != ''
+        if: always() && (steps.headcheck.outputs.check_id != '' || steps.maintenancecheck.outputs.check_id != '')
         env:
           GH_TOKEN: ${{ github.token }}
-          CHECK_ID: ${{ steps.headcheck.outputs.check_id }}
+          CHECK_ID: ${{ steps.headcheck.outputs.check_id || steps.maintenancecheck.outputs.check_id }}
           RESULT: ${{ job.status }}
-          MAINTENANCE: ${{ steps.plan.outputs.maintenance }}
+          MAINTENANCE: ${{ steps.plan.outputs.maintenance || steps.maintenance.outputs.maintenance }}
+          MAINTENANCE_DISPATCH: ${{ steps.maintenance.outputs.maintenance }}
+          PR_NUMBER: ${{ inputs.maintenance_pr }}
+          EXPECTED_BASE: ${{ inputs.expected_base }}
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
         run: |
           set -euo pipefail
           conclusion=failure
           test "$RESULT" != success || conclusion=success
+          if [ "$conclusion" = success ] && [ "$MAINTENANCE_DISPATCH" = true ]; then
+            checker_revision=$(git -C checker rev-parse HEAD)
+            if ! checker/sdk/proof-harness/target/release/mathesis-proof-harness maintenance-confirm \
+              contribution "$PR_NUMBER" "$EXPECTED_BASE" "$EXPECTED_HEAD" \
+              "$GITHUB_WORKFLOW_SHA" "$checker_revision" "$RUNNER_TEMP/plan.json"; then
+              conclusion=failure
+            fi
+          fi
           title='Contribution checks failed'
           if [ "$conclusion" = success ]; then
             if [ "$MAINTENANCE" = true ]; then title='Target maintenance checked; owner review required';
@@ -198,3 +256,4 @@ jobs:
           jq -n --arg conclusion "$conclusion" --arg title "$title" \
             '{status:"completed",conclusion:$conclusion,output:{title:$title,summary:"See the linked trusted workflow and its original proof evidence."}}' | \
             gh api --method PATCH "repos/$GITHUB_REPOSITORY/check-runs/$CHECK_ID" --input - >/dev/null
+          test "$conclusion" = success
