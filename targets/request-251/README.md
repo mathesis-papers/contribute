@@ -10,9 +10,9 @@ For any finite-dimensional Hermitian spin representation with cyclic su(2) commu
 
 对满足循环 su(2) 对易关系、Casimir 为 C=j(j+1) 的任意有限维 Hermitian 自旋表示，定义对称无迹四极矩 Qₐᵦ=(JₐJᵦ+JᵦJₐ)/2−(C/3)δₐᵦI，则 ΣₐᵦQₐᵦ²=C(4C−3)I/6。自旋零和二分之一时该和为零，不允许暗中除以此归一化标量。
 
-This identity gives an exact trace-preserving normalization for quadrupole Kraus channels in every spin representation. It separates general algebra from the particular spin-four counterexample.
+When λ=C(4C−3)/6 is positive, Kₐᵦ=Qₐᵦ/√λ gives ΣₐᵦKₐᵦ†Kₐᵦ=I and hence a trace-preserving quadrupole Kraus channel. At spin zero and one-half, λ=0 and all the Hermitian quadrupoles vanish; this rescaling is unavailable. The identity separates the general algebra, including those zero cases, from the particular spin-four counterexample.
 
-该恒等式为任意自旋表示中的四极矩 Kraus 信道给出精确的保迹归一化，并把通用代数与具体自旋四反例分开。
+当 λ=C(4C−3)/6 为正时，令 Kₐᵦ=Qₐᵦ/√λ，即有 ΣₐᵦKₐᵦ†Kₐᵦ=I，从而得到保迹的四极矩 Kraus 信道。自旋零和二分之一时 λ=0，所有 Hermitian 四极矩都为零，不能采用这一缩放。该恒等式把包含零值边界的通用代数与具体自旋四反例分开。
 
 ## Proof contribution and credit / 证明贡献与署名
 
@@ -26,9 +26,9 @@ The written Cartesian proof is Lemma 1 of the version-4 note by Haobo Ma (Chrono
 
 ## Preparation route / 准备路线
 
-Editorial priority: `start_here`. A focused noncommutative-algebra preparation route: general Casimir identities supply quadrupole Kraus normalization independently of a particular spin counterexample. The source audit supports the preserved original draft; this revision requires audit rebinding.
+Editorial priority: `start_here`. A focused noncommutative-algebra proof route: general Casimir identities supply the quadrupole sum-of-squares identity independently of a particular spin counterexample. The current source audit supports this exact revision and the preserved pinned CI elaborated it; the remaining contribution is the proof of the fixed target.
 
-编辑建议：一般Casimir代数可从特定自旋反例中抽离，供应四极矩Kraus归一化。独立审计已支持所保留的原始候选；本次修订仍待独立复核和审计重新绑定；可作为偏矩阵代数的集中准备入口，仍须实际编译与protected准入。
+编辑建议：一般 Casimir 代数可从特定自旋反例中抽离，给出四极矩平方和恒等式。当前独立审计已支持这一精确修订，保留的固定环境 CI 已实际编译命题；现在需要贡献的是固定目标的完整证明。
 
 Prerequisites: su(2) commutators, Casimir identities and Hermitian quadratic tensors; Noncommutative matrix expansion, finite triple sums and real/complex scalar conversions.
 
@@ -46,17 +46,39 @@ Recorded source proof inputs or construction reuse: None recorded in this cohort
 
 ## Participate / 参与
 
-Read the [exact fixed statement](Target.lean), its definitions and all quantified cases above. Follow the [contribution instructions](../../CONTRIBUTING.md) using GitHub's web editor or a fork:
+1. [Fork the repository](https://github.com/the-omega-institute/mathesis-contribute/fork)
+   from current `main`. Read [Target.lean](Target.lean), the linked source and
+   current source audit, and check that no accepted `proofs/request-251/Solution.lean` exists on `main`.
+2. Write the full proof in **`proofs/request-251/Solution.lean`**, yourself or with
+   your own AI. Start with the declaration below. Optional helpers belong only
+   in `proofs/request-251/Modules/**/*.lean`; keep the target and environment fixed.
+3. Open one proof-only PR to **`the-omega-institute/mathesis-contribute:main`**
+   with the two-line body below. Local Lean is optional. Read the **Mathesis
+   contribution** CI result and push corrections to the same PR.
 
-1. Coordinate and claim the [existing shared request #251](https://github.com/the-omega-institute/trureturing-requests/issues/251) with `/claim`; use `/unclaim` if you stop.
-2. Fork this repository and add `proofs/request-251/Solution.lean` with `import Target` and `theorem wishpool_solution : wishpool_target_prop := by ...`. Optional helper modules go under `proofs/request-251/Modules/`. Prove the complete fixed proposition.
-3. Open a PR against `mathesis-papers/contribute:main` changing only that solution and its helpers. CI checks the proof in the pinned environment; local Lean is optional. Read the actual check output and push corrections to the same PR.
+```lean
+import Target
 
-先阅读[精确固定命题](Target.lean)、上述定义及所有量词情形，再按[贡献步骤](../../CONTRIBUTING.md)使用 GitHub 网页编辑器或 fork：
+theorem wishpool_solution : wishpool_target_prop := by
+  -- Write the complete proof here.
+```
 
-1. 在[已有共享请求 #251](https://github.com/the-omega-institute/trureturing-requests/issues/251)协调并用 `/claim`认领；停止时用 `/unclaim`释放。
-2. Fork 本仓库，在 `proofs/request-251/Solution.lean` 中导入 `Target`，给出完整 `wishpool_solution : wishpool_target_prop` 证明；辅助模块仅放在 `proofs/request-251/Modules/`。
-3. 向 `mathesis-papers/contribute:main` 提交只修改该证明及辅助模块的 PR。无需本地安装 Lean，可由 CI 在固定环境检查；根据实际日志修正并推送到同一 PR。
+Copy this PR body:
+
+```text
+Shared request: https://github.com/the-omega-institute/trureturing-requests/issues/251
+Target: request-251
+```
+
+流程：fork 当前 `main` → 只编写上述 `Solution.lean` 及可选辅助模块 →
+向 **`the-omega-institute/mathesis-contribute:main`** 提交 PR，复制上面的两行正文。
+欢迎使用自己的 AI；无需本地安装 Lean。CI 独立检查完整固定命题的证明，
+根据实际日志修改并推送到同一个 PR。详见[贡献指南](../../CONTRIBUTING.md)。
+
+You may ask questions, share a proof plan or use `/claim` in
+[shared request #251](https://github.com/the-omega-institute/trureturing-requests/issues/251).
+Coordination is optional; CI does not require a claim. 共享请求可用于提问、讨论和
+自愿认领；无需先认领即可提交证明。
 
 ## Exact inputs / 精确输入
 

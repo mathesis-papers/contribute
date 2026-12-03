@@ -25,7 +25,10 @@ or paid model. Start with the [short overview](README.md) for a mathematical exa
    its `review` and `source_url` in [targets.json](targets.json). Use current
    `main`: the target must be `ready`, its canonical request still open, and
    `proofs/TARGET_ID/Solution.lean` must have no accepted solution on `main`.
-   Follow the [existing request coordination rule](#coordinate-an-existing-shared-request).
+   Read current readiness and the admitted source audit; preserved draft comments
+   and preparation records describe their original stage. You may use the
+   [shared request](#coordinate-an-existing-shared-request) to coordinate;
+   no claim is required to submit a proof.
 4. Create `proofs/TARGET_ID/Solution.lean` in your editor or with your own AI:
 
    ```lean
@@ -82,12 +85,15 @@ Work in my fork of https://github.com/the-omega-institute/mathesis-contribute, b
 Target: TARGET_ID.
 
 Read AGENTS.md, README.md, CONTRIBUTING.md, targets/TARGET_ID/Target.lean,
-the target's review/source_url in targets.json and the cited original source.
+the target's review/source_url in targets.json, its current independent source
+audit and the cited original source. Use the current admitted registry and audit
+evidence for readiness; historical draft comments do not override them.
 Explain the exact proposition, why this formalization is useful and the proof
 plan. Confirm it is ready, its existing shared request is open, and no accepted
 proofs/TARGET_ID/Solution.lean exists on main. If unavailable, report that and
 stop rather than overwrite an accepted proof. Retain the existing shared request
-identity and its required coordination; do not create a duplicate task.
+identity; discussion and /claim are optional, not CI prerequisites. Do not create
+a duplicate task.
 
 Write the complete proof in proofs/TARGET_ID/Solution.lean, importing Target and
 declaring theorem wishpool_solution : wishpool_target_prop := by ... .
@@ -96,34 +102,33 @@ Use only proofs/TARGET_ID/Modules/**/*.lean for helpers. Prove every clause;
 do not weaken or redefine the statement, add assumptions/axioms, use sorry,
 change targets/environment/CI, or submit generated build artifacts.
 Preserve authorship, citations, licenses and all prior mathematical credit.
+The pinned environment contains Mathlib only. A linked upstream module is source
+evidence, not an installed dependency: port needed credited helpers under Modules
+or prove the argument using the available libraries.
 
 Use the pinned optional local setup only if available and wanted; do not upgrade
 dependencies or install Lean/Mathlib just to prepare a PR. Report which checks
 actually ran, with their results and any gaps. Return a proof-only diff and a
-PR description for the-omega-institute/mathesis-contribute:main using this guide's checklist.
+PR description for the-omega-institute/mathesis-contribute:main using the target
+guide's copyable PR body with its exact shared-request URL.
 Do not claim verification until the original independent CI receipt confirms it.
 ```
 
 ## Copyable PR body
 
-Replace every capitalized placeholder. This supplements the existing PR template;
-it creates no new submission format or extra admission gate.
+Copy the two-line starter body from your target guide. Its target ID and request
+number are already filled in. The generic form is:
 
 ```markdown
 Shared request: https://github.com/the-omega-institute/trureturing-requests/issues/NUMBER
 Target: TARGET_ID
-
-Proof summary: EXPLAIN THE ARGUMENT AND MAIN HELPER LEMMAS.
-Source and credit: ORIGINAL SOURCE, AUTHORS AND REUSED RESULTS/LICENSES.
-Local checks: EXACT COMMANDS/RESULTS, OR "Not run; using the trusted PR CI."
-CI evidence: LINK TO THE ACTUAL RUN/RECEIPT WHEN AVAILABLE; OTHERWISE "Pending."
-
-- [ ] The target is ready, its existing shared request is open, and no accepted Solution exists on main.
-- [ ] I read the original source and the fixed target/review, including boundary cases.
-- [ ] This PR changes only this target's Solution.lean and optional Modules/**/*.lean.
-- [ ] The proof covers the entire proposition (or its exact negation), with no sorry or new axioms.
-- [ ] Original authorship, citations, prior credit and licenses are preserved.
 ```
+
+CI derives the target from your proof paths and requires its exact canonical
+shared-request URL in the PR body. The `Target:` line helps readers identify the
+task. You may add a proof explanation or the exact local checks you ran. Keep the
+target, definitions, environment and checks unchanged, and preserve original
+authorship, citations and licenses in your proof and helper files.
 
 A failed or stale check cannot admit a proof. Inspect the actual
 [trusted workflow](.github/workflows/proof.yml) output, correct the reported
@@ -149,11 +154,11 @@ links and local build commands. You can skip all local setup and use the PR CI.
 
 ## Coordinate an existing shared request
 
-Targets in this repository retain the existing canonical shared-request rules:
-claim and discuss the request linked by your target, using `/claim`, and use
-`/unclaim` if you stop. Read existing discussion before starting and coordinate
-if another contributor has claimed it. Keep the same request ID; do not open a
-duplicate task. A claim is coordination, not a proof check or credit award.
+The request linked by your target is the place to ask mathematical questions or
+share a proof plan. You may comment `/claim` to tell others you are working on it
+and `/unclaim` if you stop. Read existing discussion to avoid duplicate work.
+Keep the same request ID; do not open a duplicate task. Claiming is optional:
+CI checks that the canonical request is open, but does not require a claim.
 
 The global Mathesis pool also includes paper-owned targets. Follow their own
 repository's instructions; they do not require a new upstream request merely

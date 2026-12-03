@@ -46,17 +46,39 @@ Recorded source proof inputs or construction reuse: None recorded in this cohort
 
 ## Participate / 参与
 
-Read the [exact fixed statement](Target.lean), its definitions and all quantified cases above. Follow the [contribution instructions](../../CONTRIBUTING.md) using GitHub's web editor or a fork:
+1. [Fork the repository](https://github.com/the-omega-institute/mathesis-contribute/fork)
+   from current `main`. Read [Target.lean](Target.lean), the linked source and
+   current source audit, and check that no accepted `proofs/request-581/Solution.lean` exists on `main`.
+2. Write the full proof in **`proofs/request-581/Solution.lean`**, yourself or with
+   your own AI. Start with the declaration below. Optional helpers belong only
+   in `proofs/request-581/Modules/**/*.lean`; keep the target and environment fixed.
+3. Open one proof-only PR to **`the-omega-institute/mathesis-contribute:main`**
+   with the two-line body below. Local Lean is optional. Read the **Mathesis
+   contribution** CI result and push corrections to the same PR.
 
-1. Coordinate and claim the [existing shared request #581](https://github.com/the-omega-institute/trureturing-requests/issues/581) with `/claim`; use `/unclaim` if you stop.
-2. Fork this repository and add `proofs/request-581/Solution.lean` with `import Target` and `theorem wishpool_solution : wishpool_target_prop := by ...`. Optional helper modules go under `proofs/request-581/Modules/`. Prove the complete fixed proposition.
-3. Open a PR against `mathesis-papers/contribute:main` changing only that solution and its helpers. CI checks the proof in the pinned environment; local Lean is optional. Read the actual check output and push corrections to the same PR.
+```lean
+import Target
 
-先阅读[精确固定命题](Target.lean)、上述定义及所有量词情形，再按[贡献步骤](../../CONTRIBUTING.md)使用 GitHub 网页编辑器或 fork：
+theorem wishpool_solution : wishpool_target_prop := by
+  -- Write the complete proof here.
+```
 
-1. 在[已有共享请求 #581](https://github.com/the-omega-institute/trureturing-requests/issues/581)协调并用 `/claim`认领；停止时用 `/unclaim`释放。
-2. Fork 本仓库，在 `proofs/request-581/Solution.lean` 中导入 `Target`，给出完整 `wishpool_solution : wishpool_target_prop` 证明；辅助模块仅放在 `proofs/request-581/Modules/`。
-3. 向 `mathesis-papers/contribute:main` 提交只修改该证明及辅助模块的 PR。无需本地安装 Lean，可由 CI 在固定环境检查；根据实际日志修正并推送到同一 PR。
+Copy this PR body:
+
+```text
+Shared request: https://github.com/the-omega-institute/trureturing-requests/issues/581
+Target: request-581
+```
+
+流程：fork 当前 `main` → 只编写上述 `Solution.lean` 及可选辅助模块 →
+向 **`the-omega-institute/mathesis-contribute:main`** 提交 PR，复制上面的两行正文。
+欢迎使用自己的 AI；无需本地安装 Lean。CI 独立检查完整固定命题的证明，
+根据实际日志修改并推送到同一个 PR。详见[贡献指南](../../CONTRIBUTING.md)。
+
+You may ask questions, share a proof plan or use `/claim` in
+[shared request #581](https://github.com/the-omega-institute/trureturing-requests/issues/581).
+Coordination is optional; CI does not require a claim. 共享请求可用于提问、讨论和
+自愿认领；无需先认领即可提交证明。
 
 ## Exact inputs / 精确输入
 
