@@ -16,9 +16,9 @@ The normalized quotient is the convention used to compare SIC phases; an unnorma
 
 ## Proof contribution and credit / 证明贡献与署名
 
-Reuse the inspected unnormalized theorem, prove ψⱼ is nonzero for j≠0, and carry the exact norm factor through the complex quotient. Preserve the negative even shift and the conjugate-linear-first convention.
+The pinned workspace contains Mathlib only. Formalize the written autocorrelation and phase-saturation argument, or port the credited upstream theorem and all needed helpers into `proofs/request-843/Modules/`. The supplied [comparison module](../../preparation/request-843/sources/comparison.lean) is a source reference, not an installed import. Identify the character and overlap conventions, prove ψⱼ is nonzero for j≠0, and carry the exact norm factor through the complex quotient. Preserve the negative even shift and the conjugate-linear-first convention.
 
-复用已检查的非归一化定理，证明非零坐标 ψⱼ 不为零，并把准确的范数因子传入复数除法；保留首变量共轭线性和负偶数移位。
+固定工作区仅依赖 Mathlib。可以形式化原文的自相关与相位饱和论证，也可以保留署名，将已有上游定理及所需辅助引理移植到 `proofs/request-843/Modules/`。所附比较模块是来源参考，并未安装为可直接导入的依赖。随后对应 character 与 overlap 的约定，证明 j≠0 时 ψⱼ 不为零，并把准确的范数因子传入复数除法；保留首变量共轭线性和负偶数移位。
 
 Bengtsson and Grassl posed the almost-flat SIC overlap conjecture in arXiv:2512.13201v1. The complete written proof and extensions used here are by Haobo Ma (Chrono AI) and Wenlin Zhang (NUS and Chrono AI), in their published version-2 note. Appleby–Dang–Fuchs supplied the quartic Fourier criterion; all existing Lean authors retain credit. These are formalization tasks for written results.
 
@@ -26,37 +26,59 @@ Bengtsson and Grassl posed the almost-flat SIC overlap conjecture in arXiv:2512.
 
 ## Preparation route / 准备路线
 
-Editorial priority: `start_here`. The inspected existing unnormalized shift theorem supplies the main result. This target adds the exact definition, phase, nonzero-coordinate and normalization bridges, and supplies request #845.
+Editorial priority: `start_here`. The inspected [upstream unnormalized theorem](https://github.com/the-omega-institute/trureturing/blob/d4a6bd75fd78850fed8cf60aebb6ce7fceffa2e1/D5/S3/Quantum/Magic/BengtssonGrasslAlmostFlatSIC.lean#L310) supplies the mathematical implication. In this Mathlib-only workspace the proof still needs the written argument or a credited local port, followed by the definition, phase, nonzero-coordinate and normalization bridges. This target supplies request #845.
 
-编辑建议：已审计的既有非归一化result供应主要数学结论；当前任务是把定义、相位、非零坐标及归一化分式准确接上，不应重复宣称证明新的SIC猜想。它供应845。
+编辑建议：已审计的上游非归一化定理供应数学结论；本工作区仍须形式化书面证明或移植带署名的辅助代码，再把定义、相位、非零坐标及归一化分式准确接上。它供应 #845，已有定理及代码的作者保留原有贡献。
 
 Prerequisites: Complex inner-product scaling and positive normalization; Reuse across definitions, finite overlap sums and complex division.
 
 数学背景：复内积的标量缩放；正范数和非零坐标。Lean 背景：跨模块定义等价；矩阵重叠与有限和桥接；复数除法和正平方根。
 
-Effort: A focused bridge to an existing theorem; its exact closed target still requires a proof, pinned elaboration and admission.
+Effort: The mathematical conclusion is already known. Formalization includes the finite Fourier/autocorrelation foundations unless the credited helpers are ported locally, as well as the exact normalization bridge. The admitted target has already elaborated; its complete proof remains to be contributed.
 
-工作性质：定义与归一化桥接；主要供应定理已存在，但当前闭合命题仍需真正形式化、编译和准入。
+工作性质：数学结论已有证明；若不移植已有辅助代码，就需要在固定环境内完成有限 Fourier 与自相关基础，再处理准确的归一化桥接。已准入的命题已经编译，等待贡献的是完整证明。
 
 Recorded source proof inputs or construction reuse: None recorded in this cohort. These are editorial reuse routes; a complete equivalent proof may supply the same input. They add no CI or admission gate.
 
-首个可核对步骤：先证明草稿ansatz/overlap/normalization与既有定义等价，复用result，再证明ψ_j非零并完成归一化分式消去。
+首个可核对步骤：选择书面论证或带署名的本地移植路线，明确所需辅助引理，再对应 ansatz、overlap、character 与 normalization 的定义，证明 ψⱼ 非零并完成归一化分式消去。
 
 记录的依赖只是原文证明输入或构造方法的复用路线，不新增 CI 或准入条件；完整等价证明也可提供同一输入。阶段性引理不能代替整个目标。
 
 ## Participate / 参与
 
-Read the [exact fixed statement](Target.lean), its definitions and all quantified cases above. Follow the [contribution instructions](../../CONTRIBUTING.md) using GitHub's web editor or a fork:
+1. [Fork the repository](https://github.com/the-omega-institute/mathesis-contribute/fork)
+   from current `main`. Read [Target.lean](Target.lean), the linked source and
+   current source audit, and check that no accepted `proofs/request-843/Solution.lean` exists on `main`.
+2. Write the full proof in **`proofs/request-843/Solution.lean`**, yourself or with
+   your own AI. Start with the declaration below. Optional helpers belong only
+   in `proofs/request-843/Modules/**/*.lean`; keep the target and environment fixed.
+3. Open one proof-only PR to **`the-omega-institute/mathesis-contribute:main`**
+   with the two-line body below. Local Lean is optional. Read the **Mathesis
+   contribution** CI result and push corrections to the same PR.
 
-1. Coordinate and claim the [existing shared request #843](https://github.com/the-omega-institute/trureturing-requests/issues/843) with `/claim`; use `/unclaim` if you stop.
-2. Fork this repository and add `proofs/request-843/Solution.lean` with `import Target` and `theorem wishpool_solution : wishpool_target_prop := by ...`. Optional helper modules go under `proofs/request-843/Modules/`. Prove the complete fixed proposition.
-3. Open a PR against `mathesis-papers/contribute:main` changing only that solution and its helpers. CI checks the proof in the pinned environment; local Lean is optional. Read the actual check output and push corrections to the same PR.
+```lean
+import Target
 
-先阅读[精确固定命题](Target.lean)、上述定义及所有量词情形，再按[贡献步骤](../../CONTRIBUTING.md)使用 GitHub 网页编辑器或 fork：
+theorem wishpool_solution : wishpool_target_prop := by
+  -- Write the complete proof here.
+```
 
-1. 在[已有共享请求 #843](https://github.com/the-omega-institute/trureturing-requests/issues/843)协调并用 `/claim`认领；停止时用 `/unclaim`释放。
-2. Fork 本仓库，在 `proofs/request-843/Solution.lean` 中导入 `Target`，给出完整 `wishpool_solution : wishpool_target_prop` 证明；辅助模块仅放在 `proofs/request-843/Modules/`。
-3. 向 `mathesis-papers/contribute:main` 提交只修改该证明及辅助模块的 PR。无需本地安装 Lean，可由 CI 在固定环境检查；根据实际日志修正并推送到同一 PR。
+Copy this PR body:
+
+```text
+Shared request: https://github.com/the-omega-institute/trureturing-requests/issues/843
+Target: request-843
+```
+
+流程：fork 当前 `main` → 只编写上述 `Solution.lean` 及可选辅助模块 →
+向 **`the-omega-institute/mathesis-contribute:main`** 提交 PR，复制上面的两行正文。
+欢迎使用自己的 AI；无需本地安装 Lean。CI 独立检查完整固定命题的证明，
+根据实际日志修改并推送到同一个 PR。详见[贡献指南](../../CONTRIBUTING.md)。
+
+You may ask questions, share a proof plan or use `/claim` in
+[shared request #843](https://github.com/the-omega-institute/trureturing-requests/issues/843).
+Coordination is optional; CI does not require a claim. 共享请求可用于提问、讨论和
+自愿认领；无需先认领即可提交证明。
 
 ## Exact inputs / 精确输入
 

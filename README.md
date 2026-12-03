@@ -58,13 +58,14 @@ Change only that solution and its helpers. Keep the statement, definitions,
 environment and checks fixed; `sorry`, new axioms and executable commands cannot
 complete a submission. Read [the proof guide](CONTRIBUTING.md) for copyable Git
 steps, an **[own-AI task](CONTRIBUTING.md#give-the-task-to-your-own-ai)** and an
-optional local Lean workspace. Existing request-backed targets also retain their
-[shared-request coordination rules](CONTRIBUTING.md#coordinate-an-existing-shared-request).
+optional local Lean workspace. You may discuss your approach in the existing
+[shared request](CONTRIBUTING.md#coordinate-an-existing-shared-request);
+claiming a task is optional and is not required by CI.
 
 ## 3. Submit one proof PR and read the result
 
 Open a pull request from your fork to **`the-omega-institute/mathesis-contribute:main`**.
-Use the **[PR body and checklist](CONTRIBUTING.md#copyable-pr-body)** and keep
+Use the **[two-line PR body](CONTRIBUTING.md#copyable-pr-body)** and keep
 one target per PR. No local Lean installation or local checker run is required.
 
 | CI outcome | What to do |
